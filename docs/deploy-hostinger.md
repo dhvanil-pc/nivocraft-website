@@ -19,7 +19,7 @@ Push this repo to GitHub (`main`). `.env` files are git-ignored, so no secrets g
 
 ```
 NEXT_PUBLIC_SITE_ENV=production
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com      # exact public address, no trailing slash
+NEXT_PUBLIC_SITE_URL=https://nivocraft.com      # exact public address, no trailing slash
 NEXT_PUBLIC_CONTACT_EMAIL=hello@nivocraft.com
 ENABLE_DESIGN_PREVIEWS=false
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<code from Search Console, step 5>
@@ -27,14 +27,14 @@ NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<code from Search Console, step 5>
 
 ## 4. Domain and HTTPS
 
-Connect the domain, turn on the free SSL, and force HTTPS. Pick one address (with or without
-`www`), use it in `NEXT_PUBLIC_SITE_URL`, and redirect the other to it in the domain settings.
+Connect the domain, turn on the free SSL, and force HTTPS. The site address is `https://nivocraft.com` (no `www`). Redirect `www.nivocraft.com` to it in the
+domain settings so Google sees one address.
 
 ## 5. Get into Google
 
 1. Open Google Search Console, add the domain, choose "HTML tag" and copy the `content` value into
    `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, then click Verify.
-2. Sitemaps, submit `https://yourdomain.com/sitemap.xml`.
+2. Sitemaps, submit `https://nivocraft.com/sitemap.xml`.
 3. URL Inspection, enter the home page URL, then Request indexing.
    Google usually lists a new site within days to a few weeks. A search for the brand name comes first;
    ranking for "AI receptionist for med spas" takes longer and needs links and content over time.

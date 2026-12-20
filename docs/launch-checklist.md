@@ -6,7 +6,7 @@ Step-by-step for Hostinger and Google: `docs/deploy-hostinger.md`.
 
 ```
 NEXT_PUBLIC_SITE_ENV=production
-NEXT_PUBLIC_SITE_URL=https://<your-domain>      # no trailing slash
+NEXT_PUBLIC_SITE_URL=https://nivocraft.com      # no trailing slash
 NEXT_PUBLIC_CONTACT_EMAIL=hello@nivocraft.com   # only once the mailbox is monitored
 ENABLE_DESIGN_PREVIEWS=false
 ```
