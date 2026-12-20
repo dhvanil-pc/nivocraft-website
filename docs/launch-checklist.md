@@ -1,5 +1,7 @@
 # Launch checklist
 
+Step-by-step for Hostinger and Google: `docs/deploy-hostinger.md`.
+
 ## Set on the production host (never commit these)
 
 ```

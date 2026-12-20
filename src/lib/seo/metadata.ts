@@ -16,6 +16,10 @@ export const rootMetadata: Metadata = {
   robots: siteEnv.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: { siteName: SITE.name, locale: SITE.locale, type: 'website' },
   twitter: { card: 'summary_large_image' },
+  // Google Search Console HTML-tag verification; the value is public by design.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   formatDetection: { telephone: false, email: false, address: false },
 };
 
