@@ -1,0 +1,117 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--button-height);
+  padding-inline: var(--button-padding-inline);
+  border: 1.5px solid transparent;
+  border-radius: var(--button-radius);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--button-font-weight);
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: var(--button-disabled-opacity);
+  pointer-events: none;
+}
+
+.small {
+  min-block-size: var(--button-height-sm);
+  padding-inline: var(--space-5);
+  font-size: var(--font-size-sm);
+}
+
+.icon {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.arrow {
+  margin-inline-start: var(--space-1);
+}
+
+.button:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.primary {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+/* Hover repeats the text color because the site-wide a:hover color would override it. */
+.primary:hover {
+  background: var(--button-primary-bg-hover);
+  color: var(--button-primary-text);
+}
+
+.primary:active {
+  background: var(--button-primary-bg-pressed);
+}
+
+.outline {
+  border-color: var(--button-outline-border);
+  background: transparent;
+  color: var(--button-outline-text);
+}
+
+.outline:hover {
+  background: var(--button-outline-bg-hover);
+  color: var(--button-outline-text);
+}
+
+.outline:active {
+  background: var(--button-outline-bg-pressed);
+}
+
+.dark.primary {
+  background: var(--button-mint-bg);
+  color: var(--button-mint-text);
+}
+
+.dark.primary:hover {
+  background: var(--button-mint-bg-hover);
+}
+
+.dark.primary:active {
+  background: var(--button-mint-bg-pressed);
+}
+
+.dark.outline {
+  border-color: var(--color-mint);
+  color: var(--color-text-inverse);
+}
+
+.dark.outline .icon {
+  color: var(--color-mint);
+}
+
+.dark.outline:hover {
+  background: var(--color-surface-dark);
+}
+
+.dark.outline:active {
+  background: var(--color-line-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .button {
+    transition: none;
+  }
+}

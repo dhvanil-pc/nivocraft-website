@@ -1,0 +1,256 @@
+.footer {
+  background: linear-gradient(
+    115deg,
+    var(--color-footer-start),
+    var(--color-footer-middle) 55%,
+    var(--color-footer-end)
+  );
+  color: var(--color-text-inverse-secondary);
+}
+
+.curve {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(1rem, 1.7vw, 2.75rem);
+  /* Hides the hairline some browsers draw between the two sections. */
+  margin-block-start: -1px;
+  overflow: visible;
+  fill: var(--color-bg-inverse);
+}
+
+/* A fine edge keeps the glow above apart from the footer. */
+.curveLine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-mint) 45%, transparent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.curveLight {
+  fill: var(--color-bg);
+}
+
+.inner {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-10);
+  padding-block: var(--space-10) var(--space-8);
+}
+
+.brand {
+  margin: 0;
+  line-height: 0;
+}
+
+.logo {
+  block-size: var(--logo-height-footer);
+  inline-size: auto;
+}
+
+.description {
+  max-inline-size: 21rem;
+  margin: var(--space-4) 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.iconLinks {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iconLink {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-text-inverse) 18%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--color-text-inverse-dim);
+  transition: var(--transition-colors);
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  margin-block-start: var(--space-3);
+  color: var(--color-text-inverse-dim);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.email svg {
+  flex: none;
+  color: var(--color-mint);
+}
+
+.email:hover {
+  color: var(--color-mint);
+}
+
+.email:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.iconLink:hover {
+  border-color: var(--color-mint);
+  color: var(--color-mint);
+}
+
+/* Phones: Solutions spans the row in two columns, lined up with the two groups below it. */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-3);
+}
+
+.group:first-child {
+  grid-column: 1 / -1;
+}
+
+.group:first-child .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3);
+}
+
+.groupTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--color-text-inverse);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  /* Keeps links that wrap to two lines apart from their neighbors. */
+  padding-block: var(--space-1);
+  border-radius: var(--radius-xs);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--color-text-inverse-dim);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.link:hover {
+  color: var(--color-mint);
+}
+
+.link:focus-visible,
+.iconLink:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid color-mix(in srgb, var(--color-text-inverse) 18%, transparent);
+}
+
+.copyright {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-inverse-soft);
+}
+
+/* Phones: lined up with the two columns of links above. */
+.bottomLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottomLinks .link {
+  font-size: 0.875rem;
+}
+
+/* Very small phones: solution names stay on one line. */
+@media (max-width: 23rem) {
+  .group:first-child .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 480px) {
+  .bottomLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+    inline-size: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .group:first-child {
+    grid-column: auto;
+  }
+
+  .group:first-child .list {
+    display: block;
+  }
+}
+
+/* Tighter rows for a mouse; touch screens keep the 44px targets. */
+@media (min-width: 768px) and (pointer: fine) {
+  .nav .link {
+    min-block-size: 2.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    grid-template-columns: 1.9fr 1.2fr 1fr 0.6fr;
+    column-gap: var(--space-12);
+    padding-block: var(--space-10);
+  }
+
+  /* The three link groups sit on the same columns as the brand. */
+  .nav {
+    grid-column: span 3;
+    grid-template-columns: subgrid;
+    /* Centers the group titles on the wordmark. */
+    padding-block-start: var(--space-1);
+  }
+}

@@ -1,0 +1,43 @@
+/* Shared keyframes. Components opt in; all motion respects reduced-motion. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Load-time entrance for content already on screen when the page opens (the hero). Same
+   duration, easing and distance as Reveal, which handles everything further down. */
+.enter-rise,
+.enter-fade {
+  animation: rise-in var(--duration-slow) var(--ease-standard) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.enter-fade {
+  animation-name: fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* Required to override component animations. */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

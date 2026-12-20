@@ -1,0 +1,11 @@
+/**
+ * Permanent (308) redirects for renamed or moved URLs. Add an entry whenever a
+ * published URL changes, so links and rankings carry over. Avoid chains.
+ */
+export interface RedirectRule {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+export const REDIRECTS: readonly RedirectRule[] = [];

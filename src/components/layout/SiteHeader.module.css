@@ -1,0 +1,230 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  block-size: 0;
+  overflow: visible;
+}
+
+.bar {
+  padding-block: var(--nav-padding-block-mobile);
+  background: var(--color-bg-inverse);
+  border-block-end: 1px solid var(--color-line-dark);
+  transition:
+    padding-block var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.barScrolled {
+  box-shadow: var(--shadow-dark);
+}
+
+/* Applied after 100px of scroll while the menu is closed: shorter bar, same content. */
+.barCompact {
+  padding-block: var(--nav-padding-block-compact-mobile);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+  gap: var(--space-6);
+}
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.logo {
+  block-size: var(--logo-height-header);
+  inline-size: auto;
+}
+
+.links,
+.cta {
+  display: none;
+}
+
+.menuButton {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  margin-inline-end: -12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-inverse);
+}
+
+.menuButton:hover {
+  background: var(--color-surface-dark);
+}
+
+.menuButton:focus-visible,
+.brand:focus-visible,
+.link:focus-visible,
+.drawerLink:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  block-size: 44px;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 8px;
+  block-size: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.link:hover,
+.link[aria-current] {
+  color: var(--color-mint);
+}
+
+.link:hover::after,
+.link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.scrim {
+  position: fixed;
+  inset-inline: 0;
+  inset-block: var(--nav-height-mobile) 0;
+  background: rgb(11 31 42 / 0.4);
+  z-index: var(--z-dropdown);
+}
+
+.drawer {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--nav-height-mobile);
+  z-index: var(--z-drawer);
+  background: var(--color-bg-inverse);
+  border-block-end: 1px solid var(--color-line-dark);
+  box-shadow: var(--shadow-lg);
+  padding-inline: var(--container-padding-inline);
+}
+
+.drawerList {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) 0 0;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  min-block-size: 52px;
+  border-block-end: 1px solid var(--color-line-dark);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.drawerLink:hover {
+  color: var(--color-mint);
+}
+
+.drawerCta {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.drawerButton {
+  inline-size: 100%;
+}
+
+@media (min-width: 768px) {
+  .bar {
+    padding-block: var(--nav-padding-block-desktop);
+  }
+
+  .barCompact {
+    padding-block: var(--nav-padding-block-compact-desktop);
+  }
+
+  .drawer {
+    inset-block-start: var(--nav-height-desktop);
+  }
+
+  .scrim {
+    inset-block-start: var(--nav-height-desktop);
+  }
+
+  .logo {
+    block-size: calc(var(--logo-height-header) + 4px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-8);
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cta {
+    display: inline-flex;
+    justify-self: end;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .drawer,
+  .scrim {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .links {
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .link,
+  .link::after {
+    transition: none;
+  }
+}

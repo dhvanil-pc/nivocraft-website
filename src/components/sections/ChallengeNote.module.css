@@ -1,0 +1,172 @@
+.note {
+  padding: 0.75rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 18px 40px -14px color-mix(in srgb, var(--color-bg-inverse) 28%, transparent),
+    0 2px 8px color-mix(in srgb, var(--color-bg-inverse) 8%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.note p {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* Quiet text: it labels the scenario without competing with the conversation. */
+.disclosure {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.thread {
+  display: grid;
+  gap: 4px;
+  margin-block-start: var(--space-2);
+}
+
+/* Both messages come from the same patient, so they share one side. */
+.message {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* Like a phone thread: centered time, then the patient's own messages on the right. */
+.stamp {
+  text-align: center;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.bubble {
+  justify-self: end;
+  max-inline-size: 94%;
+  padding: 7px 12px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--color-accent);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--color-text-inverse);
+  text-wrap: pretty;
+}
+
+.delivery {
+  justify-self: end;
+  padding-inline-end: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-block: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  block-size: 1px;
+  background: var(--color-border-soft);
+}
+
+/* The waiting time is the point of the card, so it carries the warm color and the weight. */
+.wait {
+  display: inline-grid;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-lost-text);
+}
+
+.wait > * {
+  grid-area: 1 / 1;
+}
+
+.waitFinal {
+  /* Transparent, not hidden: it is the text screen readers get. */
+  opacity: 0;
+}
+
+.note .outcome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: 0.75rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-lost-bg);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-lost-text);
+}
+
+.outcome svg {
+  flex: none;
+}
+
+.outcome circle,
+.outcome path {
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* Hidden lines keep their space; each only fades in and slides up a few pixels. */
+.message,
+.delivery,
+.divider,
+.outcome {
+  transition:
+    opacity 350ms var(--ease-standard),
+    transform 350ms var(--ease-standard);
+}
+
+.message[data-shown='false'],
+.outcome[data-shown='false'] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.delivery[data-shown='false'],
+.divider[data-shown='false'] {
+  opacity: 0;
+}
+
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .message[data-shown='false'],
+  .outcome[data-shown='false'],
+  .delivery[data-shown='false'],
+  .divider[data-shown='false'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message,
+  .delivery,
+  .divider,
+  .outcome {
+    transition: none;
+  }
+}

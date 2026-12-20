@@ -1,0 +1,53 @@
+import { Plus } from 'lucide-react';
+
+import { Button } from '@/components/ui/Button';
+import { Reveal } from '@/components/ui/Reveal';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { PRIMARY_CTA } from '@/content/cta';
+import { type HomeContent } from '@/types/home';
+
+import styles from './Faq.module.css';
+
+export interface FaqProps {
+  content: HomeContent['faq'];
+}
+
+/** Questions from clinic owners. Native details/summary: keyboard and screen reader support without JavaScript. */
+export function Faq({ content }: FaqProps) {
+  return (
+    <section id="faq" className={styles.section} aria-labelledby="faq-title">
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          <Reveal className={styles.aside}>
+            <SectionHeading
+              id="faq-title"
+              eyebrow={content.eyebrow}
+              headline={content.headline}
+              className={styles.heading}
+            />
+            <div className={styles.cta}>
+              <p className={styles.ctaPrompt}>{content.ctaPrompt}</p>
+              <Button href={PRIMARY_CTA.href} size="sm" arrow>
+                {PRIMARY_CTA.label}
+              </Button>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100} className={styles.list}>
+            {content.items.map((item, index) => (
+              <details key={item.question} className={styles.item} open={index === 0}>
+                <summary className={styles.summary}>
+                  {item.question}
+                  <span className={styles.toggle} aria-hidden="true">
+                    <Plus width={18} height={18} />
+                  </span>
+                </summary>
+                <p className={styles.answer}>{item.answer}</p>
+              </details>
+            ))}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

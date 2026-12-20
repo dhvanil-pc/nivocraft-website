@@ -1,0 +1,222 @@
+.section {
+  padding-block: 112px;
+  background: var(--color-bg-subtle);
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+/* One column on small screens: heading, preview, features, button. */
+.grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.heading,
+.preview,
+.features,
+.cta {
+  min-inline-size: 0;
+}
+
+.heading > div {
+  margin-block-end: 0;
+}
+
+.figure {
+  margin: 0;
+}
+
+.caption {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.caption svg {
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--color-accent);
+}
+
+.list {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+/* Linework drawn straight on the section, with no tile behind it. */
+.art {
+  inline-size: 3rem;
+  block-size: 3rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mint {
+  fill: var(--brand-electric-mint);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.dot {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.mintGroup {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .feature:hover .mint {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .feature:hover .mintGroup {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .feature:hover .mintGroup .mint {
+    transform: none;
+  }
+}
+
+.featureTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.featureText {
+  margin: var(--space-1) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-text-body);
+  text-wrap: pretty;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  gap: var(--space-3);
+}
+
+.cta p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    /* 60:40 — the video gets the wider column. */
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      'heading heading'
+      'preview features'
+      'preview cta';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-10);
+    row-gap: var(--space-5);
+    align-items: start;
+  }
+
+  .heading {
+    grid-area: heading;
+    max-inline-size: none;
+  }
+
+  .heading p {
+    max-inline-size: 48rem;
+  }
+
+  .features {
+    grid-area: features;
+  }
+
+  .cta {
+    grid-area: cta;
+  }
+
+  /* The video's top edge lines up with the first feature. */
+  .preview {
+    grid-area: preview;
+    align-self: start;
+    grid-row: 2 / span 2;
+  }
+}
+
+/* One line where the width allows; below 1200px it wraps as before. */
+@media (min-width: 1200px) {
+  .heading h2 {
+    max-inline-size: none;
+    font-size: clamp(2rem, 2.85vw, 2.5rem);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding-block: var(--section-padding-block);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .grid {
+    gap: var(--space-6);
+  }
+
+  .cta {
+    justify-self: stretch;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .cta p {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mint,
+  .mintGroup {
+    transition: none;
+  }
+}

@@ -1,0 +1,209 @@
+.hero {
+  padding-block: calc(var(--nav-height-mobile) + var(--space-12)) var(--space-18);
+  background: var(--color-bg-hero);
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.copy {
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  inline-size: 32px;
+  block-size: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--brand-deep-teal);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.05rem + 2.9vw, 3.5rem);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.lead {
+  max-inline-size: 31em;
+  margin: var(--space-6) 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-10);
+}
+
+.assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.assurances li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.assurances svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.visual {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.photo {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 10 / 11;
+  object-fit: cover;
+  object-position: 70% 22%;
+  border-radius: var(--radius-2xl);
+  background: var(--color-placeholder);
+}
+
+/* The conversation card overlaps the photo's lower-left corner, clear of the receptionist's face. */
+.notification {
+  position: absolute;
+  inset-inline-start: calc(var(--space-8) * -1);
+  inset-block-end: calc(var(--space-8) * -1);
+  inline-size: 19rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block-start: calc(var(--nav-height-desktop) + var(--space-14));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .copy {
+    grid-column: 1 / span 6;
+  }
+
+  .visual {
+    grid-column: 7 / span 6;
+    margin-inline-start: var(--space-8);
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    row-gap: var(--space-12);
+  }
+
+  .visual {
+    max-inline-size: 640px;
+  }
+
+  .notification {
+    inset-inline-start: var(--space-4);
+    inset-block-end: var(--space-4);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-block: calc(var(--nav-height-mobile) + var(--space-8)) var(--space-12);
+  }
+
+  .grid {
+    row-gap: var(--space-8);
+  }
+
+  .eyebrow {
+    margin-block-end: var(--space-4);
+    font-size: 0.75rem;
+  }
+
+  /* Tracks the narrow column so the headline holds three lines from 360px up. */
+  .title {
+    font-size: clamp(2rem, 9vw, 2.25rem);
+  }
+
+  .lead {
+    margin-block-start: var(--space-4);
+    font-size: 1.0625rem;
+  }
+
+  .ctas {
+    margin-block-start: var(--space-7);
+    gap: var(--space-3);
+  }
+
+  .ctas > * {
+    inline-size: 100%;
+  }
+
+  .assurances {
+    margin-block-start: var(--space-5);
+    gap: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+  }
+
+  .photo {
+    aspect-ratio: 6 / 5;
+    object-position: 72% 18%;
+  }
+
+  .notification {
+    position: relative;
+    inset: auto;
+    inline-size: min(19rem, 100% - var(--space-6));
+    margin: calc(var(--space-16) * -1) auto 0;
+  }
+}

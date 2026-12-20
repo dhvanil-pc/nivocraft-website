@@ -1,0 +1,31 @@
+.page {
+  max-inline-size: var(--container-xl);
+  min-block-size: 50svh;
+  margin-inline: auto;
+  /* The header floats over the page, so its height is added to the space above the title. */
+  padding: calc(var(--nav-height-desktop) + var(--space-16)) var(--container-padding-inline)
+    var(--space-20);
+}
+
+.page p {
+  max-inline-size: var(--measure);
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.035em;
+}
+
+.section {
+  margin-block-start: var(--space-10);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}

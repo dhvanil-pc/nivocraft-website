@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Environment (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+
+# Claude Code local-only files
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Third-party skill engine caches
+.impeccable/
+.taste-skill/

@@ -1,0 +1,396 @@
+.section {
+  /* The frame adds its own block padding, so the total stays 88px. */
+  padding-block: calc(88px - var(--space-6));
+  background: var(--glow-section-bottom), var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+/* The pinned frame carries the glow instead, so it stays in view for the whole scroll. */
+.sectionPinned {
+  padding-block: 0;
+  background: var(--color-bg-inverse);
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.heading {
+  grid-area: heading;
+  margin: 0;
+}
+
+/* One sticky container holds the heading, the options and the preview. When it fits the window
+   it is exactly the window below the navbar, so there is no blank space under the content. */
+.pinFrame {
+  inset-block-start: var(--nav-height-desktop);
+  padding-block: var(--space-6);
+}
+
+.pinned .pinFrame {
+  position: sticky;
+  display: grid;
+  align-content: center;
+  block-size: calc(100svh - var(--nav-height-desktop));
+  background: var(--glow-section-bottom);
+}
+
+.layout {
+  display: grid;
+  grid-template-areas:
+    'heading'
+    'tabs'
+    'stage';
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.tabs {
+  grid-area: tabs;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tab {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  inline-size: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--color-text-inverse-dim);
+  text-align: start;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+/* Hover only brightens the text and draws a faint outline; the filled state is reserved for the selected tab. */
+.tab:not(.tabSelected):hover {
+  color: var(--color-text-inverse);
+  border-color: var(--color-border-dark);
+}
+
+.tab:focus-visible,
+.control:focus-visible,
+.solvesLink:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+.tabSelected {
+  color: var(--color-text-inverse);
+  border-color: var(--color-mint);
+  background: color-mix(in srgb, var(--color-mint) 10%, transparent);
+}
+
+/* Nudged to line up with the first line of the title. */
+.tabIcon {
+  display: grid;
+  flex: none;
+  margin-block-start: 2px;
+  transition: var(--transition-colors);
+}
+
+.tabSelected .tabIcon {
+  color: var(--color-mint);
+}
+
+.tabTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.tabText {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Opens under the selected title while the previous one closes at the same speed. */
+.tabDescription {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 450ms var(--ease-standard),
+    opacity 200ms var(--ease-standard),
+    visibility 0s 450ms;
+}
+
+.tabSelected .tabDescription {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 450ms var(--ease-standard),
+    opacity 350ms 100ms var(--ease-standard),
+    visibility 0s;
+}
+
+.tabDescriptionText {
+  overflow: hidden;
+  min-block-size: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-text-inverse-secondary);
+  text-wrap: pretty;
+}
+
+/* Spacing lives inside the clipped text so it collapses with it; removing it would leave a gap when closed. */
+.tabDescriptionText::before {
+  content: '';
+  display: block;
+  block-size: var(--space-1);
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  min-inline-size: 0;
+}
+
+.control {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.control:hover {
+  border-color: var(--color-mint);
+}
+
+.panels {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+/* Shared rows keep every preview's top edge in the same place. */
+.panel {
+  display: grid;
+  grid-area: 1 / 1 / span 3;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+  visibility: hidden;
+  transition: visibility 0s 450ms;
+}
+
+/* Each card is as tall as its content; the cell keeps the tallest height, so nothing shifts. */
+.panel > :last-child {
+  grid-row: 3;
+  align-self: start;
+}
+
+/* Fades only once the new card covers it, for the part of a taller card left showing. */
+.panel:not(.panelSelected) > :last-child {
+  opacity: 0;
+  transition: opacity 200ms 250ms var(--ease-standard);
+}
+
+/* The new preview fades in over the old one, which stays solid beneath it, so nothing flashes. */
+.panelSelected {
+  z-index: 1;
+  visibility: visible;
+  transition: none;
+  animation: reveal 450ms var(--ease-standard);
+}
+
+.panel:not(.panelSelected) > :not(:last-child) {
+  opacity: 0;
+  transition: opacity 150ms var(--ease-standard);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones only: wider screens show the description under the selected title. */
+.description {
+  display: none;
+  grid-row: 1;
+  margin: 0;
+  padding-inline-end: 3.75rem;
+  line-height: 1.5;
+  color: var(--color-text-inverse);
+  text-wrap: pretty;
+}
+
+.solves {
+  display: flex;
+  grid-row: 2;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  margin-block-end: var(--space-4);
+  padding-inline-end: 3.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-inverse-soft);
+}
+
+/* Matches the links' padding so the label shares their baseline. */
+.solves > span {
+  padding-block: var(--space-1);
+}
+
+.solvesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Compact pills: a faint teal fill, a thin mint edge and no underline. */
+.solvesLink {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-mint) 35%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-mint);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    background-color 200ms var(--ease-standard),
+    border-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard);
+}
+
+.solvesLink:hover {
+  border-color: var(--color-mint);
+  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  color: var(--color-mint-hover);
+}
+
+/* The list sits above the preview here, so a one-line description must not move it. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tabSelected .tabDescriptionText {
+    min-block-size: calc(3em + var(--space-1));
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      'heading heading'
+      'tabs stage';
+    column-gap: 72px;
+  }
+
+  /* Pinned, the heading moves into the left column so heading, options and preview all fit in
+     the window below the navbar. Unpinned, it spans the top, which keeps the height steady
+     while the selected description changes. */
+  .pinned .layout {
+    grid-template-areas:
+      'heading stage'
+      'tabs stage';
+    row-gap: var(--space-8);
+  }
+
+  .pinned .stage {
+    align-self: center;
+  }
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding-block: calc(var(--section-padding-block) - var(--space-8));
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: calc(56px - var(--space-6));
+  }
+
+  .layout {
+    gap: var(--space-6);
+  }
+
+  /* Two columns keep all six options visible and the preview close below them. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tab {
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 3.5rem;
+    padding: var(--space-2) var(--space-3);
+    border-color: var(--color-border-dark);
+  }
+
+  .tabSelected {
+    border-color: var(--color-mint);
+  }
+
+  .tabIcon,
+  .tabDescription {
+    display: none;
+  }
+
+  .tabTitle {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0;
+  }
+
+  .description {
+    display: block;
+    font-size: 1rem;
+  }
+
+  .solves {
+    align-items: flex-start;
+    min-block-size: 0;
+    margin-block: var(--space-3) var(--space-5);
+    padding-inline-end: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tabIcon,
+  .tabDescription,
+  .tabSelected .tabDescription,
+  .control,
+  .solvesLink,
+  .panel,
+  .panel:not(.panelSelected) > * {
+    transition: none;
+  }
+
+  .panelSelected {
+    animation: none;
+  }
+}

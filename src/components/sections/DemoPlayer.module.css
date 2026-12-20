@@ -1,0 +1,78 @@
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-inverse);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(3.5rem, 12%, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-electric-mint);
+  box-shadow: var(--shadow-md);
+  font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+  /* Optical centering: a play triangle sits slightly left of its box. */
+  padding-inline-start: 0.12em;
+  color: var(--color-bg-inverse);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.note {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .frame:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .frame:hover .play {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .play {
+    transition: none;
+  }
+
+  .frame:hover,
+  .frame:hover .play {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .frame {
+    border-radius: var(--radius-xl);
+  }
+}

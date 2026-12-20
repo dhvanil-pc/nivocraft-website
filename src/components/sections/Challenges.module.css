@@ -1,0 +1,304 @@
+.section {
+  padding-block: 112px;
+  background: var(--color-bg-challenges);
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.grid {
+  /* No row gap: the heading carries its own space below. */
+  display: grid;
+  align-items: start;
+}
+
+.shot {
+  position: relative;
+  margin: 0;
+}
+
+.image {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 10 / 11;
+  object-fit: cover;
+  /* Her face and phone sit in the upper middle; the table below is what the card covers. */
+  object-position: 45% 30%;
+  border-radius: var(--radius-2xl);
+  background: var(--color-placeholder);
+  outline: 1px solid var(--color-border-soft);
+  outline-offset: -1px;
+}
+
+/* The card hangs off the lower edge so it never covers the desk. */
+.noteWrap {
+  /* Mirrors the hero: the card overlaps the photo's lower-right corner, below her face and phone. */
+  position: absolute;
+  inset-inline-end: calc(var(--space-8) * -1);
+  inset-block-end: calc(var(--space-8) * -1);
+  inline-size: 18.5rem;
+  max-inline-size: calc(100% - var(--space-6));
+}
+
+.toggle {
+  display: none;
+}
+
+.heading,
+.challenges {
+  min-inline-size: 0;
+}
+
+/* The description sits 36px above the first card. */
+.headingInner {
+  margin-block-end: 2.25rem;
+}
+
+/* Six separate cards with a small gap between them. */
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: 4.75rem;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--color-border-item) 70%, transparent);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-bg-inverse) 6%, transparent),
+    0 6px 16px -8px color-mix(in srgb, var(--color-bg-inverse) 14%, transparent);
+  /* Keeps a row a "Solves" link scrolls to clear of the navbar. */
+  scroll-margin-block-start: calc(var(--nav-height-desktop) + var(--space-4));
+  transition:
+    background-color 250ms var(--ease-standard),
+    border-color 250ms var(--ease-standard),
+    box-shadow 250ms var(--ease-standard),
+    transform 250ms var(--ease-standard);
+}
+
+/* Entrance timing applies to opacity only, so hover keeps its own 250ms transition. */
+.item[data-state='shown'] {
+  transition:
+    opacity var(--duration-slow) var(--ease-standard) var(--reveal-delay, 0ms),
+    background-color 250ms var(--ease-standard),
+    border-color 250ms var(--ease-standard),
+    box-shadow 250ms var(--ease-standard),
+    transform 250ms var(--ease-standard);
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-challenge-icon-bg);
+  color: var(--color-challenge-icon);
+  transition:
+    background-color 250ms var(--ease-standard),
+    color 250ms var(--ease-standard);
+}
+
+/* A small lift with a mint tint and teal edge. The rows are not links, so no pointer or arrow. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .item[data-state='shown']:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (hover: hover) {
+  .item:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--color-mint) 14%, var(--color-surface));
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-accent) 10%, transparent),
+      0 14px 28px -12px color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  .item:hover .iconWrap {
+    background: color-mix(in srgb, var(--color-mint) 32%, var(--color-surface));
+    color: var(--color-accent-strong);
+  }
+}
+
+/* Marks the row a "Solves" link in Solutions points to. Written after the hover rule to win. */
+.item:target {
+  background: var(--color-surface-mint);
+}
+
+.item:target .iconWrap {
+  background: var(--color-challenge-icon-bg);
+}
+
+.itemTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.itemText {
+  margin: var(--space-1) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-text-body);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  /* A jump here lands with the photo at its pinned position, so the card is never cut off. */
+  .section {
+    /* The page already scrolls 80px below the top (scroll-padding) and the section has 112px of padding. */
+    scroll-margin-block-start: calc(
+      var(--nav-height-desktop) + var(--space-6) - 112px - var(--space-20)
+    );
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'shot heading'
+      'shot challenges';
+    grid-template-rows: auto 1fr;
+    column-gap: 88px;
+  }
+
+  .heading {
+    grid-area: heading;
+  }
+
+  .shot {
+    grid-area: shot;
+    /* Top-aligned with the eyebrow so the photo starts level with the heading. */
+    align-self: start;
+    /* Photo (10:11, as in the hero) plus the card hanging below it must fit the window under the navbar, so a tall
+       window leaves the photo at the column width and a short one narrows it, never clipping the card. */
+    max-inline-size: max(17rem, calc((100svh - 190px) * 0.909));
+  }
+
+  .challenges {
+    grid-area: challenges;
+  }
+}
+
+/*
+ * The photo holds in the visible band below the navbar while the list scrolls. Both insets are
+ * needed: with the top inset alone a centered block could never be pulled up into view.
+ * Short windows skip this.
+ */
+@media (min-width: 1024px) and (min-height: 620px) {
+  .shot {
+    position: sticky;
+    inset-block: calc(var(--nav-height-desktop) + var(--space-6)) var(--space-6);
+  }
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding-block: var(--section-padding-block);
+  }
+
+  .challenges {
+    margin-block-start: var(--space-12);
+  }
+
+  .shot {
+    max-inline-size: 640px;
+    margin-block-end: var(--space-6);
+  }
+
+  .image {
+    aspect-ratio: 6 / 5;
+  }
+
+  .noteWrap {
+    inset-inline-end: var(--space-4);
+    inset-block-end: calc(var(--space-6) * -1);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .image {
+    border-radius: var(--radius-xl);
+  }
+
+  /* On a phone the card would cover the photo, so it hangs from the lower edge instead. */
+  .image {
+    aspect-ratio: 1;
+  }
+
+  .noteWrap {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    max-inline-size: none;
+    margin: calc(var(--space-10) * -1) var(--space-3) 0;
+  }
+
+  .list {
+    border-radius: var(--radius-xl);
+  }
+
+  .item {
+    gap: var(--space-3);
+    min-block-size: auto;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .itemTitle {
+    font-size: 1.1875rem;
+  }
+
+  .itemText {
+    font-size: 1rem;
+  }
+
+  .extra {
+    display: none;
+  }
+
+  .expanded .extra {
+    display: grid;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    margin-block-start: var(--space-3);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: 0.96875rem;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .toggle:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+}

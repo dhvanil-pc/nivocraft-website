@@ -1,0 +1,95 @@
+# Significant website work
+
+Append one dated entry per significant task with scope, owners, decisions, affected areas, verification and open items.
+
+## 2026-12-19 — Claude Code configuration
+
+Replaced project routing with a root coordinator, six specialist definitions, five workflows and three scoped rules. Preserved the previous configuration in an external backup. Validation and runtime limitations are reported in the implementation handoff.
+
+## 2026-12-20 — About NivoCraft redesign
+
+Rebuilt the About section on a dark layout from the approved reference: founder card, quote, 2x2 differentiators, CTAs, reassurance row and integration logos, with a small Reveal entrance component. Reviewed by ui-ux-designer (8.5/10 before fixes), copywriter and qa-reviewer; layout fixes and logo note applied. Verified: tsc, lint, build, e2e 57 passed/3 skipped, browser checks at 360/800/1100/1440. Open: real founder photo (placeholder in use), confirm reporting claim in differentiator 4, docs prettier warnings predate this work.
+
+## 2026-12-20 — About section trust refinement
+
+Reworked About copy around client concerns (plain English, built around the clinic, team stays in charge, support after launch), added "Why choose NivoCraft?" subheading, three non-overlapping trust indicators, optional founder LinkedIn link (NEXT_PUBLIC_FOUNDER_LINKEDIN_URL, https only), ~12% less padding, muted slate text. Reviewed by copywriter (8.5), ui-ux-designer (8.6) and qa-reviewer. Open: real founder photo, founder LinkedIn URL, owner confirmation of founder-led delivery, post-launch alerting, and human-handoff claims.
+
+## 2026-12-20 — How It Works step cards
+
+Replaced the single container with four step cards (numbered pills, icons, arrows on desktop, chevrons on phones, tinted final step), primary booking CTA unchanged. Copy refined: step 2 "Map your current workflow", step 4 "Test, launch and refine". Reviewed by copywriter, ui-ux-designer (8.8) and qa-reviewer. Verified: tsc, lint, build, e2e 57 passed/3 skipped, no overflow at 360-1280.
+
+## How It Works polish (cards, numerals, motion)
+
+- Tinted cards with layered shadow, header-row numerals, centered CTA, staggered reveal, hover elevation, arrow entrance; reduced-motion safe. Four columns now start at 1200px. Files: HowItWorks.tsx and its CSS module only.
+
+## Security section redesign and How It Works polish
+
+- Security: compact two-column dark section, three commitments with icons and dividers; flow diagram, six items and footnote removed; copy reviewed by copywriter; light band ends the section so the following CTA card reads as separate. Updated home e2e heading expectation. How It Works: deep-teal numerals, divider spacing, softer final card and CTA shadow.
+
+## Security refinement and mid CTA banner
+
+- Security: heading "Your clinic. Your control.", refined copy ("where legally required" BAA), larger greener icons, faint teal wash, ~12% less padding, light bottom band removed. Mid CTA: grey strip removed, navy-to-teal gradient, larger icon, shorter description, "No pressure. No commitment." note, button hover/press feedback, tighter gap before How It Works.
+
+## 2026-12-20 — Before & After redesign and founder photo
+
+- Before & After rebuilt as two equal comparison cards (coral-tinted Before, mint After, VS badge, row-aligned via subgrid), stacked on mobile; copy refined (headline "The same day, handled differently"). Agents: ui-ux-designer, copywriter. Files: BeforeAfter.tsx/.module.css, home.ts, types/home.ts.
+- About founder photo replaced with the supplied portrait (`public/images/about/founder.webp`); placeholder SVG removed.
+- Checks: tsc/eslint pass, build passes, e2e 58 passed + 1 flaky (passed on rerun), 5 skipped.
+
+## 2026-12-20 — Challenges refinement
+
+- Photo block centered against heading + list on desktop (sticky now uses top and bottom insets), mint-tinted section background, slate-blue icon containers, refined list card and rows with a faint non-clickable hover, new "Illustrative example" tag on the missed-inquiry card, card entrance via Reveal, and an `ElapsedCounter` (counts to 10 hr 43 min on scroll-in; final value only for screen readers, reduced motion and no-JS). Copy tightened per copywriter. Agents: ui-ux-designer (spec, review 8.5/10), copywriter.
+- Open: owner must supply the unattended reception-desk photo (current image is still the flower-vase counter); update alt/size/`image.focus` in home.ts when it lands.
+- Checks: tsc/eslint pass, build passes, e2e 61 passed / 7 skipped / 0 failed.
+
+## 2026-12-20 — Demo section refinement
+
+- Chat preview removed. The Demo section now has a blank 16:9 placeholder (centered play mark, "Demo video coming soon" note) in a 60:40 grid, its top aligned with the first feature. Heading is one line from 1200px. New description, eyebrow "Demo", feature gap 1.25rem to 1.1rem, border/shadow/hover on the frame.
+- To add the video, set `demo.video.src` (and `poster`) in home.ts. The `<video>` branch still needs a captions track.
+- Agents: ui-ux-designer, copywriter, qa-reviewer.
+- Open: owner to confirm the "Book a Live Demo" label (shared label is "Book a Free Strategy Call"), the "in seconds" and "approved price list" claims, and the FAQ line "Watch the demo above" (outside this section, untouched).
+
+## 2026-12-20 — Brand assets, Cal.com booking dialog, legal pages
+
+- Brand: the four logo JPGs were cut to transparent PNGs in `public/brand/` (`nivocraft-logo-horizontal-dark|light`, `nivocraft-icon-round`, `nivocraft-logo-round-wordmark`), registered in `src/config/brand.ts`, with logo heights as tokens. Header and footer use the horizontal logo, the automation hub uses the round icon, and the structured-data logo points at the round icon. Favicon files (`favicon.ico`, `icon.png`, `apple-icon.png`) now live in `src/app`, and the old SVG icon and N mark were deleted.
+- Booking: `BOOKING_URL` (https://cal.com/nivocraft/discovery-call) in `src/config/business.ts` feeds the shared CTA, so every booking button uses it. The env variable `NEXT_PUBLIC_BOOKING_URL` was removed. Booking links open Cal.com's own dark pop-up on the same page (their embed script, started by `BookingDialog` on the first click only; the page shows dimmed behind it, with a close icon top right). Without JavaScript, or on a modified click or a failed start, the link opens Cal.com in a new tab.
+- Legal: privacy, terms and cookie text drafted from what the site really does (no forms, analytics or own cookies; Cal.com handles booking). Still `noIndex`. Needs a lawyer's review, and the governing-law state is a placeholder in wording.
+- Agents: qa-reviewer. Fixes applied: drawer closes before the pop-up opens, token for the logo size, vendor names removed from the policy.
+
+## 2026-12-20 — Challenges cards and page-wide entrance animation
+
+- Challenges: the six rows are now separate cards with a 12px gap (border, radius, soft shadow each) instead of one panel with dividers.
+- Animation: one entrance language everywhere (500ms, standard ease, 16px rise, 90ms stagger capped at five steps via `staggerDelay`). Hero content now animates on load with the `enter-rise` / `enter-fade` classes in `animations.css`. Challenges (heading, photo, each card), Solutions (heading, tab list, preview), Security, FAQ, mid CTA, final CTA, Before and After heading and How it works heading and button now use `Reveal`. `Reveal` accepts pass-through props and a ref, and its stagger helper lives in `src/lib/utils/stagger.ts`. Reduced motion shows everything at once.
+
+## 2026-12-20: Hero, Challenges, Solutions pin, About refinements
+
+- Hero: new description and "Watch Demo" (outlined play icon), reassurance row, new photo (`hero-front-desk-consultation.webp`), and a five-step animated booking conversation (`HeroConversation`) that plays once, reserves its space and shows the finished state for reduced motion or no scripts.
+- Challenges: compact cards with the mint/teal 250ms hover, note now "Without automation / Still unanswered at 8:30 AM" mirroring the Hero card; description gap 36px; photo top-aligned. The flower photo is still the old one: no image generator was available.
+- Solutions: heading, options and preview now live in one sticky frame sized to the window below the navbar; the frame pins only when the content measures as fitting; track height trimmed so the page moves on right after the last solution; shared `--glow-section-bottom` token. Root cause: the heading sat outside the sticky frame with a fixed 112px offset (navbar is 76px) and the track added a full step per solution.
+- About: copywriter-led "What you can count on" trust copy; background now matches the other dark sections.
+- Owner to confirm: scope-before-build, founder as direct contact after launch, "Nothing to sign first", "24/7" and the reassurance row.
+
+## 2026-12-20 — Site copy audit, FAQs, trust points and platform logos
+
+- Copy: unsupported speed, voice-call and confirmed-integration claims removed from Solutions, Demo and Before and After; the demo button now uses the shared CTA label. Written scope and documented handover sit in About, privacy and human oversight in Security. FAQ rewritten from 6 to 10 questions after web research on buyer concerns.
+- Logos: new "Built around the tools you already use" row in How it works. Google Calendar now uses Google's own SVG and Instagram the Simple Icons glyph; both also feed the final CTA hub.
+- Agents: copywriter (6.5 before, about 8 expected), ui-ux-designer (8.3 before fixes). The hero was built in a parallel session; its footer spacing was fixed here.
+- Owner to confirm: the supported channels, BAA signing, reporting, written proposal, handover guide, founder as post-launch contact. Open: demo video.
+
+## 2026-12-20 — Founder-led About section, smaller hero card
+
+- About: owner-supplied headline, first-person introduction, role and direct email; four reasons reworded to cover before, during, at launch and after; reassurance row removed because the hero already says it; compact portrait on phones. The LinkedIn link stays hidden until `NEXT_PUBLIC_FOUNDER_LINKEDIN_URL` is set.
+- Hero: conversation card 336px to 304px wide with slightly smaller text.
+
+## 2026-12-20: Site audit (SEO, copy, visual)
+
+- SEO: home title/description now lead with "AI receptionist for med spas"; site-wide OG/Twitter preview image (`opengraph-image.tsx`) with `summary_large_image`; footer column titles are h3; unused JPGs removed; docs updated. Verified in rendered HTML: one h1, canonical, OG/Twitter tags, robots disallow and noindex in draft.
+- Copy: hero/seo/footer fields updated; further recommendations for the other blocks were sent to the session that owns them.
+- Not measured: Lighthouse (not installed, and draft noindex would fail its indexability check by design).
+- Owner to confirm: hello@nivocraft.com mailbox, BAAs, integrations (Instagram, WhatsApp, CRM), handover and support terms.
+
+## 2026-12-20: Launch readiness
+
+- Home page no longer hard-codes `noindex`; indexing now follows `siteEnv.allowIndexing` (production env + site URL). Home added to `PUBLISHED_STATIC_ROUTES`. Verified on a production build with example env: robots allow, sitemap lists `/`, canonical and og:image present, legal pages and `/preview` stay hidden.
+- Hero secondary button is now "See how it works" (the demo video is still a placeholder).
+- Added `docs/launch-checklist.md` with the production env values and owner confirmations.

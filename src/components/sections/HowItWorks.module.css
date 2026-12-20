@@ -1,0 +1,417 @@
+.section {
+  padding-block: 88px 80px;
+  background: var(--color-bg);
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The li only handles the entrance; hover lives on .card so it never inherits the stagger delay. */
+.step {
+  position: relative;
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-4);
+  border: 1px solid var(--color-mint-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Final step: a soft mint tint to show the automation is live. */
+.final {
+  border-color: color-mix(in srgb, var(--color-mint-pressed) 45%, var(--color-border));
+  background: var(--color-surface-mint);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  line-height: 1;
+}
+
+.countLabel {
+  margin-inline-end: -0.12em;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--brand-soft-teal);
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border: 1px solid var(--color-mint-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-mint);
+  color: var(--color-accent);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.final .iconBox {
+  background: var(--color-mint-pressed-soft);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-mint-pressed);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+
+  .card:hover .iconBox {
+    background: var(--color-mint-pressed-soft);
+  }
+
+  .step:hover .arrow svg {
+    transform: translateX(2px);
+  }
+}
+
+.title {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.text {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--space-8) / -2 - 1rem);
+  z-index: 1;
+  display: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-mint-pressed);
+  transform: translateY(-50%);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.arrow svg {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+/* Each arrow lands just after its own card, reading left to right as progression. */
+.step[data-state='pending'] .arrow {
+  opacity: 0;
+  transform: translate(-6px, -50%);
+}
+
+.step[data-state='shown'] .arrow {
+  opacity: 1;
+  transform: translateY(-50%);
+  transition:
+    opacity 350ms var(--ease-standard) calc(var(--reveal-delay, 0ms) + 300ms),
+    transform 350ms var(--ease-standard) calc(var(--reveal-delay, 0ms) + 300ms),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+/* Pointing at a step fills every arrow that leads to it. */
+@media (hover: hover) {
+  .steps:not([data-playing]) .step:has(~ .step:hover) .arrow {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+  }
+}
+
+/* One pass through the process each time it scrolls into view: card, arrow, next card. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .steps {
+    --beat: 1000ms;
+  }
+
+  .step:nth-child(1) {
+    --turn: 0;
+  }
+
+  .step:nth-child(2) {
+    --turn: 1;
+  }
+
+  .step:nth-child(3) {
+    --turn: 2;
+  }
+
+  .step:nth-child(4) {
+    --turn: 3;
+  }
+
+  .steps[data-playing] .card {
+    animation: card-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
+  }
+
+  .steps[data-playing] .iconBox {
+    animation: icon-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
+  }
+
+  .steps[data-playing] .arrow {
+    animation: arrow-turn 900ms var(--ease-standard) calc(1500ms + var(--turn) * var(--beat));
+  }
+
+  .steps[data-playing] .arrow svg {
+    animation: arrow-nudge 900ms var(--ease-standard) calc(1500ms + var(--turn) * var(--beat));
+  }
+}
+
+@keyframes card-turn {
+  30%,
+  65% {
+    border-color: var(--color-accent);
+  }
+}
+
+@keyframes icon-turn {
+  30%,
+  65% {
+    background: var(--color-mint-pressed-soft);
+  }
+}
+
+@keyframes arrow-turn {
+  30%,
+  65% {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    scale: 1.1;
+  }
+}
+
+@keyframes arrow-nudge {
+  30%,
+  65% {
+    translate: 3px;
+  }
+}
+
+.tools {
+  margin-block-start: var(--space-12);
+  text-align: center;
+}
+
+.toolsLabel {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.toolList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.toolsNote {
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-8);
+}
+
+.cta a {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 12%, transparent);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .cta a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+}
+
+.cta a:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+@media (min-width: 1200px) {
+  .arrow {
+    display: grid;
+  }
+
+  /* Titles stay on one line here, so descriptions start level without reserved space. */
+  .title {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding-block: var(--section-padding-block);
+  }
+}
+
+@media (max-width: 1199px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  .cta {
+    margin-block-start: var(--space-8);
+  }
+
+  .cta > * {
+    inline-size: 100%;
+    max-inline-size: 22rem;
+  }
+
+  /* Stacked cards enter one at a time, so no stagger delay is needed. */
+  .steps .step[data-state='shown'] {
+    transition-delay: 0ms;
+  }
+
+  /* Between stacked cards the arrow points down, and fills once the next step is reached. */
+  .arrow {
+    inset-block-start: calc(100% + var(--space-8) / 2);
+    inset-inline: calc(50% - 1rem) auto;
+    display: grid;
+  }
+
+  .arrow svg {
+    rotate: 90deg;
+  }
+
+  .step:has(+ .step[data-state='shown']) .arrow {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .number,
+  .iconBox,
+  .arrow,
+  .arrow svg,
+  .cta a {
+    transition: none;
+  }
+
+  .card:hover,
+  .cta a:hover,
+  .cta a:active,
+  .step:hover .arrow svg {
+    transform: none;
+  }
+
+  .step[data-state='pending'] .arrow {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}

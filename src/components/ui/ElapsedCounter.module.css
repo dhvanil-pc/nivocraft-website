@@ -1,0 +1,24 @@
+.counter {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The hidden copy holds the final width, so counting never shifts the layout. */
+.ghost,
+.visual {
+  grid-area: 1 / 1;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
