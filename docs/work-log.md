@@ -93,3 +93,9 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Home page no longer hard-codes `noindex`; indexing now follows `siteEnv.allowIndexing` (production env + site URL). Home added to `PUBLISHED_STATIC_ROUTES`. Verified on a production build with example env: robots allow, sitemap lists `/`, canonical and og:image present, legal pages and `/preview` stay hidden.
 - Hero secondary button is now "See how it works" (the demo video is still a placeholder).
 - Added `docs/launch-checklist.md` with the production env values and owner confirmations.
+
+## 2026-12-20: Live SEO audit of nivocraft.com
+
+- Live site was built without `NEXT_PUBLIC_SITE_ENV` / `NEXT_PUBLIC_SITE_URL` (they are read at build time), so robots, sitemap, canonical, Open Graph and JSON-LD all used localhost and noindex. Code was correct; fix is to set both variables on Hostinger and rebuild.
+- `next.config.ts`: www redirects to the apex domain (308) on indexable builds, adds `X-Content-Type-Options` and `Referrer-Policy`, and prints a build warning when a production build would be noindex.
+- Verified on a local production build with the live values: robots allow, sitemap and canonical use https://nivocraft.com, no localhost left, www redirect works. Not yet deployed.
