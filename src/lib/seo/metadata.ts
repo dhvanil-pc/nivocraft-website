@@ -13,7 +13,10 @@ export const rootMetadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  robots: siteEnv.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  robots: siteEnv.allowIndexing
+    ? { index: true, follow: true, 'max-image-preview': 'large' }
+    : { index: false, follow: false },
+  authors: [{ name: SITE.name }],
   openGraph: { siteName: SITE.name, locale: SITE.locale, type: 'website' },
   twitter: { card: 'summary_large_image' },
   // Google Search Console HTML-tag verification; the value is public by design.
@@ -30,6 +33,9 @@ export interface PageMetadataInput {
   path: string;
   image?: ImageAsset;
   noIndex?: boolean;
+  /** Social sharing text, when it differs from the search title and description. */
+  openGraph?: { title: string; description: string };
+  twitterDescription?: string;
 }
 
 /** Builds unique, canonical page metadata. Use in every page's metadata export. */
@@ -39,6 +45,8 @@ export function createMetadata({
   path,
   image,
   noIndex = false,
+  openGraph,
+  twitterDescription,
 }: PageMetadataInput): Metadata {
   const preview = image ?? SITE.ogImage;
   const images = [
@@ -50,8 +58,8 @@ export function createMetadata({
     description,
     alternates: { canonical: path },
     openGraph: {
-      title,
-      description,
+      title: openGraph?.title ?? title,
+      description: openGraph?.description ?? description,
       url: path,
       siteName: SITE.name,
       locale: SITE.locale,
@@ -61,8 +69,8 @@ export function createMetadata({
     twitter: {
       // Every page inherits the site-wide opengraph-image, so the large card is the default.
       card: 'summary_large_image',
-      title,
-      description,
+      title: openGraph?.title ?? title,
+      description: twitterDescription ?? description,
       images: [preview.src],
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),

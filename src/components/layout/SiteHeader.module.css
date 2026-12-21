@@ -44,7 +44,7 @@
 }
 
 .logo {
-  block-size: var(--logo-height-header);
+  block-size: calc(var(--logo-height-header) - 4px);
   inline-size: auto;
 }
 
@@ -75,8 +75,10 @@
 .brand:focus-visible,
 .link:focus-visible,
 .drawerLink:focus-visible {
-  outline: 3px solid var(--color-mint);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-mint);
+  outline-offset: 4px;
+  /* One ring on the dark bar: drop the global light ring under the outline. */
+  box-shadow: none;
 }
 
 .link {

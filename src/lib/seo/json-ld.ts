@@ -81,6 +81,24 @@ export function serviceJsonLd({
   };
 }
 
+export interface PersonJsonLdInput {
+  name: string;
+  jobTitle: string;
+  /** Verified profile URLs only. */
+  sameAs?: readonly string[];
+}
+
+export function personJsonLd({ name, jobTitle, sameAs }: PersonJsonLdInput): JsonLdObject {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name,
+    jobTitle,
+    worksFor: { '@id': ORGANIZATION_ID },
+    sameAs: sameAs && sameAs.length > 0 ? [...sameAs] : undefined,
+  };
+}
+
 export interface BreadcrumbItem {
   name: string;
   path: string;

@@ -99,3 +99,20 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Live site was built without `NEXT_PUBLIC_SITE_ENV` / `NEXT_PUBLIC_SITE_URL` (they are read at build time), so robots, sitemap, canonical, Open Graph and JSON-LD all used localhost and noindex. Code was correct; fix is to set both variables on Hostinger and rebuild.
 - `next.config.ts`: www redirects to the apex domain (308) on indexable builds, adds `X-Content-Type-Options` and `Referrer-Policy`, and prints a build warning when a production build would be noindex.
 - Verified on a local production build with the live values: robots allow, sitemap and canonical use https://nivocraft.com, no localhost left, www redirect works. Not yet deployed.
+
+## 2026-12-21: Hero, footer, SEO and copy pass
+
+- Hero: smaller photo and card, more space under the mobile navbar, eyebrow now content-driven. Navbar logo 4px smaller on mobile. Demo: dividers between the four feature points. Challenges: taller list so the photo stays sticky longer. Section headings are smaller on phones.
+- Footer: single-column mobile layout with a divider, centered legal links and copyright, Back to top moved out of the legal list; on desktop the legal links sit in a centered zone clear of the Back to top link.
+- SEO: title, description, Open Graph, Twitter text, theme color, `max-image-preview:large`, OG image alt, Service and Person JSON-LD on the home page; headings updated for Solutions, Comparison, About and FAQ; three FAQ entries added.
+- Copy: "where supported" wording for channels and integrations; hub labels in sentence case.
+- Open: owner to confirm 24/7 wording, channel support, no-show reporting and the LinkedIn URL for Person `sameAs`.
+
+## 2026-12-21: Mobile polish (Solutions, Demo, footer, FAQ, About)
+
+- Solutions on phones: one sideways row of pill tabs (selected pill scrolls into view as it rotates), no "Solves" chips, compact preview card. Mobile section height 1320px to 966px. UI agent score before: 5.5/10.
+- Demo: button on its own centered row under video and features; "Free, with no obligation" note removed (the button already says free); smaller caption; lighter feature type and 40px icons on phones. UI agent score before: 6/10 desktop, 7.5/10 mobile.
+- Hero buttons slightly smaller (48px). Chat animation timing tried faster, then restored to the original at the owner's request.
+- Footer phones: tighter rows (36px links) and spacing. FAQ phones: centered full-width button. Header: no leftover focus box after a mouse click on the logo or nav links.
+- Copy (owner's wording): FAQ H2 "Questions from clinic owners"; Before/After H2 "Same clinic. More bookings. Less manual work."; About H2 "Built for your clinic. Backed by a real person." with the owner's founder paragraph. These replace the SEO-brief headings for those sections.
+- Follow-up (same day): Demo CTA "See It Working in Your Clinic" with "Free strategy call · No obligation", centered under the video disclaimer (32px), video column 1.55fr; intro paragraph on one line from 1024px; 40px icons with matched optical centers; disclaimer 15px. Solutions phones: description in a tinted panel with the pause button inside; the pill row only scrolls on a new selection (fixes a lost tap right after load). Mid-page CTA button "Find Out What You Can Automate"; FAQ button "Let’s Talk About Your Clinic".

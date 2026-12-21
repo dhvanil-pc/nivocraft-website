@@ -71,6 +71,11 @@
     margin-block-end: var(--space-8);
   }
 
+  /* Phones: 28px keeps long headings to two or three lines. */
+  .title {
+    font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2rem);
+  }
+
   .description {
     font-size: 1.0625rem;
   }

@@ -14,7 +14,7 @@ export const SITE = {
     src: '/opengraph-image',
     width: 1200,
     height: 630,
-    alt: 'NivoCraft AI receptionist booking a med spa consultation after hours',
+    alt: 'NivoCraft AI receptionist and booking automation for med spas',
   },
   areaServed: 'US',
 } as const;

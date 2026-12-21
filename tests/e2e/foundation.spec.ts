@@ -36,10 +36,16 @@ test.describe('seo infrastructure', () => {
     expect(await sitemap.text()).toContain('<urlset');
   });
 
-  test('root layout emits Organization and WebSite JSON-LD', async ({ page }) => {
+  test('the home page emits Organization, WebSite, Service and Person JSON-LD', async ({
+    page,
+  }) => {
     await page.goto('/');
-    const json = await page.locator('script[type="application/ld+json"]').first().textContent();
-    const data = JSON.parse(json ?? '[]') as { '@type': string }[];
-    expect(data.map((item) => item['@type'])).toEqual(['Organization', 'WebSite']);
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((scripts) => scripts.map((script) => script.textContent ?? '[]'));
+    const types = blocks.flatMap((json) =>
+      (JSON.parse(json) as { '@type': string }[]).map((item) => item['@type']),
+    );
+    expect(types.sort()).toEqual(['Organization', 'Person', 'Service', 'WebSite']);
   });
 });

@@ -194,6 +194,20 @@
   .challenges {
     grid-area: challenges;
   }
+
+  /* A taller list gives the pinned photo room to hold while the rows scroll past, as in the FAQ. */
+  .list {
+    gap: var(--space-4);
+  }
+
+  .item {
+    min-block-size: 6.25rem;
+    padding-block: var(--space-5);
+  }
+
+  .image {
+    aspect-ratio: 1;
+  }
 }
 
 /*

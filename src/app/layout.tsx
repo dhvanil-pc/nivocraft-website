@@ -27,7 +27,7 @@ const manrope = Manrope({
 export const metadata: Metadata = rootMetadata;
 
 export const viewport: Viewport = {
-  themeColor: '#0b1f2a',
+  themeColor: '#0b202b',
   colorScheme: 'light',
 };
 

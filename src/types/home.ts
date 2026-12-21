@@ -20,6 +20,7 @@ export interface IconItem {
 }
 
 export interface HeroContent {
+  eyebrow: string;
   headline: HeadlineSegment[];
   description: string;
   primaryCta: CtaContent;
@@ -101,7 +102,13 @@ export interface HubTool {
 }
 
 export interface HomeContent {
-  seo: { title: string; description: string };
+  seo: {
+    title: string;
+    description: string;
+    /** Social sharing text, when it differs from the search title and description. */
+    openGraph?: { title: string; description: string };
+    twitterDescription?: string;
+  };
   hero: HeroContent;
   challenges: SectionIntro & {
     subtitle: string;
@@ -136,6 +143,8 @@ export interface HomeContent {
     description: string;
     features: DemoFeature[];
     ctaLabel: string;
+    /** Short reassurance under the button. */
+    ctaNote: string;
     video: {
       /** Final demo video. While empty, the frame is a blank placeholder. */
       src?: string;
@@ -148,7 +157,6 @@ export interface HomeContent {
     };
     /** The one visible note that the page's sample patients and bookings are fictional. */
     caption: string;
-    ctaNote: string;
   };
   beforeAfter: SectionIntro & { before: BeforeAfterColumn; after: BeforeAfterColumn };
   security: SectionIntro & { items: IconItem[] };
@@ -177,6 +185,8 @@ export interface HomeContent {
   };
   faq: SectionIntro & {
     ctaPrompt: string;
+    /** Button label; the link is always the shared booking link. */
+    ctaLabel: string;
     items: FaqItem[];
   };
   finalCta: {

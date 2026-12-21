@@ -10,17 +10,25 @@ import { PRIMARY_CTA } from './cta';
  */
 export const HOME: HomeContent = {
   seo: {
-    title: 'AI Receptionist for Med Spas: Booking Automation | NivoCraft',
+    title: 'AI Receptionist for Med Spas | 24/7 Booking | NivoCraft',
     description:
-      'NivoCraft builds a custom AI receptionist for med spas. Reply to after-hours inquiries, book consultations and follow up with leads, with your team in control.',
+      'NivoCraft builds custom AI receptionists for med spas that answer Instagram DMs and texts, book consultations, and follow up with leads 24/7. Book a free call.',
+    openGraph: {
+      title: 'AI Receptionist for Med Spas | NivoCraft',
+      description:
+        'Turn after-hours inquiries into booked consultations with custom AI automation built around your med spa.',
+    },
+    twitterDescription:
+      'Answer inquiries, book consultations and follow up with leads around the clock.',
   },
   hero: {
+    eyebrow: 'AI receptionist for med spas',
     headline: [
       { text: 'Turn after\u2011hours inquiries into ' },
       { text: 'booked consultations.', accent: true },
     ],
     description:
-      'Your next patient could be messaging another med spa while waiting for your reply. Our AI receptionist responds, follows up, and books consultations 24/7.',
+      'Our AI receptionist answers patient inquiries, books consultations and follows up with leads through Instagram, SMS and your website where supported, even when your med spa is closed.',
     primaryCta: PRIMARY_CTA,
     secondaryCta: { label: 'See how it works', href: '#how-it-works' },
     assurances: ['Free strategy call', 'No obligation', 'Tailored to your clinic'],
@@ -93,13 +101,16 @@ export const HOME: HomeContent = {
       {
         icon: 'Headset',
         title: 'Busy front desk',
-        description: 'Calls and texts pull staff away from patients in the clinic.',
+        description: 'Constant messages pull staff away from patients in the clinic.',
       },
     ],
     toggle: { show: 'Show all six challenges', hide: 'Show fewer challenges' },
   },
   solutions: {
-    headline: [{ text: 'How NivoCraft ' }, { text: 'wins bookings back', accent: true }],
+    headline: [
+      { text: 'How our AI receptionist helps your med spa ' },
+      { text: 'book more consultations', accent: true },
+    ],
     subtitle:
       'Custom AI automations that answer, book and follow up with patients, and hand clinical questions to your team.',
     tabs: [
@@ -107,7 +118,7 @@ export const HOME: HomeContent = {
         icon: 'MessageCircle',
         title: 'AI front desk',
         description:
-          'Answers patient messages from your channels around the clock, and routes clinical questions to your team.',
+          'Answers patient messages on supported channels, day or night, and routes clinical questions to your team.',
         solves: ['After-hours inquiries', 'Slow replies', 'Busy front desk'],
         panel: {
           type: 'chat',
@@ -262,7 +273,7 @@ export const HOME: HomeContent = {
       { text: 'booked appointments.', accent: true },
     ],
     description:
-      'From first message to confirmed visit: it answers, books, follows up and keeps your team in control.',
+      'From first message to confirmed visit, the AI answers, books and follows up while your team stays in control.',
     features: [
       {
         art: 'reply',
@@ -293,14 +304,18 @@ export const HOME: HomeContent = {
     },
     caption:
       'Fictional patient and demo data. Pricing and integrations are confirmed for each clinic.',
-    ctaLabel: PRIMARY_CTA.label,
-    ctaNote: 'Free, with no obligation.',
+    ctaLabel: 'See It Working in Your Clinic',
+    ctaNote: 'Free strategy call · No obligation',
   },
   beforeAfter: {
     eyebrow: 'Before and after',
-    headline: [{ text: 'The same day, ' }, { text: 'handled differently', accent: true }],
+    headline: [
+      { text: 'Same clinic. ' },
+      { text: 'More bookings.', accent: true },
+      { text: ' Less manual work.' },
+    ],
     description:
-      'Here is how a typical day at the front desk changes once routine replies, bookings and follow-ups are automated and your team handles the rest.',
+      'Here is how a day at the front desk can change once routine replies, bookings and follow-ups are automated and your team handles the rest.',
     before: {
       label: 'Before automation',
       title: 'Replies wait for the front desk',
@@ -318,7 +333,7 @@ export const HOME: HomeContent = {
         'Replies go out day or night with approved pricing and open consultation times.',
         'Follow-ups continue until the lead books or opts out.',
         'Urgent questions go straight to your team with a conversation summary.',
-        'The patient is offered new times and can rebook.',
+        'Missed patients are offered new times and can rebook.',
       ],
     },
   },
@@ -353,7 +368,7 @@ export const HOME: HomeContent = {
     highlight: 'in your clinic?',
     description:
       'We’ll map your inquiry, booking and follow-up gaps and show where automation fits.',
-    cta: PRIMARY_CTA,
+    cta: { ...PRIMARY_CTA, label: 'Find Out What You Can Automate' },
     note: 'No pressure. No commitment.',
   },
   howItWorks: {
@@ -384,7 +399,7 @@ export const HOME: HomeContent = {
       },
     ],
     tools: {
-      label: 'Built around the tools you already use',
+      label: 'Built around your existing med spa software',
       items: [
         { name: 'Instagram DMs', icon: '/icons/instagram.svg' },
         { name: 'WhatsApp', icon: '/icons/integrations/whatsapp.svg' },
@@ -394,7 +409,7 @@ export const HOME: HomeContent = {
         { name: 'Google Calendar', icon: '/icons/google-calendar.svg' },
         { name: 'Your existing CRM', icon: '/icons/crm.svg' },
       ],
-      note: 'We confirm what your booking software and other tools can connect to before we build.',
+      note: 'Channels and integrations are offered where supported. We confirm what your booking software and other tools can connect to before we build.',
     },
     cta: { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href },
   },
@@ -404,7 +419,7 @@ export const HOME: HomeContent = {
       { text: 'Built for your clinic. ' },
       { text: 'Backed by a real person.', accent: true },
     ],
-    body: 'Hi, I’m Dhvanil, founder of NivoCraft. I help med spas spend less time chasing inquiries and more time caring for patients. I take the time to understand how your clinic operates, then build automation around your existing tools, your team and your goals.',
+    body: 'Hi, I’m Dhvanil, founder of NivoCraft. From your first strategy call to launch, you work directly with me. I build automation around your clinic’s existing tools, team and goals, helping you capture more bookings while your staff focuses on patient care.',
     founder: {
       name: 'Dhvanil Patel',
       role: 'Founder & Automation Developer',
@@ -454,8 +469,24 @@ export const HOME: HomeContent = {
     eyebrow: 'FAQs',
     headline: [{ text: 'Questions from ' }, { text: 'clinic owners', accent: true }],
     description: undefined,
-    ctaPrompt: 'Have a question about your setup?',
+    ctaPrompt: 'Wondering how AI could work for your clinic?',
+    ctaLabel: 'Let’s Talk About Your Clinic',
     items: [
+      {
+        question: 'What does an AI receptionist do, and can it book after hours?',
+        answer:
+          'It replies to patient messages, answers routine questions from information you approve, offers open consultation times and follows up with leads, including when your clinic is closed. Your team handles clinical questions and can step in at any time.',
+      },
+      {
+        question: 'Does it work with Instagram DMs, SMS and WhatsApp?',
+        answer:
+          'Where supported, yes. We confirm which channels your accounts and tools allow before we build, then set up replies and follow-ups on those channels. Email and website forms can be included where supported.',
+      },
+      {
+        question: 'Can it help reduce no-shows?',
+        answer:
+          'It can send reminders that let patients confirm or reschedule, and offer new times after a missed visit. We can’t promise a specific reduction because results depend on your clinic. Reporting lets you track your own numbers.',
+      },
       {
         question: 'Will AI replace my front desk team?',
         answer:
@@ -467,7 +498,7 @@ export const HOME: HomeContent = {
           'Often, yes. We check what your software allows before we build and confirm in writing what can connect. Depending on compatibility, that can include SMS, Instagram DMs, WhatsApp, email, website forms, your CRM and your booking platform.',
       },
       {
-        question: 'What if the AI can’t answer a patient’s question?',
+        question: 'What happens if a patient asks a medical question?',
         answer:
           'It passes the conversation to your team with a short summary. Clinical questions always go to your licensed staff, and urgent concerns are flagged. The AI doesn’t diagnose or give medical advice.',
       },
@@ -521,12 +552,12 @@ export const HOME: HomeContent = {
     hub: {
       label: 'AI Automation',
       description:
-        'NivoCraft AI automation connects Instagram messages, your calendar, SMS and your CRM.',
+        'NivoCraft connects Instagram messages, your calendar, SMS and your CRM where supported.',
       tools: [
-        { name: 'Instagram DM', detail: 'Capture & Reply', icon: '/icons/instagram.svg' },
-        { name: 'Calendar', detail: 'Book Appointments', icon: '/icons/google-calendar.svg' },
-        { name: 'SMS', detail: 'Reminders & Follow-ups', icon: '/icons/sms.svg' },
-        { name: 'Your Existing CRM', detail: 'Update Client Records', icon: '/icons/crm.svg' },
+        { name: 'Instagram DM', detail: 'Capture and reply', icon: '/icons/instagram.svg' },
+        { name: 'Calendar', detail: 'Book appointments', icon: '/icons/google-calendar.svg' },
+        { name: 'SMS', detail: 'Reminders and follow-ups', icon: '/icons/sms.svg' },
+        { name: 'Your existing CRM', detail: 'Update client records', icon: '/icons/crm.svg' },
       ],
     },
   },

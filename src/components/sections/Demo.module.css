@@ -9,10 +9,10 @@
   padding-inline: var(--container-padding-inline);
 }
 
-/* One column on small screens: heading, preview, features, button. */
+/* One column on small screens: heading, preview, features, button. 24px from the intro to the content. */
 .grid {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-6);
 }
 
 .heading,
@@ -34,7 +34,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  margin-block-start: var(--space-4);
+  margin-block-start: var(--space-3);
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
@@ -48,23 +48,30 @@
 
 .list {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* 40px icons: at this size the drawing's top lines up with the title's first line. */
 .feature {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   align-items: start;
   gap: var(--space-4);
 }
 
+/* A fine line sets each point apart from the one above it. */
+.feature + .feature {
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border-item);
+}
+
 /* Linework drawn straight on the section, with no tile behind it. */
 .art {
-  inline-size: 3rem;
-  block-size: 3rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
   fill: none;
   stroke: var(--color-accent);
   stroke-width: 2;
@@ -118,39 +125,46 @@
   text-wrap: pretty;
 }
 
+/* Button and note, centered: under the features on small screens, under the video's note on desktop. */
 .cta {
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: start;
-  justify-self: start;
   gap: var(--space-3);
+  margin-block-start: var(--space-2);
+  text-align: center;
 }
 
 .cta p {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-8);
+    gap: var(--space-4) var(--space-8);
+  }
+
+  /* Two columns: every point carries its own top line, so the rows read as a grid. */
+  .feature {
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border-item);
   }
 }
 
 @media (min-width: 1024px) {
   .grid {
-    /* 60:40 — the video gets the wider column. */
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    /* About 60:40: the video gets the wider column. */
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    /* The button sits in the video column, 32px under the note; the features run beside both. */
     grid-template-areas:
       'heading heading'
       'preview features'
-      'preview cta';
-    grid-template-rows: auto auto 1fr;
+      'cta features';
     column-gap: var(--space-10);
-    row-gap: var(--space-5);
+    row-gap: var(--space-6);
     align-items: start;
   }
 
@@ -159,12 +173,18 @@
     max-inline-size: none;
   }
 
+  /* A wider intro, so the description wraps less. */
+  .heading > div {
+    max-inline-size: none;
+  }
+
   .heading p {
-    max-inline-size: 48rem;
+    max-inline-size: 60rem;
   }
 
   .features {
     grid-area: features;
+    grid-row: 2 / span 2;
   }
 
   .cta {
@@ -175,7 +195,17 @@
   .preview {
     grid-area: preview;
     align-self: start;
-    grid-row: 2 / span 2;
+  }
+}
+
+/* Narrow desktops: equal columns give the feature text room, so the list doesn't outgrow the video. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .featureText {
+    font-size: 1rem;
   }
 }
 
@@ -185,6 +215,19 @@
     max-inline-size: none;
     font-size: clamp(2rem, 2.85vw, 2.5rem);
     white-space: nowrap;
+  }
+
+  /* More air between the features, so the list ends level with the button column. */
+  .list {
+    gap: var(--space-6);
+  }
+
+  .feature + .feature {
+    padding-block-start: var(--space-6);
+  }
+
+  .featureText {
+    margin-block-start: var(--space-2);
   }
 }
 
@@ -199,18 +242,26 @@
     padding-block: 64px;
   }
 
-  .grid {
-    gap: var(--space-6);
+  .caption {
+    line-height: 1.45;
+  }
+
+  .feature {
+    gap: var(--space-3);
+  }
+
+  .featureTitle {
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-bold);
+    text-wrap: balance;
+  }
+
+  .featureText {
+    font-size: 0.9375rem;
   }
 
   .cta {
-    justify-self: stretch;
     align-items: stretch;
-    text-align: center;
-  }
-
-  .cta p {
-    text-align: center;
   }
 }
 

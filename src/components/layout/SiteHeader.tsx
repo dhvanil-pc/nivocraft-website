@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 
 import { BRAND } from '@/config/brand';
 import { cx } from '@/lib/utils/cx';
@@ -20,6 +20,14 @@ export interface SiteHeaderProps {
 const MENU_ID = 'site-menu';
 /** Scroll distance (px) after which the navbar shrinks and gains its shadow. */
 const COMPACT_SCROLL_OFFSET = 100;
+
+/**
+ * A mouse click leaves the link focused, and Chrome shows its focus ring at the next key press
+ * (an arrow key to scroll, for example). Keyboard activation has detail 0 and keeps focus.
+ */
+function releaseMouseFocus(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.detail > 0) event.currentTarget.blur();
+}
 
 /**
  * Floating dark header. Client leaf only: it tracks scroll position and the open mobile menu.
@@ -81,7 +89,12 @@ export function SiteHeader({ items, cta }: SiteHeaderProps) {
         )}
       >
         <div className={styles.inner}>
-          <Link href="/" className={styles.brand} aria-label="NivoCraft home">
+          <Link
+            href="/"
+            className={styles.brand}
+            aria-label="NivoCraft home"
+            onClick={releaseMouseFocus}
+          >
             <Image
               src={BRAND.logoHorizontalDark.src}
               alt=""
@@ -99,6 +112,7 @@ export function SiteHeader({ items, cta }: SiteHeaderProps) {
                   className={styles.link}
                   href={item.href}
                   aria-current={activeHref === item.href ? 'location' : undefined}
+                  onClick={releaseMouseFocus}
                 >
                   {item.label}
                 </a>

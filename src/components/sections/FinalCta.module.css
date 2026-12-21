@@ -157,3 +157,9 @@
     margin-block-start: 2px;
   }
 }
+
+@media (max-width: 767px) {
+  .title {
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 2.25rem);
+  }
+}

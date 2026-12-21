@@ -76,6 +76,7 @@ export function Solutions({ content }: SolutionsProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const pinStep = useRef(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const shownTab = useRef(0);
   const baseId = useId();
   const count = content.tabs.length;
   const autoplay = canRotate && !pinned;
@@ -201,6 +202,19 @@ export function Solutions({ content }: SolutionsProps) {
     const timer = window.setTimeout(() => setSelected((selected + 1) % count), ROTATION_MS);
     return () => window.clearTimeout(timer);
   }, [running, selected, count]);
+
+  // Phones: the options are one sideways row, so keep the selected one in view as it changes.
+  // Only the row scrolls, never the page, and only on a new selection (not on load).
+  useEffect(() => {
+    if (vertical || shownTab.current === selected) return;
+    shownTab.current = selected;
+    const tab = tabRefs.current[selected];
+    const row = tab?.parentElement;
+    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
+    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    const smooth = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    row.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+  }, [selected, vertical]);
 
   // A footer link to a solution opens its preview and shows the whole section, not just its tab.
   useEffect(() => {

@@ -19,7 +19,7 @@ export function Hero({ content }: HeroProps) {
       <div className={styles.container}>
         <div className={styles.grid}>
           <div className={styles.copy}>
-            <p className={`${styles.eyebrow} enter-rise`}>AI automation for med spas</p>
+            <p className={`${styles.eyebrow} enter-rise`}>{content.eyebrow}</p>
             <h1
               id="hero-title"
               className={`${styles.title} enter-rise`}

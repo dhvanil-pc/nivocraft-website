@@ -103,17 +103,15 @@ export function Footer({ onHomePage = true }: FooterProps) {
             <p className={styles.description}>{FOOTER.description}</p>
             {linkedIn && (
               <ul className={styles.iconLinks}>
-                {linkedIn && (
-                  <li>
-                    <a
-                      href={linkedIn.url}
-                      className={styles.iconLink}
-                      aria-label={`${SITE.name} on LinkedIn`}
-                    >
-                      <LinkedInIcon />
-                    </a>
-                  </li>
-                )}
+                <li>
+                  <a
+                    href={linkedIn.url}
+                    className={styles.iconLink}
+                    aria-label={`${SITE.name} on LinkedIn`}
+                  >
+                    <LinkedInIcon />
+                  </a>
+                </li>
               </ul>
             )}
             {BUSINESS.email && (
@@ -168,13 +166,11 @@ export function Footer({ onHomePage = true }: FooterProps) {
                 </Link>
               </li>
             ))}
-            <li>
-              <a href="#top" className={styles.link}>
-                Back to top
-                <ArrowUp aria-hidden="true" width={16} height={16} />
-              </a>
-            </li>
           </ul>
+          <a href="#top" className={`${styles.link} ${styles.toTop}`}>
+            Back to top
+            <ArrowUp aria-hidden="true" width={16} height={16} />
+          </a>
         </div>
       </div>
     </footer>

@@ -28,7 +28,7 @@ export function Faq({ content }: FaqProps) {
             <div className={styles.cta}>
               <p className={styles.ctaPrompt}>{content.ctaPrompt}</p>
               <Button href={PRIMARY_CTA.href} size="sm" arrow>
-                {PRIMARY_CTA.label}
+                {content.ctaLabel}
               </Button>
             </div>
           </Reveal>

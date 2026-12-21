@@ -38,8 +38,14 @@
 
 .main {
   display: grid;
-  gap: var(--space-10);
-  padding-block: var(--space-10) var(--space-8);
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-5);
+}
+
+/* Phones: the brand sits above the links, set apart by a fine line. */
+.main > div:first-child {
+  padding-block-end: var(--space-6);
+  border-block-end: 1px solid color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
 }
 
 .brand {
@@ -111,27 +117,17 @@
   color: var(--color-mint);
 }
 
-/* Phones: Solutions spans the row in two columns, lined up with the two groups below it. */
+/* Phones: one column, each group under its own heading. */
 .nav {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-3);
-}
-
-.group:first-child {
-  grid-column: 1 / -1;
-}
-
-.group:first-child .list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
 .groupTitle {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-1);
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.01em;
   line-height: 1.4;
@@ -148,7 +144,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-block-size: 2.75rem;
+  /* 36px rows: still comfortable to tap, without stretching the phone layout. */
+  min-block-size: 2.25rem;
   /* Keeps links that wrap to two lines apart from their neighbors. */
   padding-block: var(--space-1);
   border-radius: var(--radius-xs);
@@ -175,7 +172,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-6);
-  padding-block: var(--space-3);
+  padding-block: var(--space-5) var(--space-6);
   border-block-start: 1px solid color-mix(in srgb, var(--color-text-inverse) 18%, transparent);
 }
 
@@ -186,12 +183,23 @@
   color: var(--color-text-inverse-soft);
 }
 
-/* Phones: lined up with the two columns of links above. */
+/* Phones: legal links in one centered row, copyright below, back to top last. */
+.bottom {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.copyright {
+  order: 2;
+}
+
 .bottomLinks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-3);
-  inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -201,41 +209,58 @@
   font-size: 0.875rem;
 }
 
-/* Very small phones: solution names stay on one line. */
-@media (max-width: 23rem) {
-  .group:first-child .list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 480px) {
-  .bottomLinks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-6);
-    inline-size: auto;
-  }
+.toTop {
+  order: 3;
 }
 
 @media (min-width: 768px) {
   .nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-8);
   }
 
-  .group:first-child {
-    grid-column: auto;
+  .main > div:first-child {
+    padding-block-end: 0;
+    border-block-end: 0;
   }
 
-  .group:first-child .list {
-    display: block;
+  /* Tablet and up: copyright left, legal links beside it, back to top on its own at the end. */
+  .bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: var(--space-4);
+    text-align: start;
+  }
+
+  .copyright {
+    order: 0;
+  }
+
+  .toTop {
+    order: 0;
   }
 }
 
-/* Tighter rows for a mouse; touch screens keep the 44px targets. */
+/* Larger screens: roomier rows, matching the wider layout. */
+@media (min-width: 768px) {
+  .main {
+    gap: var(--space-8);
+    padding-block: var(--space-10) var(--space-6);
+  }
+
+  .nav {
+    gap: var(--space-8);
+  }
+
+  .link {
+    min-block-size: 2.75rem;
+  }
+}
+
+/* Tighter rows for a mouse. */
 @media (min-width: 768px) and (pointer: fine) {
   .nav .link {
-    min-block-size: 2.125rem;
+    min-block-size: 2.5rem;
   }
 }
 
@@ -252,5 +277,23 @@
     grid-template-columns: subgrid;
     /* Centers the group titles on the wordmark. */
     padding-block-start: var(--space-1);
+  }
+}
+
+/* Desktop: three zones, with a gutter at the far end so nothing crowds a floating widget. */
+@media (min-width: 1024px) {
+  .bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: var(--space-6);
+    padding-inline-end: var(--space-16);
+  }
+
+  .bottomLinks {
+    justify-self: center;
+  }
+
+  .toTop {
+    justify-self: end;
   }
 }

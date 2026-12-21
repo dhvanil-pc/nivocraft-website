@@ -6,7 +6,7 @@ import { ImageResponse } from 'next/og';
 import { BRAND } from '@/config/brand';
 import { SITE } from '@/config/site';
 
-export const alt = 'NivoCraft AI receptionist booking a med spa consultation after hours';
+export const alt = 'NivoCraft AI receptionist and booking automation for med spas';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

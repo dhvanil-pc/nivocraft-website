@@ -318,6 +318,11 @@
   .pinned .stage {
     align-self: center;
   }
+
+  /* The longer headline sits in the narrow left column, so it is set smaller to keep the pinned view in the window. */
+  .pinned .heading h2 {
+    font-size: clamp(1.75rem, 0.9rem + 1.5vw, 2.375rem);
+  }
 }
 
 @media (max-width: 1023px) {
@@ -332,21 +337,36 @@
   }
 
   .layout {
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
-  /* Two columns keep all six options visible and the preview close below them. */
+  /* One row of pills that scrolls sideways, edge to edge; the fade at the end hints at more. */
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-direction: row;
+    gap: var(--space-2);
+    margin-inline: calc(var(--container-padding-inline) * -1);
+    padding: 2px var(--container-padding-inline);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--container-padding-inline);
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .tab {
+    flex: none;
     align-items: center;
-    gap: var(--space-2);
-    min-block-size: 3.5rem;
-    padding: var(--space-2) var(--space-3);
+    inline-size: auto;
+    min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-4);
     border-color: var(--color-border-dark);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
 
   .tabSelected {
@@ -365,16 +385,31 @@
     letter-spacing: 0;
   }
 
+  /* The selected automation's summary sits in its own soft panel, apart from the intro and the pills. */
   .description {
     display: block;
+    margin-block-end: var(--space-5);
+    padding: var(--space-4);
+    padding-inline-end: calc(2.75rem + var(--space-5));
+    border: 1px solid color-mix(in srgb, var(--color-mint) 28%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-mint) 7%, transparent);
     font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--color-text-inverse);
   }
 
+  /* The pause button sits inside the panel's top corner. */
+  .control {
+    inset-block-start: var(--space-3);
+    inset-inline-end: var(--space-3);
+    background: var(--color-bg-inverse);
+  }
+
+  /* The description already says what each automation fixes, so phones skip the chips. */
   .solves {
-    align-items: flex-start;
-    min-block-size: 0;
-    margin-block: var(--space-3) var(--space-5);
-    padding-inline-end: 0;
+    display: none;
   }
 }
 

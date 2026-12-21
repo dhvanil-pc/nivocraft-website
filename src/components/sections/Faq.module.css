@@ -200,4 +200,9 @@
     padding: 0 0 22px;
     font-size: 1rem;
   }
+
+  /* Phones skip this call to action: the closing section right below has its own. */
+  .cta {
+    display: none;
+  }
 }

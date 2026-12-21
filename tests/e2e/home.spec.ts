@@ -6,7 +6,7 @@ test.describe('home page sections', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     for (const name of [
       'Where med spas lose bookings',
-      'How NivoCraft wins bookings back',
+      'How our AI receptionist helps your med spa book more consultations',
       'See how AI turns inquiries',
       'Your clinic. Your control',
       'Ready to see it working',
@@ -111,9 +111,7 @@ test.describe('navbar scroll behavior', () => {
 });
 
 test.describe('solves links', () => {
-  test('a Solves chip opens the matching challenge, expanding the list on mobile', async ({
-    page,
-  }) => {
+  test('a Solves chip opens the matching challenge', async ({ page }) => {
     await page.goto('/');
     // Wait for hydration: the tab list only reports its mobile orientation after the client mounts.
     const isMobile = (page.viewportSize()?.width ?? 1280) < 768;
@@ -121,7 +119,13 @@ test.describe('solves links', () => {
       'aria-orientation',
       isMobile ? 'horizontal' : 'vertical',
     );
-    await page.locator('#solutions').getByRole('link', { name: 'Busy front desk' }).first().click();
+    // Phones skip the chips: the description above the preview already names what each fixes.
+    const chip = page.locator('#solutions').getByRole('link', { name: 'Busy front desk' }).first();
+    if (isMobile) {
+      await expect(chip).toBeHidden();
+      return;
+    }
+    await chip.click();
     await expect(page).toHaveURL(/#challenge-busy-front-desk$/);
     await expect(page.locator('#challenge-busy-front-desk')).toBeInViewport();
   });
@@ -271,6 +275,12 @@ test.describe('solutions rotation', () => {
   test('reduced motion turns rotation off and keeps manual selection', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    // Wait for hydration: the tab list only reports its mobile orientation after the client mounts.
+    const isMobile = (page.viewportSize()?.width ?? 1280) < 768;
+    await expect(page.getByRole('tablist')).toHaveAttribute(
+      'aria-orientation',
+      isMobile ? 'horizontal' : 'vertical',
+    );
     const tab = page.getByRole('tab', { name: 'Lead follow-up' });
     await tab.click();
     await expect(page.getByRole('tabpanel')).toContainText('Jordan');

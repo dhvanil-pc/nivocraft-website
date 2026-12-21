@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const TOOLS = ['Instagram DM', 'Calendar', 'SMS', 'Your Existing CRM'];
+const TOOLS = ['Instagram DM', 'Calendar', 'SMS', 'Your existing CRM'];
 
 test.describe('strategy call hub', () => {
   test('shows the four connected tools and animates only on screen', async ({ page }) => {
