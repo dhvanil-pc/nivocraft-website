@@ -1,7 +1,8 @@
 import { About } from '@/components/sections/About';
 import { BeforeAfter } from '@/components/sections/BeforeAfter';
 import { Challenges } from '@/components/sections/Challenges';
-import { Demo } from '@/components/sections/Demo';
+// Demo section is hidden for now; see the commented render below.
+// import { Demo } from '@/components/sections/Demo';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Hero } from '@/components/sections/Hero';
@@ -52,7 +53,7 @@ export default function HomePage() {
         <Hero content={HOME.hero} />
         <Challenges content={HOME.challenges} />
         <Solutions content={HOME.solutions} />
-        <Demo content={HOME.demo} />
+        {/* Demo section hidden for now. <Demo content={HOME.demo} /> */}
         <BeforeAfter content={HOME.beforeAfter} />
         <Security content={HOME.security} />
         <MidCta content={HOME.midCta} />

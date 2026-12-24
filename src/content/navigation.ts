@@ -9,7 +9,8 @@ import { PRIMARY_CTA } from './cta';
 export const NAVIGATION: NavigationContent = {
   primary: [
     { label: 'Solutions', href: '#solutions' },
-    { label: 'Demo', href: '#demo' },
+    // Demo section hidden for now.
+    // { label: 'Demo', href: '#demo' },
     { label: 'How it works', href: '#how-it-works' },
     { label: 'About', href: '#about-nivocraft' },
     { label: 'FAQ', href: '#faq' },
