@@ -116,3 +116,11 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Footer phones: tighter rows (36px links) and spacing. FAQ phones: centered full-width button. Header: no leftover focus box after a mouse click on the logo or nav links.
 - Copy (owner's wording): FAQ H2 "Questions from clinic owners"; Before/After H2 "Same clinic. More bookings. Less manual work."; About H2 "Built for your clinic. Backed by a real person." with the owner's founder paragraph. These replace the SEO-brief headings for those sections.
 - Follow-up (same day): Demo CTA "See It Working in Your Clinic" with "Free strategy call · No obligation", centered under the video disclaimer (32px), video column 1.55fr; intro paragraph on one line from 1024px; 40px icons with matched optical centers; disclaimer 15px. Solutions phones: description in a tinted panel with the pause button inside; the pill row only scrolls on a new selection (fixes a lost tap right after load). Mid-page CTA button "Find Out What You Can Automate"; FAQ button "Let’s Talk About Your Clinic".
+
+## 2026-12-28: V2 agency site (branch `V2`, not deployed)
+
+- The one-page med spa site became an agency site with two services (AI & Automation, Website Development), two industries (med spas at `/industries/med-spas/`, HVAC), case studies, About, Contact and a new home page. See `docs/architecture.md` for routes and content sources.
+- Contact form posts to `/api/contact/` and forwards to `CONTACT_WEBHOOK_URL`. Until that is set it says the message was not sent and offers email. No real enquiry or booking was made in testing.
+- Independent design, code and SEO reviews led to: a booking button that follows the scroll on phones, jump links on service pages, a booking page fallback when Cal.com cannot load, menu fixes (Back button, focus), a stricter form and softer wording for speed, privacy and results claims.
+- Lighthouse on a local production build: performance 98–100 on phones and 100 on desktop, other categories 100. Live scores are not measured yet.
+- Open for the owner: webhook, Shubh Global Trade approval (draft, unpublished), lawyer review of legal pages, BAA and channel support, live check of the Cal.com pop-up.
