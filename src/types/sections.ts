@@ -268,7 +268,7 @@ export interface SitePreviewContent {
   title: string;
   text: string;
   button: string;
-  art: 'hvac' | 'med-spa' | 'plain';
+  art: 'hvac' | 'med-spa' | 'house' | 'garden' | 'plumbing' | 'ac-unit' | 'storefront';
   form?: { title: string; fields: string[]; button: string };
   tiles?: string[];
 }

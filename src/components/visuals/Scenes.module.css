@@ -1,0 +1,107 @@
+.scene {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sky {
+  fill: var(--scene-sky-day);
+}
+
+.sun,
+.bloomWarm,
+.lit {
+  fill: var(--scene-lamp);
+}
+
+.hill {
+  fill: var(--scene-hill-day);
+}
+
+.lawn {
+  fill: var(--scene-ground-day);
+}
+
+.stone,
+.counter,
+.awningLight,
+.siding {
+  fill: var(--scene-wall-shade);
+}
+
+.shop,
+.tileWall {
+  fill: var(--scene-wall);
+}
+
+.leaf {
+  fill: var(--brand-soft-teal);
+}
+
+.leafDark,
+.awning {
+  fill: var(--brand-deep-teal);
+}
+
+.trunk,
+.soil,
+.neighbor {
+  fill: var(--scene-roof);
+}
+
+.bloom,
+.trim {
+  fill: var(--color-surface);
+}
+
+.stem {
+  stroke: var(--brand-deep-teal);
+  stroke-width: 4px;
+}
+
+.grout,
+.sidingLine {
+  fill: none;
+  stroke: var(--scene-trim);
+  stroke-width: 2px;
+  opacity: 0.6;
+}
+
+.basin,
+.metal {
+  fill: var(--scene-metal);
+}
+
+.metalDark {
+  fill: var(--scene-metal-dark);
+}
+
+.water,
+.glass {
+  fill: var(--scene-window);
+}
+
+.ripple {
+  fill: var(--scene-sky-day);
+}
+
+.well {
+  fill: var(--color-surface-dark);
+}
+
+.pipe {
+  fill: none;
+  stroke: var(--scene-metal-dark);
+  stroke-width: 26px;
+}
+
+.pipeShine {
+  fill: none;
+  stroke: var(--scene-metal);
+  stroke-width: 14px;
+}
+
+.line {
+  fill: none;
+  stroke: var(--scene-metal-dark);
+  stroke-width: 7px;
+}

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { cx } from '@/lib/utils/cx';
 import { type SitePreviewContent } from '@/types/sections';
 
-import { HouseScene } from './HouseScene';
+import { PreviewScene } from './Scenes';
 import styles from './SitePreview.module.css';
 
 export interface SitePreviewProps {
@@ -56,7 +56,7 @@ export function SitePreview({ site, device = 'desktop', className }: SitePreview
             {site.art === 'med-spa' ? (
               <Image src={MED_SPA_PHOTO} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" />
             ) : (
-              <HouseScene time={site.art === 'hvac' ? 'night' : 'day'} />
+              <PreviewScene art={site.art} />
             )}
           </div>
           <div className={styles.copy}>

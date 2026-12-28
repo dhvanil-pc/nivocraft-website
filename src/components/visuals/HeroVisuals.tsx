@@ -18,7 +18,7 @@ const HOME_SITE: SitePreviewContent = {
   title: 'Get a quote without the phone tag',
   text: 'Tell us what you need. We’ll take it from there.',
   button: 'Request a quote',
-  art: 'plain',
+  art: 'house',
   form: {
     title: 'Request a quote',
     fields: ['Your name', 'What do you need?', 'Phone'],
@@ -61,7 +61,7 @@ const WEBSITE_SITE: SitePreviewContent = {
   title: 'Yards people slow down to look at',
   text: 'Design, planting and weekly care for homes across the bay.',
   button: 'Get a free estimate',
-  art: 'plain',
+  art: 'garden',
   tiles: ['Design', 'Planting', 'Weekly care'],
 };
 

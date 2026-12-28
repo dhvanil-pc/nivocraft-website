@@ -90,7 +90,7 @@ export const HOME: HomePageContent = {
             title: 'Reliable service, booked in minutes',
             text: 'Tell us what you need and pick a time that suits you.',
             button: 'Request a quote',
-            art: 'plain',
+            art: 'storefront',
             tiles: ['Services', 'Reviews', 'Areas we cover'],
           },
         },

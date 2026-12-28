@@ -49,7 +49,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
             title: 'Leaks fixed right, usually the same day',
             text: 'Licensed plumbers for homes and small offices.',
             button: 'Request service',
-            art: 'plain',
+            art: 'plumbing',
             tiles: ['Repairs', 'Water heaters', 'Remodels'],
           },
         },
@@ -93,7 +93,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
             title: 'Spring tune-up, $89',
             text: 'Book by April 30. Takes about an hour.',
             button: 'Book my tune-up',
-            art: 'plain',
+            art: 'ac-unit',
             form: {
               title: 'Pick a time',
               fields: ['Name', 'Phone', 'ZIP code'],
