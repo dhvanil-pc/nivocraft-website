@@ -4,7 +4,7 @@ const TOOLS = ['Instagram DM', 'Calendar', 'SMS', 'Your existing CRM'];
 
 test.describe('strategy call hub', () => {
   test('shows the four connected tools and animates only on screen', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/industries/med-spas/');
     const hub = page.locator('#book-call [data-playing]');
     await expect(hub).toHaveAttribute('data-playing', 'false');
 
@@ -23,7 +23,7 @@ test.describe('strategy call hub', () => {
 
   test('stays still with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/industries/med-spas/');
     const hub = page.locator('#book-call [data-playing]');
     await hub.scrollIntoViewIfNeeded();
     await expect(hub).toHaveAttribute('data-playing', 'true');

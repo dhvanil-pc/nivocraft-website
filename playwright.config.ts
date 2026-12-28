@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL,
     trace: 'on-first-retry',
+    // Only for machines with their own Chromium, where Playwright's download is not available.
+    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
@@ -22,5 +24,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Tests never deliver contact messages, whatever is configured locally.
+    env: { CONTACT_WEBHOOK_URL: '' },
   },
 });

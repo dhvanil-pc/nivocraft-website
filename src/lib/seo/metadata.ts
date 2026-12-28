@@ -2,6 +2,7 @@ import { type Metadata } from 'next';
 
 import { siteEnv } from '@/config/env';
 import { type OgCard, ogImage } from '@/config/og';
+import { ROUTES } from '@/config/routes';
 import { SITE } from '@/config/site';
 import { type SeoMeta } from '@/types/content';
 
@@ -48,7 +49,8 @@ export function createMetadata({
   const images = [{ url: src, width, height, alt }];
 
   return {
-    title,
+    // Next.js applies the root title template to nested routes only, so the home page adds it here.
+    title: path === ROUTES.home ? { absolute: SITE.titleTemplate.replace('%s', title) } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

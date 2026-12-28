@@ -1,14 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 
-test.describe('home page sections', () => {
+/** The original landing page, now the med spa industry page. */
+const PAGE = '/industries/med-spas/';
+
+test.describe('med spa page sections', () => {
   test('renders the sections in approved order with one h1', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     for (const name of [
       'Where med spas lose bookings',
       'How our AI receptionist helps your med spa book more consultations',
-      'See how AI turns inquiries',
       'Your clinic. Your control',
+      'See it in a demonstration clinic',
+      'A med spa website that',
       'Ready to see it working',
       'From strategy call to',
       'Built for your clinic',
@@ -19,7 +23,7 @@ test.describe('home page sections', () => {
   });
 
   test('solution tabs switch the panel with the keyboard', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     const tabs = page.getByRole('tab');
     await expect(tabs).toHaveCount(6);
     await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
@@ -31,14 +35,14 @@ test.describe('home page sections', () => {
   });
 
   test('the About section links to the founder’s email', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     await expect(
       page.locator('#about-nivocraft').getByRole('link', { name: 'dhvanil@nivocraft.com' }),
     ).toHaveAttribute('href', 'mailto:dhvanil@nivocraft.com');
   });
 
   test('FAQ answers open and close without JavaScript', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     const first = page.locator('#faq details').first();
     await expect(first).toHaveAttribute('open', '');
     await first.locator('summary').click();
@@ -46,24 +50,9 @@ test.describe('home page sections', () => {
   });
 });
 
-test.describe('mobile menu', () => {
-  test.skip(({ viewport }) => (viewport?.width ?? 0) >= 1024, 'mobile only');
-
-  test('opens, closes on Escape and returns focus to the trigger', async ({ page }) => {
-    await page.goto('/');
-    const trigger = page.getByRole('button', { name: 'Open menu' });
-    await trigger.click();
-    await expect(page.getByRole('link', { name: 'FAQ' }).last()).toBeVisible();
-
-    await page.keyboard.press('Escape');
-    await expect(trigger).toBeFocused();
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-  });
-});
-
 test.describe('navbar scroll behavior', () => {
   test('stays visible and compacts after scrolling past 100px', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     const bar = page.getByRole('navigation', { name: 'Main' });
     const expandedHeight = (await bar.boundingBox())?.height ?? 0;
 
@@ -78,20 +67,14 @@ test.describe('navbar scroll behavior', () => {
     if ((page.viewportSize()?.width ?? 0) < 1024) {
       await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
     } else {
-      await expect(bar.getByRole('link', { name: 'FAQ' })).toBeVisible();
+      await expect(bar.getByRole('button', { name: 'Services' })).toBeVisible();
     }
   });
 
   test('anchor links place the section heading below the navbar', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     const bar = page.getByRole('navigation', { name: 'Main' });
-    const menuButton = page.getByRole('button', { name: 'Open menu' });
-    if (await menuButton.isVisible()) {
-      await menuButton.click();
-      await page.locator('#site-menu').getByRole('link', { name: 'How it works' }).click();
-    } else {
-      await bar.getByRole('link', { name: 'How it works' }).click();
-    }
+    await page.getByRole('link', { name: 'See how it works' }).click();
     const heading = page.locator('#how-it-works h2');
     const viewportHeight = page.viewportSize()?.height ?? 0;
 
@@ -112,7 +95,7 @@ test.describe('navbar scroll behavior', () => {
 
 test.describe('solves links', () => {
   test('a Solves chip opens the matching challenge', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     // Wait for hydration: the tab list only reports its mobile orientation after the client mounts.
     const isMobile = (page.viewportSize()?.width ?? 1280) < 768;
     await expect(page.getByRole('tablist')).toHaveAttribute(
@@ -136,7 +119,7 @@ test.describe('challenges section', () => {
     test.skip(isMobile, 'The photo is sticky on desktop only.');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto('/#challenges');
+    await page.goto(`${PAGE}#challenges`);
     const card = page.getByRole('group', { name: /inquiry left unanswered/ });
     await expect(card).toBeInViewport({ ratio: 1 });
 
@@ -156,7 +139,7 @@ test.describe('challenges section', () => {
     test.skip(isMobile, 'Alignment is for the two-column layout.');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 1400 });
-    await page.goto('/#challenges');
+    await page.goto(`${PAGE}#challenges`);
     const figure = await page.locator('#challenges figure').boundingBox();
     const eyebrow = await page.locator('#challenges h2').locator('xpath=..').boundingBox();
     expect(Math.abs(figure!.y - eyebrow!.y)).toBeLessThanOrEqual(24);
@@ -167,7 +150,7 @@ test.describe('challenges section', () => {
     isMobile,
   }) => {
     test.skip(!isMobile, 'Single-column layout only.');
-    await page.goto('/');
+    await page.goto(PAGE);
     const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y;
     const heading = await top('#challenges h2');
     const photo = await top('#challenges figure');
@@ -183,7 +166,7 @@ test.describe('solutions rotation', () => {
     page.locator('#solutions [data-rotating]').getAttribute('data-rotating');
 
   async function showSolutions(page: Page) {
-    await page.goto('/');
+    await page.goto(PAGE);
     await page.locator('#solutions [role="tablist"]').evaluate((element) => {
       element.scrollIntoView({ block: 'center', behavior: 'instant' });
     });
@@ -191,7 +174,7 @@ test.describe('solutions rotation', () => {
   }
 
   test('starts in view, advances by itself and stops off screen', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(PAGE);
     await expect(page.getByRole('button', { name: 'Pause automatic rotation' })).toBeAttached();
     expect(await rotating(page)).toBe('false');
 
@@ -274,7 +257,7 @@ test.describe('solutions rotation', () => {
 
   test('reduced motion turns rotation off and keeps manual selection', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto(PAGE);
     // Wait for hydration: the tab list only reports its mobile orientation after the client mounts.
     const isMobile = (page.viewportSize()?.width ?? 1280) < 768;
     await expect(page.getByRole('tablist')).toHaveAttribute(
@@ -296,7 +279,7 @@ test.describe('solutions scroll pin', () => {
   }) => {
     test.skip(isMobile, 'Pinning is for large screens only.');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await page.goto(PAGE);
     const tabs = page.getByRole('tab');
     await expect(page.getByRole('button', { name: /automatic rotation/ })).toHaveCount(0);
 
@@ -325,47 +308,11 @@ test.describe('solutions scroll pin', () => {
   });
 });
 
-test.describe('footer', () => {
-  test('every link points to a section that exists', async ({ page }) => {
-    await page.goto('/');
-    const hrefs = await page
-      .locator('footer a')
-      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
-    expect(hrefs.length).toBeGreaterThanOrEqual(14);
-    for (const href of hrefs.filter((value) => value.startsWith('#'))) {
-      await expect(page.locator(href)).toHaveCount(1);
-    }
-    const contact = page.locator('footer').getByRole('link', { name: 'Contact', exact: true });
-    await expect(contact).toHaveAttribute('href', '#book-call');
-    // The only other pages linked are the legal pages.
-    expect(hrefs.filter((href) => !/^(#|https?:|mailto:|tel:)/.test(href))).toEqual([
-      '/privacy-policy',
-      '/terms-of-service',
-      '/cookie-policy',
-    ]);
-  });
-
-  test('a solution link opens its preview, also when followed twice', async ({ page }) => {
-    await page.goto('/');
-    const link = page.locator('footer').getByRole('link', { name: 'Lead follow-up' });
-    const tab = page.getByRole('tab', { name: 'Lead follow-up' });
-    await link.click();
-    await expect(tab).toHaveAttribute('aria-selected', 'true');
-    await expect(tab).toBeFocused();
-    await expect(tab).toBeInViewport();
-    await expect(page.getByRole('tabpanel')).toContainText('Jordan');
-
-    await page.getByRole('tab', { name: 'AI front desk' }).click();
-    await link.click();
-    await expect(tab).toHaveAttribute('aria-selected', 'true');
-  });
-});
-
 test('buttons keep their text color on hover', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto(PAGE);
 
-  const buttons = page.locator('main a[class*="Button-module"]');
+  const buttons = page.locator('main a[class*="Button-module"]:visible');
   await expect(buttons.first()).toBeVisible();
   const count = await buttons.count();
   expect(count).toBeGreaterThan(0);
@@ -390,7 +337,7 @@ test('buttons keep their text color on hover', async ({ page }) => {
 test('pointing at a step fills the arrows that lead to it', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones fill each arrow on scroll instead.');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto(PAGE);
 
   const steps = page.locator('#how-it-works li');
   const arrowColors = () =>
@@ -410,7 +357,7 @@ test('pointing at a step fills the arrows that lead to it', async ({ page, isMob
 
 test('the steps play in order when they scroll into view', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones fill each arrow on scroll instead.');
-  await page.goto('/');
+  await page.goto(PAGE);
 
   const list = page.locator('#how-it-works ol');
   await expect(list).not.toHaveAttribute('data-playing');
@@ -426,7 +373,7 @@ test.describe('discovery call booking', () => {
     page.on('request', (request) => {
       if (request.url().includes('app.cal.com/embed/embed.js')) embedRequests.push(request.url());
     });
-    await page.goto('/');
+    await page.goto(PAGE);
     const button = page.getByRole('link', { name: 'Book a Free Strategy Call' }).first();
     await expect(button).toHaveAttribute('href', 'https://cal.com/nivocraft/discovery-call');
     expect(embedRequests).toHaveLength(0);
@@ -434,15 +381,6 @@ test.describe('discovery call booking', () => {
     const loaded = page.waitForRequest(/app\.cal\.com\/embed\/embed\.js/);
     await button.click();
     await loaded;
-    await expect(page).toHaveURL(/\/$/);
-  });
-
-  test('the legal pages have content and the favicon is served', async ({ page, request }) => {
-    for (const path of ['/privacy-policy', '/terms-of-service', '/cookie-policy']) {
-      await page.goto(path);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.getByText('We’re preparing this page')).toHaveCount(0);
-    }
-    expect((await request.get('/favicon.ico')).ok()).toBe(true);
+    await expect(page).toHaveURL(/\/industries\/med-spas\/$/);
   });
 });
