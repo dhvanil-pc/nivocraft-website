@@ -33,6 +33,13 @@ Components use semantic tokens (`--color-text`, `--color-accent`, `--color-borde
 - No inline styles (except CSS variables for dynamic values) and no `!important` outside the reduced-motion reset.
 - Fonts: load through `next/font` in `src/app/layout.tsx` and assign the generated variable to `--font-sans` / `--font-display`.
 
+## Page building blocks
+
+- `PageHero` opens every page except med spas; `Section` sets spacing, tone and heading; `Headline` colors the accent words.
+- Vary the layout between neighboring sections: rows (`Problems`), timeline (`Journey`), split list (`DefinitionList`), open columns (`FeatureList`), cards only for things people choose between.
+- `visuals/` holds original drawings: `SitePreview` for sample websites, `Previews` for sample conversations and records. Label invented people, dates and businesses as examples.
+- Icons come from the registry in `ui/Icon`. Add a name there before using it in content.
+
 ## Buttons
 
 One `Button` component in `src/components/ui/Button/` (built in the UI phase), driven by `--button-*` tokens:

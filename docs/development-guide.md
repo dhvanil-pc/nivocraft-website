@@ -4,11 +4,11 @@
 
 1. `npm run dev` and work in small steps.
 2. Before calling a change done: `npm run test`, and `npm run build` for route, config or SEO changes.
-3. `npm run test:e2e` when pages or behavior change (first time: `npx playwright install chromium`).
+3. `npm run test:e2e` when pages or behavior change (first time: `npx playwright install chromium`; to use a Chromium you already have, set `PLAYWRIGHT_CHROMIUM_PATH`).
 
 ## Managing content
 
-Copy lives in `src/content/`. Industry and service files export typed objects (`IndustryContent`, `ServiceContent` in `src/types/content.ts`) and are registered in the folder's `index.ts`. Navigation, footer and the shared CTA have their own files. Contact details and social links come from `.env.local` (see `.env.example`). The Cal.com booking link is the `BOOKING_URL` constant in `src/config/business.ts`.
+Copy lives in `src/content/`. Page copy is typed in `src/types/sections.ts`; services, industries and case studies are typed in `src/types/content.ts` and registered in the folder's `index.ts`. Navigation, footer and the shared CTA have their own files. Contact details and social links come from `.env.local` (see `.env.example`). The Cal.com booking link is the `BOOKING_URL` constant in `src/config/business.ts`.
 
 ## Creating components
 

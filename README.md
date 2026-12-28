@@ -1,8 +1,6 @@
 # NivoCraft Website
 
-Marketing website for NivoCraft, an AI automation agency for U.S. service businesses (first industry: med spas). Built with Next.js 16 (App Router), React 19, TypeScript strict and plain CSS (global tokens + CSS Modules).
-
-This repository currently holds the **technical foundation only**. The approved Claude Design is implemented in the next phase.
+Marketing website for NivoCraft, a website development and AI automation agency for U.S. service businesses (industry pages: med spas and HVAC). Built with Next.js 16 (App Router), React 19, TypeScript strict and plain CSS (global tokens + CSS Modules).
 
 ## Requirements
 

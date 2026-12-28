@@ -22,6 +22,8 @@ NEXT_PUBLIC_SITE_ENV=production
 NEXT_PUBLIC_SITE_URL=https://nivocraft.com      # exact public address, no trailing slash
 NEXT_PUBLIC_CONTACT_EMAIL=hello@nivocraft.com
 ENABLE_DESIGN_PREVIEWS=false
+CONTACT_WEBHOOK_URL=<https webhook that receives contact form messages>
+CONTACT_WEBHOOK_SECRET=<optional shared secret>
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<code from Search Console, step 5>
 ```
 
@@ -41,7 +43,7 @@ domain settings so Google sees one address.
 
 ## 6. Check after deploy
 
-- `/robots.txt` says `Allow: /` and lists the sitemap; `/sitemap.xml` lists the home page.
+- `/robots.txt` says `Allow: /` and lists the sitemap; `/sitemap.xml` lists 12 pages.
 - View source on `/`: `<meta name="robots" content="index, follow">` and a canonical with your domain.
 - Share the URL in a chat app: the preview image appears.
-- Book button opens Cal.com; send a test email to hello@nivocraft.com.
+- Book button opens Cal.com; send a test email to hello@nivocraft.com and one test message through `/contact/`.

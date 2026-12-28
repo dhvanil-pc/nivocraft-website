@@ -9,11 +9,21 @@ NEXT_PUBLIC_SITE_ENV=production
 NEXT_PUBLIC_SITE_URL=https://nivocraft.com      # no trailing slash
 NEXT_PUBLIC_CONTACT_EMAIL=hello@nivocraft.com   # only once the mailbox is monitored
 ENABLE_DESIGN_PREVIEWS=false
+CONTACT_WEBHOOK_URL=https://...                 # receives contact form messages (server only)
+CONTACT_WEBHOOK_SECRET=...                      # optional bearer secret for that webhook
 ```
 
 Indexing turns on only when both the first two are set. Until then every page is `noindex` and
-`robots.txt` disallows everything. After deploy, check `/robots.txt`, `/sitemap.xml` (home only)
+`robots.txt` disallows everything. After deploy, check `/robots.txt`, `/sitemap.xml` (12 pages)
 and the page source for `<meta name="robots" content="index, follow">`.
+
+## Contact form
+
+The site sends each message as JSON to `CONTACT_WEBHOOK_URL`: `name`, `business`, `email`, `website`,
+`service`, `message`, `source`, `submittedAt`. Any 2xx answer counts as delivered. An n8n workflow with a
+Webhook trigger, header authentication and an email step is enough. Until the variable is set, the form
+tells visitors that the message was not sent and offers email and booking. After setting it, send one
+message yourself and confirm that it arrives.
 
 ## Owner confirmations before announcing
 
@@ -22,5 +32,8 @@ and the page source for `<meta name="robots" content="index, follow">`.
   WhatsApp and CRM integrations, privacy/BAA wording in Security and FAQ.
 - Legal pages (`src/content/legal.ts`) are drafts: a lawyer reviews them, then set `noIndex: false`,
   add the routes to `PUBLISHED_STATIC_ROUTES` and link them as live.
-- Demo video: add `demo.video.src` in `src/content/home.ts`, or accept the "coming soon" box.
+- Demo video: add `demo.video.src` in `src/content/industries/med-spas.ts` and
+  turn the section back on in `src/app/industries/med-spas/page.tsx`. It is hidden until then.
+- Case studies: Shubh Global Trade stays a draft (`src/content/case-studies/shubh-global-trade.ts`) until
+  the client approves publication and the details are checked.
 - Optional: LinkedIn/Instagram URLs, analytics, a Lighthouse run on the production build.
