@@ -14,7 +14,7 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
   disclosure:
     'This is our own site, not a client project. We include it because you can click through it and judge the work yourself.',
   summary:
-    'How we turned a single med spa landing page into a full website for two services and two industries, without slowing it down.',
+    'How we turned a single med spa landing page into a full website for two services and two industries.',
   featured: {
     image: {
       src: '/images/case-studies/nivocraft-home-desktop.webp',
@@ -95,7 +95,14 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
     },
   ],
   previews: [],
-  outcomes: [],
+  outcomes: [
+    { value: '98–100', label: 'Performance on phones' },
+    { value: '100', label: 'Performance on desktop' },
+    { value: '100', label: 'Accessibility checks' },
+    { value: '100', label: 'Search basics' },
+  ],
+  outcomesNote:
+    'Google Lighthouse scores out of 100 for the 12 main pages, measured on a local production build on December 28, 2026. These are lab results before launch. Scores on the live site depend on hosting and connection, and they say nothing about sales or rankings.',
   relatedServices: [
     {
       service: 'website-development',
@@ -105,6 +112,6 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
   seo: {
     title: 'NivoCraft Website: Redesign Case Study',
     description:
-      'How we rebuilt our own website from one landing page into a full agency site: structure, navigation, design choices, testing and measured lab scores.',
+      'How we rebuilt our own website from one landing page into a full agency site: structure, navigation, design choices, testing and lab scores.',
   },
 };

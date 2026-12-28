@@ -1,5 +1,6 @@
 import { Reveal } from '@/components/ui/Reveal';
 import { Section, type SectionTone } from '@/components/ui/Section';
+import { TextLink } from '@/components/ui/TextLink';
 import { type UseCasesContent } from '@/types/sections';
 
 import styles from './UseCases.module.css';
@@ -14,6 +15,7 @@ export function UseCases({ content, tone }: { content: UseCasesContent; tone?: S
             <h3 className={styles.title}>{item.title}</h3>
             <p className={styles.when}>{item.when}</p>
             <p className={styles.then}>{item.then}</p>
+            {item.link && <TextLink href={item.link.href}>{item.link.label}</TextLink>}
           </Reveal>
         ))}
       </div>

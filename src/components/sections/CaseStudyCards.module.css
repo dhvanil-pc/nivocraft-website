@@ -50,6 +50,11 @@
   color: var(--color-text-secondary);
 }
 
+/* Lines up with the pictures, clearly apart from the last card. */
+.more {
+  margin-block-start: var(--space-10);
+}
+
 @media (min-width: 900px) {
   .card {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

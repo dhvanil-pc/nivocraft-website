@@ -20,7 +20,7 @@ export const INDUSTRIES_PAGE: IndustriesPageContent = {
         slug: 'med-spas',
         title: 'Med Spas',
         description:
-          'Patients research treatments at night and message several clinics. The first helpful reply often gets the consultation.',
+          'Patients research treatments at night and message several clinics. A quick, helpful reply can keep the consultation from going elsewhere.',
         points: [
           'AI receptionist for Instagram, text and web chat where supported',
           'Consultation booking, reminders and no-show recovery',

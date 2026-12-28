@@ -37,7 +37,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   offerings: {
     headline: [{ text: 'Seven ways to ' }, { text: 'take work off your plate', accent: true }],
     description:
-      'Start with the one that costs you the most today. You can add others later, and they share the same customer records.',
+      'Our AI automation services start with the task that costs you the most today. You can add others later, and they share the same customer records.',
     indexLabel: 'AI & automation services',
     items: [
       {
@@ -141,7 +141,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
         id: 'lead-follow-up',
         headline: 'Lead Follow-up Automation',
         description:
-          'Most leads don’t say no. They get busy. Follow-up automation checks back politely, a limited number of times, and stops when the person books, replies or opts out.',
+          'A quiet lead isn’t always a no. Follow-up automation checks back politely, a limited number of times, and stops when the person books, replies or opts out.',
         example:
           'Someone asks for a price on Monday and disappears. On Wednesday they get a short message with two open times.',
         includes: [
@@ -204,7 +204,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
         id: 'workflow-automation',
         headline: 'Workflow Automation',
         description:
-          'This covers the repeat jobs behind the scenes: moving information between tools, notifying the right person, preparing a report. If your team does it the same way every time, it’s worth a look.',
+          'Business process automation covers the repeat jobs behind the scenes: moving information between tools, notifying the right person, preparing a report. If your team does it the same way every time, it’s worth a look.',
         example:
           'A signed estimate creates the job, adds it to the calendar, notifies the crew lead and sends the customer a confirmation.',
         includes: [
@@ -321,16 +321,18 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
         title: 'Med spa',
         when: 'A patient asks about a consultation after closing.',
         then: 'They get approved pricing, choose an open time and receive a reminder. Clinical questions go to your staff.',
+        link: { label: 'Med spa automation', href: ROUTES.industry('med-spas') },
       },
       {
         title: 'HVAC company',
         when: 'A homeowner’s AC stops working on a Sunday.',
         then: 'The system collects the address, the problem and how urgent it is, then alerts whoever is on call.',
+        link: { label: 'HVAC websites and messaging', href: ROUTES.industry('hvac') },
       },
       {
         title: 'Any appointment business',
         when: 'Someone cancels an hour before their visit.',
-        then: 'They’re offered new times right away, and the open slot shows on your calendar.',
+        then: 'They’re offered new times, and the open slot shows on your calendar.',
       },
       {
         title: 'Office admin',
@@ -368,6 +370,8 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   howItWorks: {
     eyebrow: 'How we set it up',
     headline: [{ text: 'A careful path to ' }, { text: 'switching it on', accent: true }],
+    description:
+      'The number of workflows and tools sets the price. You see setup, monthly and third-party costs in writing before work starts.',
     steps: [
       {
         icon: 'Search',

@@ -9,7 +9,7 @@ export const HOME: HomePageContent = {
   seo: {
     title: 'Website Development & AI Automation Agency',
     description:
-      'NivoCraft builds fast websites and AI automation for U.S. service businesses, so more inquiries get a reply, more appointments get booked and less is done by hand.',
+      'NivoCraft builds websites and AI automation for U.S. service businesses, to help you reply to inquiries, book appointments and cut manual work.',
     openGraph: {
       title: 'Websites that convert. Automation that saves time.',
       description:
@@ -31,7 +31,7 @@ export const HOME: HomePageContent = {
   },
   problems: {
     headline: [
-      { text: 'Most lost customers never tell you ' },
+      { text: 'Lost customers rarely tell you ' },
       { text: 'why they left', accent: true },
     ],
     description:
@@ -137,7 +137,7 @@ export const HOME: HomePageContent = {
       {
         time: '7:42 PM',
         icon: 'MessageCircle',
-        title: 'They get a reply right away',
+        title: 'They get an automatic reply',
         description: 'The reply answers their question and offers times that are open.',
       },
       {
@@ -207,10 +207,11 @@ export const HOME: HomePageContent = {
     description:
       'We label every project for what it is. A demonstration is called a demonstration.',
     slugs: ['lumen-aesthetics', 'nivocraft-website'],
+    link: { label: 'See all case studies', href: ROUTES.caseStudies },
   },
   why: {
     headline: [{ text: 'You work with ' }, { text: 'the person building it', accent: true }],
-    body: 'I’m Dhvanil, founder of NivoCraft. There is no account manager passing messages along. From the first call to launch and after, you talk to me.',
+    body: 'I’m Dhvanil Patel, founder of NivoCraft. There is no account manager passing messages along. From the first call to launch and after, you talk to me.',
     founder: FOUNDER,
     items: [
       {

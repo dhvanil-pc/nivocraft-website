@@ -7,7 +7,6 @@ import { TextLink } from '@/components/ui/TextLink';
 import { ROUTES } from '@/config/routes';
 import { getCaseStudies } from '@/content/case-studies';
 import { getService } from '@/content/services';
-import { cx } from '@/lib/utils/cx';
 import { type CaseStudy } from '@/types/content';
 import { type CaseStudiesIntro } from '@/types/sections';
 
@@ -64,13 +63,18 @@ export function CaseStudies({ content, tone }: { content: CaseStudiesIntro; tone
 
   return (
     <Section id="case-studies" intro={content} tone={tone}>
-      <div className={cx(styles.list)}>
+      <div className={styles.list}>
         {studies.map((study) => (
           <Reveal key={study.slug}>
             <CaseStudyCard study={study} />
           </Reveal>
         ))}
       </div>
+      {content.link && (
+        <p className={styles.more}>
+          <TextLink href={content.link.href}>{content.link.label}</TextLink>
+        </p>
+      )}
     </Section>
   );
 }

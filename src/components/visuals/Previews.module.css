@@ -327,6 +327,13 @@
     justify-self: start;
   }
 
+  .new {
+    padding: var(--space-4);
+  }
+}
+
+/* The page sets the width of a preview, so the menu moves on top by available space. */
+@container preview (max-width: 28rem) {
   .admin {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -338,10 +345,6 @@
   }
 
   .adminBody {
-    padding: var(--space-4);
-  }
-
-  .new {
     padding: var(--space-4);
   }
 }

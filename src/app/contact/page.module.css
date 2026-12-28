@@ -87,7 +87,12 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* On large screens the booking box is already beside the form. */
 @media (min-width: 1024px) {
+  .jump {
+    display: none;
+  }
+
   .grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-18);

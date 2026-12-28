@@ -4,6 +4,7 @@ import { PageFrame } from '@/components/layout/PageFrame';
 import { ContactForm } from '@/components/pages/ContactForm';
 import { PageHero } from '@/components/sections/PageHero';
 import { Button } from '@/components/ui/Button';
+import { TextLink } from '@/components/ui/TextLink';
 import { BUSINESS } from '@/config/business';
 import { ROUTES } from '@/config/routes';
 import { CONTACT } from '@/content/contact';
@@ -18,7 +19,11 @@ export default function ContactPage() {
   const { hero, form, booking, next } = CONTACT;
   return (
     <PageFrame endsOn="light">
-      <PageHero content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]} />
+      <PageHero content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}>
+        <p className={styles.jump}>
+          <TextLink href="#book">Or book a 20-minute call</TextLink>
+        </p>
+      </PageHero>
       <div className={styles.section}>
         <div className={styles.grid}>
           <section aria-labelledby="form-title">
@@ -36,7 +41,7 @@ export default function ContactPage() {
             />
           </section>
           <div className={styles.side}>
-            <section className={styles.booking} aria-labelledby="booking-title">
+            <section id="book" className={styles.booking} aria-labelledby="booking-title">
               <h2 id="booking-title" className={styles.title}>
                 {booking.title}
               </h2>

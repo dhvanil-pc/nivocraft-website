@@ -5,7 +5,7 @@ import { PRIMARY_CTA } from '../cta';
 
 export const HVAC: HvacPageContent = {
   seo: {
-    title: 'HVAC Website Development & AI Answering',
+    title: 'HVAC Website Development & AI Messaging',
     description:
       'Websites and AI automation for HVAC companies. Capture after-hours service requests, follow up on estimates and fill the schedule while techs are in the field.',
     openGraph: {
@@ -17,14 +17,14 @@ export const HVAC: HvacPageContent = {
   },
   hero: {
     headline: [
-      { text: 'Your techs are on the job. ' },
-      { text: 'Who’s answering new customers?', accent: true },
+      { text: 'Your HVAC techs are on the job. ' },
+      { text: 'Who’s replying to new customers?', accent: true },
     ],
     description:
       'We build HVAC websites and automation that capture service requests, collect the details dispatch needs and follow up on estimates, day or night.',
     primaryCta: PRIMARY_CTA,
     secondaryCta: { label: 'Follow a Service Request', href: '#service-request' },
-    assurances: ['Free 20-minute call', 'You approve every message'],
+    assurances: ['Works by text, web chat and email, not voice calls', 'You approve every message'],
   },
   problems: {
     headline: [{ text: 'Where HVAC companies ' }, { text: 'lose jobs', accent: true }],
@@ -33,12 +33,13 @@ export const HVAC: HvacPageContent = {
     items: [
       {
         problem: 'The first heat wave hits',
-        effect: 'Requests triple, the office can’t keep up and homeowners try the next company.',
+        effect:
+          'Requests pile up, the office can’t keep up and homeowners may try the next company.',
         fix: { label: 'AI Receptionist', href: ROUTES.service('ai-automation', 'ai-receptionist') },
       },
       {
         problem: 'A system fails at 9 PM',
-        effect: 'The voicemail box fills up. By morning, someone else has the job.',
+        effect: 'The message waits until morning. By then, someone else may have the job.',
         fix: { label: 'After-hours capture', href: '#service-request' },
       },
       {
@@ -240,11 +241,11 @@ export const HVAC: HvacPageContent = {
       },
     ],
   },
-  caseStudies: {
-    headline: [{ text: 'The same engine, ' }, { text: 'shown in a clinic', accent: true }],
+  demonstration: {
+    headline: [{ text: 'See the parts ' }, { text: 'working together', accent: true }],
     description:
-      'Our demonstration system was built for a fictional med spa. The parts that matter to you are the same: quick replies, checked calendars, follow-up and a clean handover.',
-    slugs: ['lumen-aesthetics'],
+      'We built a complete demonstration for a fictional med spa. The setting is different, but the replies, calendar checks, follow-up and handover work the same way for service calls.',
+    link: { label: 'See the demonstration', href: ROUTES.caseStudy('lumen-aesthetics') },
   },
   faq: {
     headline: [{ text: 'Questions from ' }, { text: 'HVAC owners', accent: true }],

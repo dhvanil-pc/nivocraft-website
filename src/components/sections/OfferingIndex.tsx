@@ -9,7 +9,7 @@ export interface OfferingIndexProps {
   items: { id: string; name: string; icon: ReactNode }[];
 }
 
-/** Side list of the offerings on this page. Marks the one being read. */
+/** Jump list of the offerings on this page. On large screens it follows along and marks the one being read. */
 export function OfferingIndex({ label, items }: OfferingIndexProps) {
   const [active, setActive] = useState(items[0]?.id);
 

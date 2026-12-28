@@ -27,7 +27,3 @@ export function getPublishedIndustries(): readonly IndustryEntry[] {
     ({ status }) => status === 'published',
   );
 }
-
-export function getIndustry(slug: IndustrySlug): IndustryEntry {
-  return INDUSTRIES[slug];
-}

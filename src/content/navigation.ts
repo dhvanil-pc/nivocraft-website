@@ -41,4 +41,5 @@ export const NAVIGATION: NavigationContent = {
     { label: 'About Us', href: ROUTES.about },
   ],
   cta: PRIMARY_CTA,
+  shortCta: 'Book a Call',
 };

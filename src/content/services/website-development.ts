@@ -15,7 +15,10 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
     },
   },
   hero: {
-    headline: [{ text: 'A website that ' }, { text: 'earns the next call', accent: true }],
+    headline: [
+      { text: 'A small business website that ' },
+      { text: 'earns the next call', accent: true },
+    ],
     description:
       'People decide quickly whether to trust a business online. We design and build websites that load fast, answer the obvious questions and make the next step easy.',
     primaryCta: PRIMARY_CTA,
@@ -25,7 +28,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
   offerings: {
     headline: [{ text: 'Start new, fix what you have, ' }, { text: 'or go custom', accent: true }],
     description:
-      'Some businesses need a whole new site. Others need one good page or a faster version of what’s there. Pick what fits.',
+      'Website design and development for small businesses. Some need a whole new site. Others need one good page or a faster version of what’s there.',
     indexLabel: 'Website services',
     items: [
       {
@@ -251,7 +254,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
     items: [
       {
         icon: 'Smartphone',
-        title: 'Works on every phone',
+        title: 'Built for phones',
         description:
           'We design the phone version first and check pages from small phones to wide desktop screens.',
       },
@@ -268,7 +271,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
       },
       {
         icon: 'Users',
-        title: 'Usable by everyone',
+        title: 'Built for accessibility',
         description:
           'Readable text, good contrast, labeled forms and full keyboard use are part of the build.',
       },
@@ -292,13 +295,13 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
     disclosure: 'Example quote request',
     steps: [
       {
-        time: 'Right away',
+        time: 'Automatic reply',
         icon: 'MessageCircle',
         title: 'The visitor hears back',
         description: 'A reply confirms the request and answers the first question.',
       },
       {
-        time: 'Same minute',
+        time: 'Then',
         icon: 'Contact',
         title: 'Your CRM is updated',
         description: 'The lead is saved with the service they asked for.',
@@ -358,6 +361,8 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
   howItWorks: {
     eyebrow: 'How a project runs',
     headline: [{ text: 'You’ll always know ' }, { text: 'what happens next', accent: true }],
+    description:
+      'The number of pages, the content you have and what needs to connect set the price. You get it in writing before work starts.',
     steps: [
       {
         icon: 'MessageSquareText',
@@ -420,7 +425,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
       {
         question: 'Do you write the text and supply the pictures?',
         answer:
-          'We help you plan and write the pages in plain language. You know your business best, so we’ll ask for facts and photos. Real photos of your team and work nearly always beat stock images.',
+          'We help you plan and write the pages in plain language. You know your business best, so we’ll ask for facts and photos. Real photos of your team and work help visitors know what to expect.',
       },
       {
         question: 'Can I edit the website myself?',

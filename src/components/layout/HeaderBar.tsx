@@ -33,6 +33,8 @@ export type HeaderItem = LinkItem | HeaderMenu;
 export interface HeaderBarProps {
   items: HeaderItem[];
   cta: CtaContent;
+  /** Shorter label for small screens. */
+  shortCta: string;
 }
 
 const MENU_ID = 'site-menu';
@@ -56,13 +58,21 @@ function releaseMouseFocus(event: MouseEvent<HTMLElement>) {
  * Menus are disclosure buttons: they open on click, Enter, Space or mouse hover, and close on
  * Escape, on a click elsewhere, when focus leaves or when a link is chosen.
  */
-export function HeaderBar({ items, cta }: HeaderBarProps) {
+export function HeaderBar({ items, cta, shortCta }: HeaderBarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [lastPath, setLastPath] = useState(pathname);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef(0);
+
+  // The header outlives page changes, so the browser's Back button must close open menus too.
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setDrawerOpen(false);
+    setOpenMenu(null);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > COMPACT_SCROLL_OFFSET);
@@ -77,7 +87,10 @@ export function HeaderBar({ items, cta }: HeaderBarProps) {
     if (!drawerOpen) return;
     const previous = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
-    document.querySelector<HTMLElement>(`#${MENU_ID} button, #${MENU_ID} a`)?.focus();
+    document.querySelector<HTMLElement>(`#${MENU_ID} summary, #${MENU_ID} a`)?.focus();
+    // Keep the keyboard and screen readers out of the page behind the drawer.
+    const behind = document.querySelectorAll<HTMLElement>('main, footer');
+    for (const element of behind) element.inert = true;
 
     function onKey(event: KeyboardEvent) {
       if (event.key !== 'Escape') return;
@@ -91,6 +104,7 @@ export function HeaderBar({ items, cta }: HeaderBarProps) {
     desktop.addEventListener('change', onResize);
     return () => {
       document.documentElement.style.overflow = previous;
+      for (const element of behind) element.inert = false;
       window.removeEventListener('keydown', onKey);
       desktop.removeEventListener('change', onResize);
     };
@@ -281,6 +295,12 @@ export function HeaderBar({ items, cta }: HeaderBarProps) {
           <Button href={cta.href} variant="outline" tone="dark" size="sm" className={styles.cta}>
             {cta.label}
           </Button>
+          {/* Small screens: the full button is in the drawer, so a short one follows the scroll. */}
+          {scrolled && !drawerOpen && (
+            <Button href={cta.href} tone="dark" size="sm" className={styles.ctaCompact}>
+              {shortCta}
+            </Button>
+          )}
 
           <button
             ref={triggerRef}

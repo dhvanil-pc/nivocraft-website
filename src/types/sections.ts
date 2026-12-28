@@ -328,7 +328,7 @@ export interface FeatureListContent extends SectionIntro {
 }
 
 export interface UseCasesContent extends SectionIntro {
-  items: { title: string; when: string; then: string }[];
+  items: { title: string; when: string; then: string; link?: LinkItem }[];
 }
 
 export interface WebsiteFeatureContent extends SectionIntro {
@@ -339,6 +339,8 @@ export interface WebsiteFeatureContent extends SectionIntro {
 
 export interface CaseStudiesIntro extends SectionIntro {
   slugs: string[];
+  /** Where to go next, below the cards. */
+  link?: LinkItem;
 }
 
 export interface WhyContent extends SectionIntro {
@@ -432,7 +434,7 @@ export interface HvacPageContent {
   emergencies: SectionIntro & { rules: { when: string; then: string }[]; note: string };
   websites: WebsiteFeatureContent;
   howItWorks: HowItWorksContent;
-  caseStudies: CaseStudiesIntro;
+  demonstration: SectionIntro & { link: LinkItem };
   faq: FaqContent;
   finalCta: FinalCtaContent;
 }

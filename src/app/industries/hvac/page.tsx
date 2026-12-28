@@ -1,5 +1,4 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { CaseStudies } from '@/components/sections/CaseStudyCards';
 import { Emergencies } from '@/components/sections/Emergencies';
 import { Faq } from '@/components/sections/Faq';
 import { FeatureList } from '@/components/sections/FeatureList';
@@ -10,6 +9,8 @@ import { PageHero } from '@/components/sections/PageHero';
 import { Problems } from '@/components/sections/Problems';
 import { WebsiteFeature } from '@/components/sections/WebsiteFeature';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { Section } from '@/components/ui/Section';
+import { TextLink } from '@/components/ui/TextLink';
 import { HvacHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
 import { HVAC } from '@/content/industries/hvac';
@@ -46,7 +47,9 @@ export default function HvacPage() {
       <FeatureList content={HVAC.capabilities} id="capabilities" />
       <Emergencies content={HVAC.emergencies} />
       <WebsiteFeature content={HVAC.websites} id="hvac-website" />
-      <CaseStudies content={HVAC.caseStudies} tone="tint" />
+      <Section id="demonstration" intro={HVAC.demonstration} tone="tint">
+        <TextLink href={HVAC.demonstration.link.href}>{HVAC.demonstration.link.label}</TextLink>
+      </Section>
       <HowItWorks content={HVAC.howItWorks} />
       <Faq content={HVAC.faq} />
       <FinalCta content={HVAC.finalCta} />

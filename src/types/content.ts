@@ -124,6 +124,7 @@ export interface NavMenu {
 export type NavItem = LinkItem | NavMenu;
 
 export interface NavigationContent {
+  shortCta: string;
   items: NavItem[];
   cta: CtaContent;
 }

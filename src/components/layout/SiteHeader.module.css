@@ -26,12 +26,12 @@
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   max-inline-size: var(--container-xl);
   margin-inline: auto;
   padding-inline: var(--container-padding-inline);
-  gap: var(--space-6);
+  gap: var(--space-3);
 }
 
 .brand {
@@ -53,7 +53,15 @@
   display: none;
 }
 
+/* Placed by name so the menu button keeps its column while this one is absent. */
+.ctaCompact {
+  grid-column: 2;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-4);
+}
+
 .menuButton {
+  grid-column: 3;
   justify-self: end;
   display: inline-flex;
   align-items: center;
@@ -438,7 +446,8 @@
     justify-self: end;
   }
 
-  .menuButton {
+  .menuButton,
+  .ctaCompact {
     display: none;
   }
 

@@ -12,7 +12,7 @@ export const MED_SPAS: MedSpaPageContent = {
   seo: {
     title: 'AI Receptionist & Websites for Med Spas',
     description:
-      'Custom AI receptionists and websites for med spas. Answer Instagram DMs and texts, book consultations and follow up with leads 24/7. Book a free call.',
+      'AI receptionists and websites for med spas. Reply to Instagram DMs and texts, offer consultation times and follow up after hours. Book a free call.',
     openGraph: {
       title: 'AI Receptionist for Med Spas | NivoCraft',
       description:
@@ -112,7 +112,7 @@ export const MED_SPAS: MedSpaPageContent = {
       { text: 'book more consultations', accent: true },
     ],
     subtitle:
-      'Custom AI automations that answer, book and follow up with patients, and hand clinical questions to your team.',
+      'Med spa automation that answers, books and follows up with patients, and hands clinical questions to your team.',
     tabs: [
       {
         icon: 'MessageCircle',
@@ -345,9 +345,9 @@ export const MED_SPAS: MedSpaPageContent = {
     items: [
       {
         icon: 'ShieldCheck',
-        title: 'Patient privacy comes first',
+        title: 'Privacy planned from the start',
         description:
-          'We plan around your HIPAA-related requirements, share only what each message needs and sign a Business Associate Agreement (BAA) where required.',
+          'We limit the patient information each message uses. Tell us your privacy requirements up front, and we confirm which tools and channels can meet them before we build.',
       },
       {
         icon: 'ClipboardCheck',
@@ -373,7 +373,7 @@ export const MED_SPAS: MedSpaPageContent = {
   },
   websites: {
     headline: [
-      { text: 'A med spa website that ' },
+      { text: 'Med spa website development that ' },
       { text: 'leads to a consultation', accent: true },
     ],
     description:
@@ -462,6 +462,7 @@ export const MED_SPAS: MedSpaPageContent = {
     description:
       'Lumen Aesthetics is a fictional med spa we use to show the full system: inquiries, booking, reminders, follow-ups and staff handoff.',
     slugs: ['lumen-aesthetics'],
+    link: { label: 'See all AI automation services', href: ROUTES.service('ai-automation') },
   },
   about: {
     eyebrow: 'About NivoCraft',
@@ -544,7 +545,7 @@ export const MED_SPAS: MedSpaPageContent = {
       {
         question: 'How do you protect patient information?',
         answer:
-          'We plan around your privacy and HIPAA-related requirements with appropriate tools, safeguards and access controls. Where required, we sign a Business Associate Agreement before accessing patient information. We share only what each message needs.',
+          'We limit the patient information each message uses. Tell us your privacy and HIPAA-related requirements up front, and we confirm which tools and channels can meet them before we build. If a Business Associate Agreement is needed, we settle that before handling any patient information.',
       },
       {
         question: 'Can you build or redesign our website too?',

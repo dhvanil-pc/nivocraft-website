@@ -20,5 +20,5 @@ export function SiteHeader() {
       : item,
   );
 
-  return <HeaderBar items={items} cta={NAVIGATION.cta} />;
+  return <HeaderBar items={items} cta={NAVIGATION.cta} shortCta={NAVIGATION.shortCta} />;
 }

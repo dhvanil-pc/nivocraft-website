@@ -2,6 +2,7 @@ import { BUSINESS, SOCIAL_LINKS } from '@/config/business';
 import { BRAND } from '@/config/brand';
 import { ROUTES } from '@/config/routes';
 import { SITE } from '@/config/site';
+import { FOUNDER } from '@/content/founder';
 import { getPublishedServices } from '@/content/services';
 import { type FaqItem } from '@/types/content';
 
@@ -46,7 +47,7 @@ export function organizationJsonLd(): JsonLdObject {
     sameAs: SOCIAL_LINKS.length > 0 ? SOCIAL_LINKS.map((link) => link.url) : undefined,
     contactPoint,
     areaServed: { '@type': 'Country', name: 'United States' },
-    founder: { '@id': FOUNDER_ID },
+    founder: { '@type': 'Person', '@id': FOUNDER_ID, name: FOUNDER.name },
     knowsAbout: getPublishedServices().map(({ name }) => name),
   };
 }

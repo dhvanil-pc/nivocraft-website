@@ -68,7 +68,7 @@
 }
 
 .website {
-  padding-block-end: var(--space-14);
+  padding-block-end: var(--space-8);
   padding-inline-end: 6%;
 }
 
@@ -79,27 +79,12 @@
   inline-size: 27%;
 }
 
-.checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  max-inline-size: 72%;
-  margin: var(--space-5) 0 0;
-  padding: 0;
-  color: var(--color-text-secondary);
-  font-size: 0.9375rem;
-  font-weight: var(--font-weight-medium);
-  list-style: none;
-}
-
-.checks li,
 .sent {
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
-.checks svg,
 .sent svg {
   flex: none;
   color: var(--color-accent);
@@ -155,6 +140,17 @@
 
 .sent {
   font-weight: var(--font-weight-semibold);
+}
+
+/* On phones the follow-up card sits below the sample form instead of over it. */
+@media (max-width: 639px) {
+  .home {
+    padding-block-end: 8.25rem;
+  }
+
+  .scene {
+    aspect-ratio: 1;
+  }
 }
 
 @media (min-width: 1200px) {

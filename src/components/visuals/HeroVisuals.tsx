@@ -71,14 +71,6 @@ export function WebsiteHeroVisual() {
     <div className={styles.website}>
       <SitePreview site={WEBSITE_SITE} />
       <SitePreview site={WEBSITE_SITE} device="phone" className={styles.phone} />
-      <ul className={cx(styles.checks, 'enter-rise')} style={delay(420)}>
-        {['Clear next step', 'Works on phones', 'Loads fast'].map((item) => (
-          <li key={item}>
-            <Check aria-hidden="true" width={16} height={16} strokeWidth={2.75} />
-            {item}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

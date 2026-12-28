@@ -5,7 +5,7 @@ import { PRIMARY_CTA } from '../cta';
 
 export const SERVICES_PAGE: ServicesPageContent = {
   seo: {
-    title: 'Services: AI Automation and Website Development',
+    title: 'Compare Our Services: Website or Automation',
     description:
       'Compare NivoCraft’s two services, AI automation and website development, see what each includes and find out which one your business should start with.',
   },
