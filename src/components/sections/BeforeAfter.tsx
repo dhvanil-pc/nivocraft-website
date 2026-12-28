@@ -2,13 +2,13 @@ import { Check, X } from 'lucide-react';
 
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { type BeforeAfterColumn, type HomeContent } from '@/types/home';
+import { type BeforeAfterColumn, type BeforeAfterContent } from '@/types/sections';
 import { cx } from '@/lib/utils/cx';
 
 import styles from './BeforeAfter.module.css';
 
 export interface BeforeAfterProps {
-  content: HomeContent['beforeAfter'];
+  content: BeforeAfterContent;
 }
 
 interface CompareCardProps {

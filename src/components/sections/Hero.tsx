@@ -1,24 +1,26 @@
 import Image from 'next/image';
 import { Check } from 'lucide-react';
-import { type CSSProperties } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/Button';
-import { type HeroContent } from '@/types/home';
+import { type HeroContent } from '@/types/sections';
 
 import styles from './Hero.module.css';
 import { HeroConversation } from './HeroConversation';
 
 export interface HeroProps {
   content: HeroContent;
+  breadcrumbs?: ReactNode;
 }
 
 /** Hero: headline, CTAs and photo with booking notification. */
-export function Hero({ content }: HeroProps) {
+export function Hero({ content, breadcrumbs }: HeroProps) {
   return (
-    <section id="top" className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.container}>
         <div className={styles.grid}>
           <div className={styles.copy}>
+            {breadcrumbs}
             <p className={`${styles.eyebrow} enter-rise`}>{content.eyebrow}</p>
             <h1
               id="hero-title"

@@ -4,7 +4,7 @@ import { Moon, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { cx } from '@/lib/utils/cx';
-import { type HeroContent } from '@/types/home';
+import { type HeroContent } from '@/types/sections';
 
 import styles from './HeroConversation.module.css';
 

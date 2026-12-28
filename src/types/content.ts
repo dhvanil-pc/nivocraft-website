@@ -1,5 +1,7 @@
 import { type IndustrySlug, type ServiceSlug } from '@/config/routes';
 
+import { type SolutionPanel } from './sections';
+
 /**
  * Content shapes are plain serialisable data (no JSX, no functions) so they can
  * later come from a headless CMS without changing components.
@@ -19,7 +21,9 @@ export interface SeoMeta {
   title: string;
   /** 120 to 160 characters, unique per page. */
   description: string;
-  ogImage?: ImageAsset;
+  /** Social sharing text, when it differs from the search title and description. */
+  openGraph?: { title: string; description: string };
+  twitterDescription?: string;
   noIndex?: boolean;
 }
 
@@ -29,23 +33,7 @@ export interface LinkItem {
 }
 
 export interface CtaContent extends LinkItem {
-  variant?: 'primary' | 'secondary' | 'outline' | 'text';
-}
-
-export interface HeroContent {
-  eyebrow?: string;
-  headline: string;
-  description: string;
-  primaryCta: CtaContent;
-  secondaryCta?: CtaContent;
-  image?: ImageAsset;
-}
-
-export interface FeatureItem {
-  title: string;
-  description: string;
-  /** lucide-react icon name, resolved in the component layer. */
-  icon?: string;
+  variant?: 'primary' | 'outline';
 }
 
 export interface FaqItem {
@@ -53,47 +41,96 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface CtaBlockContent {
-  headline: string;
-  description?: string;
-  cta: CtaContent;
-}
-
-export interface IndustryContent {
-  slug: IndustrySlug;
+/** A card-sized description of a page, used by menus, hubs, the footer and the sitemap. */
+interface PageEntry {
   name: string;
-  status: PublishStatus;
-  seo: SeoMeta;
-  hero: HeroContent;
-  challenges: FeatureItem[];
-  solutions: (FeatureItem & { service?: ServiceSlug })[];
-  faqs: FaqItem[];
-  finalCta: CtaBlockContent;
-}
-
-export interface ServiceContent {
-  slug: ServiceSlug;
-  name: string;
-  status: PublishStatus;
-  seo: SeoMeta;
-  /** One sentence used in cards and Service JSON-LD. */
+  /** One plain sentence: what it is and what the customer gets. */
   summary: string;
-  hero: HeroContent;
-  benefits: FeatureItem[];
-  industries: IndustrySlug[];
-  faqs: FaqItem[];
-  finalCta: CtaBlockContent;
+  /** Name from src/components/ui/Icon.tsx. */
+  icon: string;
+  status: PublishStatus;
 }
+
+/** One offering inside a parent service. It is a section of the parent page, not its own page. */
+export interface ServiceOffering {
+  /** Anchor id on the parent service page. */
+  id: string;
+  name: string;
+  icon: string;
+  /** Short line for menus and lists. */
+  summary: string;
+}
+
+export interface ServiceEntry extends PageEntry {
+  slug: ServiceSlug;
+  offerings: readonly ServiceOffering[];
+}
+
+export interface IndustryEntry extends PageEntry {
+  slug: IndustrySlug;
+}
+
+export type CaseStudyCategory = ServiceSlug;
+
+export interface CaseStudy {
+  slug: string;
+  /** Only published entries get a page, a card and a sitemap entry. */
+  status: PublishStatus;
+  title: string;
+  industry: string;
+  category: CaseStudyCategory;
+  /** What kind of project this is, shown wherever the project appears. */
+  label: string;
+  /** Explains the label in one or two sentences at the top of the page. */
+  disclosure: string;
+  summary: string;
+  /** A screenshot or photo, or the key of an illustration drawn in the component layer. */
+  featured: { image: ImageAsset } | { illustration: 'lumen' };
+  overview: string[];
+  challenges: string[];
+  solution: { title: string; description: string }[];
+  implementation: { title: string; description: string }[];
+  tools: string[];
+  screenshots: (ImageAsset & { caption: string })[];
+  /** Example screens drawn from the project's own sample data, when there are no screenshots. */
+  previews: { caption: string; panel: SolutionPanel }[];
+  /** Verified results only, each with how it was measured. Empty hides the section. */
+  outcomes: { value: string; label: string }[];
+  outcomesNote?: string;
+  relatedServices: { service: ServiceSlug; offeringIds: string[] }[];
+  seo: SeoMeta;
+}
+
+export interface NavLink extends LinkItem {
+  icon: string;
+  description?: string;
+}
+
+export interface NavColumn {
+  /** Column heading. It links to the parent page when `href` is set. */
+  title?: string;
+  href?: string;
+  links: NavLink[];
+}
+
+export interface NavMenu {
+  label: string;
+  /** Section root: the menu shows as current on every page below it. */
+  basePath: string;
+  columns: NavColumn[];
+  footer: LinkItem;
+}
+
+export type NavItem = LinkItem | NavMenu;
 
 export interface NavigationContent {
-  primary: LinkItem[];
+  items: NavItem[];
   cta: CtaContent;
 }
 
 export interface FooterContent {
   description: string;
   groups: { title: string; links: LinkItem[] }[];
-  legal: LinkItem[];
 }
 
 export interface LegalPageContent {
@@ -102,7 +139,7 @@ export interface LegalPageContent {
   path: string;
   noIndex: boolean;
   /** Empty until the approved text is ready. */
-  sections: { heading: string; paragraphs: string[] }[];
+  sections: { heading: string; paragraphs: string[]; link?: LinkItem }[];
 }
 
 export interface SocialLink {

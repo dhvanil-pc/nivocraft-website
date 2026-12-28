@@ -74,7 +74,10 @@
 .menuButton:focus-visible,
 .brand:focus-visible,
 .link:focus-visible,
-.drawerLink:focus-visible {
+.drawerLink:focus-visible,
+.drawerTitle:focus-visible,
+.drawerSubLink:focus-visible,
+.drawerFooter:focus-visible {
   outline: 2px solid var(--color-mint);
   outline-offset: 4px;
   /* One ring on the dark bar: drop the global light ring under the outline. */
@@ -85,7 +88,11 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1);
   block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   font-size: 0.9375rem;
   font-weight: var(--font-weight-medium);
   color: var(--color-text-inverse);
@@ -107,13 +114,154 @@
 }
 
 .link:hover,
-.link[aria-current] {
+.link[aria-expanded='true'],
+.link[data-active] {
   color: var(--color-mint);
 }
 
 .link:hover::after,
-.link[aria-current]::after {
+.link[aria-expanded='true']::after,
+.link[data-active]::after {
   transform: scaleX(1);
+}
+
+.link svg {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.link[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* ---------- Dropdown panels (1024px and up) ---------- */
+
+.menuItem {
+  position: relative;
+}
+
+/* The padding bridges the gap to the bar, so the mouse never leaves the menu on its way down. */
+.panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  z-index: var(--z-dropdown);
+  inline-size: 23rem;
+  padding-block-start: var(--space-4);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    visibility 0s linear var(--duration-fast);
+}
+
+.panelWide {
+  inline-size: 40rem;
+}
+
+.panelOpen {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.panelColumns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-block-end: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--color-surface);
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  margin-block-end: var(--space-1);
+  padding-inline: var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.panelTitle svg,
+.panelFooter svg {
+  color: var(--color-accent);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.panelTitle:hover svg,
+.panelFooter:hover svg {
+  transform: translateX(3px);
+}
+
+.panelList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-body);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.panelLink:hover,
+.panelLink[aria-current] {
+  background: var(--color-surface-tint);
+  color: var(--color-accent-strong);
+}
+
+.panelIcon {
+  display: grid;
+  flex: none;
+  color: var(--color-accent);
+}
+
+.panelNote {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.panelFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-7);
+  border: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: var(--color-surface-tint);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-accent);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
 }
 
 .scrim {
@@ -126,6 +274,9 @@
 
 .drawer {
   position: absolute;
+  max-block-size: calc(100dvh - var(--nav-height-mobile));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   inset-inline: 0;
   inset-block-start: var(--nav-height-mobile);
   z-index: var(--z-drawer);
@@ -141,11 +292,17 @@
   padding: var(--space-2) 0 0;
 }
 
+.drawerItem {
+  border-block-end: 1px solid var(--color-line-dark);
+}
+
 .drawerLink {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-block-size: 52px;
-  border-block-end: 1px solid var(--color-line-dark);
+  cursor: pointer;
+  list-style: none;
   color: var(--color-text-inverse);
   font-family: var(--font-display);
   font-size: 1.125rem;
@@ -153,8 +310,81 @@
   text-decoration: none;
 }
 
-.drawerLink:hover {
+.drawerLink::-webkit-details-marker {
+  display: none;
+}
+
+.drawerLink:hover,
+.drawerLink[aria-current],
+.accordion[open] > .drawerLink {
   color: var(--color-mint);
+}
+
+.accordion > .drawerLink svg {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.accordion[open] > .drawerLink svg {
+  transform: rotate(180deg);
+}
+
+.accordionBody {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-1) var(--space-4);
+}
+
+.drawerTitle,
+.drawerSubLink,
+.drawerFooter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
+  color: var(--color-text-inverse-secondary);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.drawerTitle {
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-bold);
+}
+
+.drawerTitle svg,
+.drawerSubLink svg,
+.drawerFooter svg {
+  flex: none;
+  color: var(--color-mint);
+}
+
+.drawerSubList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawerFooter {
+  color: var(--color-mint);
+  font-weight: var(--font-weight-semibold);
+}
+
+.drawerTitle:hover,
+.drawerSubLink:hover,
+.drawerTitle[aria-current],
+.drawerSubLink[aria-current] {
+  color: var(--color-mint);
+}
+
+/* Tablets: the two service groups sit side by side. */
+@media (min-width: 640px) {
+  .accordionBody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drawerFooter {
+    grid-column: 1 / -1;
+  }
 }
 
 .drawerCta {
@@ -176,6 +406,7 @@
 
   .drawer {
     inset-block-start: var(--nav-height-desktop);
+    max-block-size: calc(100dvh - var(--nav-height-desktop));
   }
 
   .scrim {
@@ -226,7 +457,8 @@
 @media (prefers-reduced-motion: reduce) {
   .bar,
   .link,
-  .link::after {
+  .link::after,
+  .panel {
     transition: none;
   }
 }

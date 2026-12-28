@@ -1,3 +1,4 @@
+import { BUSINESS } from '@/config/business';
 import { ROUTES } from '@/config/routes';
 import { type LegalPageContent } from '@/types/content';
 
@@ -10,7 +11,7 @@ import { type LegalPageContent } from '@/types/content';
  * To publish: set `noIndex: false` and add the routes to PUBLISHED_STATIC_ROUTES in
  * src/config/routes.ts.
  */
-const UPDATED = 'Last updated: December 20, 2026.';
+const UPDATED = 'Last updated: December 28, 2026.';
 
 export const PRIVACY_POLICY: LegalPageContent = {
   title: 'Privacy Policy',
@@ -22,49 +23,59 @@ export const PRIVACY_POLICY: LegalPageContent = {
       heading: 'Overview',
       paragraphs: [
         UPDATED,
-        'NivoCraft builds AI automation for U.S. businesses, starting with med spas. This policy explains what personal information we collect through this website, how we use it and the choices you have. It covers this website only. It does not cover the systems we build for clients, which are handled under each client’s own agreement.',
+        'NivoCraft builds websites and AI automation for U.S. businesses. This policy explains what personal information we collect through this website, how we use it and the choices you have. It covers this website only. It does not cover the systems we build for clients, which are handled under each client’s own agreement.',
       ],
     },
     {
       heading: 'What we collect',
       paragraphs: [
-        'This website has no sign-up, contact or checkout forms. The main way you share information with us is by booking a discovery call. The booking is handled by Cal.com, and the details you enter there reach us: your name, email address, the time you choose and any notes you add.',
-        'Like most websites, our hosting provider receives technical information when you visit, such as your IP address, browser type, device type and the pages requested. We use this to deliver the site and keep it secure.',
+        'When you send our contact form, we receive what you enter: your name, business name, business email, website if you add it, the service you are interested in and your message.',
+        'When you book a discovery call, the booking is handled by Cal.com, and the details you enter there reach us: your name, email address, the time you choose and any notes you add.',
+        'Like most websites, our hosting provider receives technical information when you visit, such as your IP address, browser type, device type and the pages requested. We use this to deliver the site and keep it secure, including to limit repeated form submissions from the same address.',
         'If you email us, we keep the message and our replies.',
       ],
     },
     {
       heading: 'Do not send health information',
       paragraphs: [
-        'Please do not include patient or other health information in a booking, an email or any other message to us. A discovery call is a business conversation about automating your clinic’s operations. It is not a way to share protected health information.',
+        'Please do not include patient or other health information in the contact form, a booking, an email or any other message to us. A discovery call is a business conversation about your website or operations. It is not a way to share protected health information.',
       ],
     },
     {
       heading: 'How we use information',
       paragraphs: [
-        'We use what you share to schedule and hold the call you booked, to answer your questions, to follow up about the call and to understand whether NivoCraft can help your business. We use technical information to run, secure and improve the site.',
+        'We use what you share to reply to your message, to schedule and hold the call you booked, to follow up about it and to understand whether NivoCraft can help your business. We use technical information to run, secure and improve the site.',
         'We do not sell your personal information, and we do not share it for advertising.',
       ],
     },
     {
       heading: 'Who handles information for us',
       paragraphs: [
-        'We use service providers to run this site and our business: a hosting provider for the website, Cal.com for scheduling (which may connect to calendar and video tools) and an email provider for correspondence. They may process your information only to provide their service to us.',
+        'We use service providers to run this site and our business: a hosting provider for the website, Cal.com for scheduling (which may connect to calendar and video tools), a workflow tool that passes contact form messages to us and an email provider for correspondence. They may process your information only to provide their service to us.',
         'We may also disclose information when the law requires it, or to protect our rights, our users or the security of the site.',
       ],
     },
     {
       heading: 'How long we keep it',
       paragraphs: [
-        'We keep booking and email records for as long as we need them to talk with you, to serve you if you become a client and to meet legal and accounting obligations. After that we delete or anonymize them.',
+        'We keep contact form, booking and email records for as long as we need them to talk with you, to serve you if you become a client and to meet legal and accounting obligations. After that we delete or anonymize them.',
       ],
     },
     {
       heading: 'Your choices',
       paragraphs: [
-        'You can ask us to access, correct or delete the personal information we hold about you, and you can ask us to stop contacting you. Depending on where you live, such as California, you may have additional rights under state privacy laws. We will not treat you differently for using them. To make a request, reply to the email in your booking confirmation or use the contact details in the footer of this website.',
+        'You can ask us to access, correct or delete the personal information we hold about you, and you can ask us to stop contacting you. Depending on where you live, such as California, you may have additional rights under state privacy laws. We will not treat you differently for using them. To make a request, email ' +
+          BUSINESS.email +
+          ' or use the contact form.',
         'You can also cancel or reschedule a booking at any time from the link in your confirmation email.',
       ],
+    },
+    {
+      heading: 'Cookies',
+      paragraphs: [
+        'This website does not set cookies of its own. The booking calendar may set some when you open it.',
+      ],
+      link: { label: 'Read the cookie policy', href: ROUTES.cookiePolicy },
     },
     {
       heading: 'Security',
@@ -87,10 +98,10 @@ export const PRIVACY_POLICY: LegalPageContent = {
   ],
 };
 
-export const TERMS_OF_SERVICE: LegalPageContent = {
-  title: 'Terms of Service',
+export const TERMS_AND_CONDITIONS: LegalPageContent = {
+  title: 'Terms & Conditions',
   description: 'The terms for using the NivoCraft website.',
-  path: ROUTES.termsOfService,
+  path: ROUTES.termsAndConditions,
   noIndex: true,
   sections: [
     {
@@ -103,13 +114,13 @@ export const TERMS_OF_SERVICE: LegalPageContent = {
     {
       heading: 'What this website is for',
       paragraphs: [
-        'This website describes NivoCraft’s AI automation services and lets you book a discovery call. The information on it is general and is not legal, medical, financial or compliance advice. Descriptions of what automation can do are examples. Results depend on your business, your systems and how a project is set up, and we do not guarantee any specific outcome.',
+        'This website describes NivoCraft’s website development and AI automation services and lets you contact us or book a discovery call. The information on it is general and is not legal, medical, financial or compliance advice. Descriptions of what websites and automation can do are examples. Results depend on your business, your systems and how a project is set up, and we do not guarantee any specific outcome.',
       ],
     },
     {
       heading: 'Sample content',
       paragraphs: [
-        'Conversations, patients, names and bookings shown on this site are fictional examples created to illustrate how our services work. They are not real people, clients or results.',
+        'Conversations, customers, patients, businesses and bookings shown as examples on this site are fictional examples created to illustrate how our services work. They are not real people, clients or results. Case studies state whether a project is a demonstration, our own work or client work.',
       ],
     },
     {

@@ -1,31 +1,39 @@
 /**
  * Single source of truth for URLs. Never hard-code paths in components.
- * Industry and service slugs are lowercase kebab-case and plural for industries.
+ * Paths end in a slash, matching `trailingSlash` in next.config.ts.
  */
-export const INDUSTRY_SLUGS = ['med-spas', 'hvac', 'construction'] as const;
-export const SERVICE_SLUGS = [
-  'ai-receptionist',
-  'voice-agents',
-  'lead-generation',
-  'workflow-automation',
-] as const;
+export const INDUSTRY_SLUGS = ['med-spas', 'hvac'] as const;
+export const SERVICE_SLUGS = ['ai-automation', 'website-development'] as const;
 
 export type IndustrySlug = (typeof INDUSTRY_SLUGS)[number];
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
 export const ROUTES = {
   home: '/',
-  about: '/about',
-  contact: '/contact',
-  privacyPolicy: '/privacy-policy',
-  termsOfService: '/terms-of-service',
-  cookiePolicy: '/cookie-policy',
-  industry: (slug: IndustrySlug) => `/industries/${slug}`,
-  service: (slug: ServiceSlug) => `/services/${slug}`,
+  services: '/services/',
+  industries: '/industries/',
+  caseStudies: '/case-studies/',
+  about: '/about/',
+  contact: '/contact/',
+  privacyPolicy: '/privacy/',
+  termsAndConditions: '/terms/',
+  cookiePolicy: '/cookie-policy/',
+  contactApi: '/api/contact/',
+  service: (slug: ServiceSlug, anchor?: string) =>
+    `/services/${slug}/${anchor ? `#${anchor}` : ''}`,
+  industry: (slug: IndustrySlug) => `/industries/${slug}/`,
+  caseStudy: (slug: string) => `/case-studies/${slug}/`,
 } as const;
 
 /**
- * Indexable static pages for the sitemap. Add a route only once its real page ships.
- * The legal pages stay out until a lawyer has reviewed their text.
+ * Indexable static pages for the sitemap. Service, industry and case study pages come from their
+ * registries. The legal pages stay out until a lawyer has reviewed their text.
  */
-export const PUBLISHED_STATIC_ROUTES: readonly string[] = [ROUTES.home];
+export const PUBLISHED_STATIC_ROUTES: readonly string[] = [
+  ROUTES.home,
+  ROUTES.services,
+  ROUTES.industries,
+  ROUTES.caseStudies,
+  ROUTES.about,
+  ROUTES.contact,
+];

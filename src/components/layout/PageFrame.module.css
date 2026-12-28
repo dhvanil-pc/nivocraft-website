@@ -1,0 +1,10 @@
+.main {
+  display: block;
+  background: var(--color-bg);
+  overflow-x: clip;
+}
+
+/* Focused only by the skip link, which should not draw a ring around the page. */
+.main:focus-visible {
+  box-shadow: none;
+}

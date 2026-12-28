@@ -6,11 +6,11 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { BRAND } from '@/config/brand';
 import { SITE } from '@/config/site';
 import { cx } from '@/lib/utils/cx';
-import { type HomeContent } from '@/types/home';
+import { type HubContent } from '@/types/sections';
 
 import styles from './AutomationHub.module.css';
 
-type Hub = HomeContent['finalCta']['hub'];
+type Hub = HubContent;
 
 export interface AutomationHubProps {
   hub: Hub;

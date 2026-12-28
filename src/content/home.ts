@@ -1,560 +1,294 @@
-import { FOUNDER_EMAIL, FOUNDER_LINKEDIN_URL } from '@/config/business';
-import { type HomeContent } from '@/types/home';
+import { ROUTES } from '@/config/routes';
+import { type HomePageContent } from '@/types/sections';
 
 import { PRIMARY_CTA } from './cta';
+import { FOUNDER } from './founder';
 
-/**
- * Landing page copy for the med spa offer, from the approved design.
- * Facts that are not verified yet (founder details, compliance wording, booking software
- * names) are flagged in docs/development-guide.md before the page is published.
- */
-export const HOME: HomeContent = {
+/** Agency home page: both services, side by side, for any U.S. service business. */
+export const HOME: HomePageContent = {
   seo: {
-    title: 'AI Receptionist for Med Spas | 24/7 Booking | NivoCraft',
+    title: 'Website Development & AI Automation Agency',
     description:
-      'NivoCraft builds custom AI receptionists for med spas that answer Instagram DMs and texts, book consultations, and follow up with leads 24/7. Book a free call.',
+      'NivoCraft builds fast websites and AI automation for U.S. service businesses, so more inquiries get a reply, more appointments get booked and less is done by hand.',
     openGraph: {
-      title: 'AI Receptionist for Med Spas | NivoCraft',
+      title: 'Websites that convert. Automation that saves time.',
       description:
-        'Turn after-hours inquiries into booked consultations with custom AI automation built around your med spa.',
+        'Website development and AI automation for U.S. service businesses. Start with either one, or connect both.',
     },
     twitterDescription:
-      'Answer inquiries, book consultations and follow up with leads around the clock.',
+      'Website development and AI automation for U.S. service businesses, built around the tools you already use.',
   },
   hero: {
-    eyebrow: 'AI receptionist for med spas',
     headline: [
-      { text: 'Turn after\u2011hours inquiries into ' },
-      { text: 'booked consultations.', accent: true },
+      { text: 'Websites that convert. ' },
+      { text: 'Automation that saves time.', accent: true },
     ],
     description:
-      'Our AI receptionist answers patient inquiries, books consultations and follows up with leads through Instagram, SMS and your website where supported, even when your med spa is closed.',
+      'We build high-performing websites and AI-powered automations that help businesses capture more leads, book more appointments and reduce manual work.',
     primaryCta: PRIMARY_CTA,
-    secondaryCta: { label: 'See how it works', href: '#how-it-works' },
-    assurances: ['Free strategy call', 'No obligation', 'Tailored to your clinic'],
-    image: {
-      src: '/images/home/hero-front-desk-consultation.webp',
-      alt: 'Smiling receptionist greeting a patient at a med spa front desk',
-      width: 1254,
-      height: 1254,
-    },
-    notification: {
-      context: '9:47 PM · Clinic closed',
-      label: 'Example',
-      question: 'Do you have any openings this Saturday?',
-      reply: 'We have 10 AM or 2 PM available. Which works best?',
-      confirmation: '10 AM works for me!',
-      outcome: 'Consultation booked',
-      detail: 'Saturday, 10:00 AM · Confirmed at 9:48 PM',
-      footer: 'Booked while your team was offline.',
-    },
+    secondaryCta: { label: 'Explore Our Work', href: ROUTES.caseStudies },
+    assurances: ['Free 20-minute call', 'No obligation'],
   },
-  challenges: {
-    eyebrow: 'The challenges',
-    headline: [{ text: 'Where med spas ' }, { text: 'lose bookings', accent: true }],
-    subtitle:
-      'When your front desk is busy or the clinic is closed, inquiries wait, and patients may book elsewhere.',
-    image: {
-      src: '/images/home/challenges-patient-waiting.webp',
-      alt: 'A woman on a sofa in the evening looks worried at her phone while she waits for a reply',
-      width: 1402,
-      height: 1122,
-    },
-    note: {
-      label: 'Patient inquiry',
-      disclosure: 'Example',
-      time: '9:47 PM',
-      question: 'Do you have any openings this Saturday?',
-      status: 'Delivered · No reply',
-      wait: '10 hr 43 min',
-      waitSuffix: 'later',
-      replyTime: '8:30 AM',
-      reply: 'I’ve booked elsewhere. Thanks anyway!',
-      outcome: 'Booking lost',
-    },
+  problems: {
+    headline: [
+      { text: 'Most lost customers never tell you ' },
+      { text: 'why they left', accent: true },
+    ],
+    description:
+      'They wait too long, get confused or give up. These are the gaps we fix most often.',
     items: [
       {
-        icon: 'Moon',
-        title: 'After-hours inquiries',
-        description: 'Messages sent after closing wait until morning.',
+        problem: 'Your website looks dated or hard to use',
+        effect:
+          'Visitors can’t tell what you do or how to reach you, so they check the next company.',
+        fix: {
+          label: 'Website Redesign',
+          href: ROUTES.service('website-development', 'website-redesign'),
+        },
       },
       {
-        icon: 'Hourglass',
-        title: 'Slow replies',
-        description: 'Patients who wait may book with another clinic.',
+        problem: 'Inquiries arrive when nobody is free',
+        effect: 'Evening and weekend messages sit until morning. Some people book elsewhere first.',
+        fix: { label: 'AI Receptionist', href: ROUTES.service('ai-automation', 'ai-receptionist') },
       },
       {
-        icon: 'MessageCircleOff',
-        title: 'Missed follow-ups',
-        description: 'Interested leads go quiet without a follow-up.',
+        problem: 'Interested leads go quiet',
+        effect: 'Everyone means to follow up, but the day gets busy and the lead goes cold.',
+        fix: {
+          label: 'Lead Follow-up Automation',
+          href: ROUTES.service('ai-automation', 'lead-follow-up'),
+        },
       },
       {
-        icon: 'CalendarX',
-        title: 'No-shows',
-        description: 'Missed appointments leave slots that are hard to refill.',
-      },
-      {
-        icon: 'CalendarClock',
-        title: 'Missed rebookings',
-        description: 'Patients leave without booking their next treatment.',
-      },
-      {
-        icon: 'Headset',
-        title: 'Busy front desk',
-        description: 'Constant messages pull staff away from patients in the clinic.',
+        problem: 'Your team types the same thing twice',
+        effect:
+          'Details move by hand from form to inbox to calendar to CRM, and mistakes creep in.',
+        fix: {
+          label: 'Workflow Automation',
+          href: ROUTES.service('ai-automation', 'workflow-automation'),
+        },
       },
     ],
-    toggle: { show: 'Show all six challenges', hide: 'Show fewer challenges' },
   },
-  solutions: {
-    headline: [
-      { text: 'How our AI receptionist helps your med spa ' },
-      { text: 'book more consultations', accent: true },
-    ],
-    subtitle:
-      'Custom AI automations that answer, book and follow up with patients, and hand clinical questions to your team.',
-    tabs: [
+  services: {
+    headline: [{ text: 'Two services. ' }, { text: 'Use one or both.', accent: true }],
+    description:
+      'Need a better website and nothing else? Fine. Happy with your site but buried in messages? Also fine. Each service stands on its own.',
+    lanes: [
       {
+        slug: 'website-development',
+        title: 'Website Development',
+        description:
+          'A fast, clear website that explains what you do and gives people an easy way to call, book or ask for a quote.',
+        linkLabel: 'Explore website development',
+        visual: {
+          type: 'site',
+          site: {
+            domain: 'yourbusiness.example',
+            brand: 'Your Business',
+            nav: ['Services', 'Areas', 'About'],
+            title: 'Reliable service, booked in minutes',
+            text: 'Tell us what you need and pick a time that suits you.',
+            button: 'Request a quote',
+            art: 'plain',
+            tiles: ['Services', 'Reviews', 'Areas we cover'],
+          },
+        },
+      },
+      {
+        slug: 'ai-automation',
+        title: 'AI & Automation',
+        description:
+          'Systems that reply to new inquiries, book appointments, follow up and update your records, with your team in control.',
+        linkLabel: 'Explore AI & automation',
+        visual: {
+          type: 'panel',
+          panel: {
+            type: 'chat',
+            title: 'New inquiry',
+            meta: 'Website chat, 7:12 PM',
+            messages: [
+              { kind: 'in', text: 'Hi, do you have anything open this week?' },
+              {
+                kind: 'out',
+                text: 'Yes. Thursday at 10:00 AM or Friday at 2:00 PM. Which is better?',
+              },
+              { kind: 'in', text: 'Thursday please' },
+              { kind: 'check', text: 'Calendar checked, Thursday 10:00 AM is open' },
+            ],
+            outcome: { title: 'Appointment booked', detail: 'Thu, 10:00 AM, after office hours' },
+          },
+        },
+      },
+    ],
+  },
+  together: {
+    headline: [{ text: 'What happens when they ' }, { text: 'work together', accent: true }],
+    description:
+      'Your website brings the inquiry in. Automation makes sure it goes somewhere. Here is one request, start to finish.',
+    disclosure: 'Example request',
+    steps: [
+      {
+        time: '7:42 PM',
+        icon: 'FormInput',
+        title: 'Someone fills out your form',
+        description: 'They ask for a quote from their phone. It takes less than a minute.',
+      },
+      {
+        time: '7:42 PM',
         icon: 'MessageCircle',
-        title: 'AI front desk',
-        description:
-          'Answers patient messages on supported channels, day or night, and routes clinical questions to your team.',
-        solves: ['After-hours inquiries', 'Slow replies', 'Busy front desk'],
-        panel: {
-          type: 'chat',
-          title: 'Maya',
-          meta: 'Website chat, 9:47 PM',
-          messages: [
-            { kind: 'in', text: 'Do you have any openings this Saturday?' },
-            {
-              kind: 'out',
-              text: 'Yes, I can offer a free consultation at 10:00 AM or 2:00 PM. Which works better?',
-            },
-            { kind: 'in', text: '10:00 please' },
-            { kind: 'check', text: 'Calendar checked, 10:00 AM is still open' },
-          ],
-          outcome: {
-            title: 'Consultation booked',
-            detail: 'Sat, 10:00 AM, while the clinic was closed',
-          },
-        },
+        title: 'They get a reply right away',
+        description: 'The reply answers their question and offers times that are open.',
       },
       {
+        time: '7:45 PM',
         icon: 'CalendarCheck',
-        title: 'Appointment booking',
-        description:
-          'Offers open times, books consultations and handles reschedules and cancellations in your calendar.',
-        solves: ['Slow replies', 'Missed rebookings'],
-        panel: {
-          type: 'booking',
-          title: 'Choose a time',
-          meta: 'Online booking',
-          days: [
-            { label: 'Thu', day: 16 },
-            { label: 'Fri', day: 17 },
-            { label: 'Sat', day: 18, selected: true },
-            { label: 'Mon', day: 20 },
-            { label: 'Tue', day: 21 },
-          ],
-          slots: [
-            { label: '9:00 AM' },
-            { label: '10:00 AM', selected: true },
-            { label: '11:30 AM' },
-            { label: '2:00 PM' },
-            { label: '3:00 PM', unavailable: true },
-            { label: '4:30 PM' },
-          ],
-          check: 'Calendar checked, 10:00 AM is still open',
-          outcome: {
-            title: 'Consultation booked',
-            detail: 'Sat, 10:00 AM, added to your calendar',
-          },
-        },
+        title: 'The appointment is booked',
+        description: 'It lands on your calendar, and a reminder is scheduled.',
       },
       {
-        icon: 'RotateCcw',
-        title: 'Lead follow-up',
-        description: 'Follows up with interested leads and stops when they book or opt out.',
-        solves: ['Missed follow-ups'],
-        panel: {
-          type: 'chat',
-          title: 'Jordan',
-          meta: 'Text message',
-          messages: [
-            { kind: 'in', text: 'How much is lip filler?' },
-            {
-              kind: 'out',
-              text: 'It depends on your treatment plan. Would you like to book a consultation?',
-            },
-            { kind: 'stamp', text: 'Two days later, no reply yet' },
-            { kind: 'out', text: 'Hi Jordan, Friday at 11:00 AM is open if you would like it.' },
-            { kind: 'in', text: 'Yes, book it' },
-            { kind: 'check', text: 'Calendar checked, 11:00 AM is still open' },
-          ],
-          outcome: { title: 'Consultation booked', detail: 'Fri, 11:00 AM, and follow-ups stop' },
-        },
-      },
-      {
-        icon: 'BellRing',
-        title: 'Appointment reminders',
-        description:
-          'Sends timed reminders so patients can confirm or reschedule, and updates your calendar.',
-        solves: ['No-shows'],
-        panel: {
-          type: 'chat',
-          title: 'Maya',
-          meta: 'Text message, Fri 9:00 AM',
-          messages: [
-            {
-              kind: 'out',
-              text: 'Hi Maya, see you tomorrow at 10:00 AM for your consultation. Reply C to confirm or R to reschedule.',
-            },
-            { kind: 'in', text: 'C' },
-            { kind: 'out', text: 'Thanks, Maya. See you Saturday!' },
-          ],
-          outcome: {
-            title: 'Visit confirmed by the patient',
-            detail: 'Sat, 10:00 AM, updated in your calendar',
-          },
-        },
-      },
-      {
-        icon: 'CalendarClock',
-        title: 'No-show and rebooking recovery',
-        description:
-          'Offers new times after a missed visit and invites patients back when their next treatment is due.',
-        solves: ['No-shows', 'Missed rebookings'],
-        panel: {
-          type: 'chat',
-          title: 'Ana',
-          meta: 'Text message, Tue 2:20 PM',
-          messages: [
-            {
-              kind: 'out',
-              text: 'Hi Ana, we missed you at 2:00 today. Would Thursday at 11:00 AM or Friday at 2:00 PM work instead?',
-            },
-            { kind: 'in', text: 'Friday works' },
-            { kind: 'check', text: 'Calendar checked, Friday 2:00 PM is still open' },
-          ],
-          outcome: { title: 'Visit rebooked', detail: 'Fri, 2:00 PM, added to your calendar' },
-        },
-      },
-      {
-        icon: 'ArrowRightLeft',
-        title: 'CRM sync and staff handoff',
-        description:
-          'Logs conversations and bookings in your CRM where supported, so your team knows where each lead stands.',
-        solves: ['Busy front desk', 'Missed follow-ups'],
-        panel: {
-          type: 'crm',
-          title: 'Maya T.',
-          meta: 'CRM record',
-          fields: [
-            { label: 'Source', value: 'Website chat, 9:47 PM' },
-            { label: 'Stage', value: 'Consultation booked, Sat 10:00 AM' },
-            { label: 'Summary', value: 'Asked about treatments and Saturday openings.' },
-            {
-              label: 'For your team',
-              value: 'Maya also has a clinical question. It was not answered by AI.',
-            },
-          ],
-          outcome: {
-            title: 'Handed to your licensed team',
-            detail: 'The full conversation is attached',
-          },
-        },
+        time: '8:00 AM',
+        icon: 'Contact',
+        title: 'Your team sees everything',
+        description: 'The contact, the request and the conversation are waiting in your CRM.',
       },
     ],
   },
-  demo: {
-    eyebrow: 'Demo',
-    headline: [
-      { text: 'See how AI turns inquiries into ' },
-      { text: 'booked appointments.', accent: true },
-    ],
+  industries: {
+    headline: [{ text: 'Built for ' }, { text: 'how your industry works', accent: true }],
     description:
-      'From first message to confirmed visit, the AI answers, books and follows up while your team stays in control.',
-    features: [
+      'A med spa and an HVAC company lose customers for different reasons. We design for the difference.',
+    panels: [
       {
-        art: 'reply',
-        title: 'Answers at any hour',
-        description: 'Replies to pricing questions day or night, using your approved price list.',
+        slug: 'med-spas',
+        title: 'Med Spas',
+        description: 'Turn after-hours inquiries into booked consultations.',
+        points: ['Consultation booking', 'No-show recovery', 'Clinical questions go to your staff'],
+        linkLabel: 'See med spa solutions',
       },
       {
-        art: 'booking',
-        title: 'Inquiry to booked consultation',
-        description: 'Checks your calendar, offers open times and books the visit.',
-      },
-      {
-        art: 'recovery',
-        title: 'Lead and no-show recovery',
-        description: 'Follows up with quiet leads and offers missed patients new times.',
-      },
-      {
-        art: 'handoff',
-        title: 'Safe staff handoff',
-        description:
-          'Sends clinical or urgent questions to your team with a summary. No AI diagnosis.',
+        slug: 'hvac',
+        title: 'HVAC',
+        description: 'Capture service requests while your techs are on the job.',
+        points: ['After-hours requests', 'Estimate follow-up', 'Service area pages'],
+        linkLabel: 'See HVAC solutions',
       },
     ],
-    video: {
-      // Add the final demo video here (src, and optionally poster) to replace the placeholder.
-      label: 'Demo video',
-      placeholderNote: 'Demo video coming soon',
-    },
-    caption:
-      'Fictional patient and demo data. Pricing and integrations are confirmed for each clinic.',
-    ctaLabel: 'See It Working in Your Clinic',
-    ctaNote: 'Free strategy call · No obligation',
-  },
-  beforeAfter: {
-    eyebrow: 'Before and after',
-    headline: [
-      { text: 'Same clinic. ' },
-      { text: 'More bookings.', accent: true },
-      { text: ' Less manual work.' },
-    ],
-    description:
-      'Here is how a day at the front desk can change once routine replies, bookings and follow-ups are automated and your team handles the rest.',
-    before: {
-      label: 'Before automation',
-      title: 'Replies wait for the front desk',
-      rows: [
-        'Messages sit unanswered until someone is free to reply.',
-        'Interested leads go quiet after the first conversation.',
-        'An urgent question can get buried in a busy inbox.',
-        'A no-show leaves a gap in the schedule.',
-      ],
-    },
-    after: {
-      label: 'With NivoCraft',
-      title: 'Routine replies run automatically',
-      rows: [
-        'Replies go out day or night with approved pricing and open consultation times.',
-        'Follow-ups continue until the lead books or opts out.',
-        'Urgent questions go straight to your team with a conversation summary.',
-        'Missed patients are offered new times and can rebook.',
-      ],
-    },
-  },
-  security: {
-    eyebrow: 'Security & responsible AI',
-    headline: [{ text: 'Your clinic. ' }, { text: 'Your control.', accent: true }],
-    description:
-      'Your team decides what the automation says and does, and patient information is handled with care.',
-    items: [
-      {
-        icon: 'ShieldCheck',
-        title: 'Patient privacy comes first',
-        description:
-          'We plan around your HIPAA-related requirements, share only what each message needs and sign a Business Associate Agreement (BAA) where required.',
-      },
-      {
-        icon: 'ClipboardCheck',
-        title: 'You approve before launch',
-        description:
-          'Your clinic reviews and approves the messages and automations before anything goes live, and we test with fictional patients first.',
-      },
-      {
-        icon: 'UserCheck',
-        title: 'People handle clinical questions',
-        description:
-          'Clinical and sensitive questions go to your team. The AI does not diagnose, and your staff can step in.',
-      },
-    ],
-  },
-  midCta: {
-    title: 'Ready to see it working',
-    highlight: 'in your clinic?',
-    description:
-      'We’ll map your inquiry, booking and follow-up gaps and show where automation fits.',
-    cta: { ...PRIMARY_CTA, label: 'Find Out What You Can Automate' },
-    note: 'No pressure. No commitment.',
   },
   howItWorks: {
     eyebrow: 'How it works',
-    headline: [{ text: 'From strategy call to ' }, { text: 'live automation', accent: true }],
-    description:
-      'A clear path from your first conversation to automations running in your clinic, with your team involved at every step.',
+    headline: [{ text: 'From first call to ' }, { text: 'live and running', accent: true }],
+    description: 'The same four steps for a website, an automation or both.',
     steps: [
       {
         icon: 'CalendarCheck',
-        title: 'Book a strategy call',
-        description: 'Tell us how inquiries, bookings and follow-ups work at your clinic today.',
+        title: 'Talk it through',
+        description: 'A free 20-minute call about your business and what is slowing you down.',
       },
       {
         icon: 'ClipboardList',
-        title: 'Map your workflow',
-        description: 'We find where inquiries wait, which follow-ups slip and which tools you use.',
+        title: 'Agree on the plan',
+        description: 'You get the scope, timeline and costs in writing before any work begins.',
       },
       {
         icon: 'Layers',
-        title: 'Build your automation',
-        description: 'We build around your workflow and confirm what your systems can connect to.',
+        title: 'We build, you review',
+        description: 'You see real progress and approve pages, wording and messages as we go.',
       },
       {
         icon: 'Rocket',
         title: 'Test and launch',
-        description: 'We test with fictional patients, launch with your team, then keep refining.',
-      },
-    ],
-    tools: {
-      label: 'Built around your existing med spa software',
-      items: [
-        { name: 'Instagram DMs', icon: '/icons/instagram.svg' },
-        { name: 'WhatsApp', icon: '/icons/integrations/whatsapp.svg' },
-        { name: 'SMS', icon: '/icons/sms.svg' },
-        { name: 'Website forms', icon: '/icons/web-form.svg' },
-        { name: 'Email', icon: '/icons/email.svg' },
-        { name: 'Google Calendar', icon: '/icons/google-calendar.svg' },
-        { name: 'Your existing CRM', icon: '/icons/crm.svg' },
-      ],
-      note: 'Channels and integrations are offered where supported. We confirm what your booking software and other tools can connect to before we build.',
-    },
-    cta: { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href },
-  },
-  about: {
-    eyebrow: 'About NivoCraft',
-    headline: [
-      { text: 'Built for your clinic. ' },
-      { text: 'Backed by a real person.', accent: true },
-    ],
-    body: 'Hi, I’m Dhvanil, founder of NivoCraft. From your first strategy call to launch, you work directly with me. I build automation around your clinic’s existing tools, team and goals, helping you capture more bookings while your staff focuses on patient care.',
-    founder: {
-      name: 'Dhvanil Patel',
-      role: 'Founder & Automation Developer',
-      company: 'NivoCraft',
-      photo: {
-        src: '/images/about/founder.webp',
-        alt: 'Portrait of Dhvanil Patel, founder of NivoCraft',
-        width: 1254,
-        height: 1254,
-        isPlaceholder: false,
-      },
-      email: FOUNDER_EMAIL,
-      // Set NEXT_PUBLIC_FOUNDER_LINKEDIN_URL to the founder's profile; the link renders only when it is set.
-      linkedin: FOUNDER_LINKEDIN_URL
-        ? { label: 'LinkedIn', href: FOUNDER_LINKEDIN_URL }
-        : undefined,
-    },
-    differencesTitle: [{ text: 'Why choose ' }, { text: 'NivoCraft?', accent: true }],
-    differences: [
-      {
-        icon: 'ClipboardCheck',
-        title: 'Clear scope and pricing',
-        description:
-          'Before I build, you get the deliverables, integrations, timeline and costs in writing.',
-      },
-      {
-        icon: 'MessageSquareText',
-        title: 'Simple, honest communication',
-        description:
-          'While I build, I explain each decision in plain English. No technical background needed.',
-      },
-      {
-        icon: 'Workflow',
-        title: 'Documented handover',
-        description:
-          'At launch, you get a simple guide, the key details of each workflow and the support we agreed on.',
-      },
-      {
-        icon: 'LifeBuoy',
-        title: 'Direct founder support',
-        description:
-          'After launch, I’m your direct contact. I’ll also tell you when something needs your attention.',
+        description: 'We test everything first, then hand it over with a guide in plain English.',
       },
     ],
   },
-  faq: {
-    eyebrow: 'FAQs',
-    headline: [{ text: 'Questions from ' }, { text: 'clinic owners', accent: true }],
-    description: undefined,
-    ctaPrompt: 'Wondering how AI could work for your clinic?',
-    ctaLabel: 'Let’s Talk About Your Clinic',
+  caseStudies: {
+    headline: [{ text: 'See ' }, { text: 'how it comes together', accent: true }],
+    description:
+      'We label every project for what it is. A demonstration is called a demonstration.',
+    slugs: ['lumen-aesthetics', 'nivocraft-website'],
+  },
+  why: {
+    headline: [{ text: 'You work with ' }, { text: 'the person building it', accent: true }],
+    body: 'I’m Dhvanil, founder of NivoCraft. There is no account manager passing messages along. From the first call to launch and after, you talk to me.',
+    founder: FOUNDER,
     items: [
       {
-        question: 'What does an AI receptionist do, and can it book after hours?',
-        answer:
-          'It replies to patient messages, answers routine questions from information you approve, offers open consultation times and follows up with leads, including when your clinic is closed. Your team handles clinical questions and can step in at any time.',
+        title: 'One person for both sides',
+        description:
+          'Your website and your automation are planned together, so nothing gets lost between two vendors.',
       },
       {
-        question: 'Does it work with Instagram DMs, SMS and WhatsApp?',
-        answer:
-          'Where supported, yes. We confirm which channels your accounts and tools allow before we build, then set up replies and follow-ups on those channels. Email and website forms can be included where supported.',
+        title: 'Costs in writing first',
+        description: 'You see setup, monthly and third-party costs separately before you decide.',
       },
       {
-        question: 'Can it help reduce no-shows?',
-        answer:
-          'It can send reminders that let patients confirm or reschedule, and offer new times after a missed visit. We can’t promise a specific reduction because results depend on your clinic. Reporting lets you track your own numbers.',
+        title: 'Honest limits',
+        description:
+          'If your software can’t connect or automation isn’t worth it yet, I’ll tell you on the call.',
       },
       {
-        question: 'Will AI replace my front desk team?',
+        title: 'Yours to run',
+        description:
+          'You get documentation and a simple guide, so you’re never stuck wondering how it works.',
+      },
+    ],
+    link: { label: 'More about NivoCraft', href: ROUTES.about },
+  },
+  faq: {
+    headline: [{ text: 'Questions we ' }, { text: 'hear first', accent: true }],
+    ctaPrompt: 'Have a question about your own setup?',
+    ctaLabel: 'Ask Us on a Call',
+    items: [
+      {
+        question: 'Do I need both a website and automation?',
         answer:
-          'No. It handles routine replies, bookings and follow-ups so your team can focus on patients in the clinic. Your staff can step in at any time.',
+          'No. You can hire us for a website only, automation only, or both. If you already have a website you like, automation can usually work alongside it. On the call we’ll tell you which one we’d start with.',
       },
       {
-        question: 'Will it work with our CRM and booking system?',
+        question: 'Which businesses do you work with?',
         answer:
-          'Often, yes. We check what your software allows before we build and confirm in writing what can connect. Depending on compatibility, that can include SMS, Instagram DMs, WhatsApp, email, website forms, your CRM and your booking platform.',
-      },
-      {
-        question: 'What happens if a patient asks a medical question?',
-        answer:
-          'It passes the conversation to your team with a short summary. Clinical questions always go to your licensed staff, and urgent concerns are flagged. The AI doesn’t diagnose or give medical advice.',
-      },
-      {
-        question: 'Can we customize how it talks to patients?',
-        answer:
-          'Yes. We shape replies around your brand voice, services, pricing, hours and policies. You review and approve them before launch, so it sounds like your clinic, not a generic bot.',
-      },
-      {
-        question: 'How do you protect patient information?',
-        answer:
-          'We plan around your privacy and HIPAA-related requirements with appropriate tools, safeguards and access controls. Where required, we sign a Business Associate Agreement before accessing patient information. We share only what each message needs.',
+          'We work with small and mid-sized service businesses in the United States. Our industry pages focus on med spas and HVAC companies because appointments and quick replies matter so much there.',
       },
       {
         question: 'How much does it cost?',
         answer:
-          'It depends on the automations, integrations and support you need. After your strategy call, you get a written proposal that separates setup, recurring and third-party costs, so you can decide with the full picture.',
+          'It depends on the size of the site or the number of workflows and tools involved. After the call you get a written proposal that separates setup, ongoing and third-party costs, so you can decide with the full picture.',
       },
       {
-        question: 'How long does it take to launch?',
+        question: 'How long does a project take?',
         answer:
-          'That depends on your workflows and integrations. Once we’ve reviewed them, you get a clear plan with an estimated launch date before any work begins.',
+          'A single landing page is much quicker than a full website connected to your CRM. Once we agree on scope, you get a timeline with an estimated launch date before work begins.',
       },
       {
-        question: 'What happens after launch?',
+        question: 'Will it work with the software we already use?',
         answer:
-          'You get documented workflows, a simple guide for your team and the support we agreed on. Ongoing monitoring and improvements can be part of your plan.',
+          'Often, yes. We check what your calendar, CRM and other tools allow before we build, and we confirm in writing what will connect. If something can’t connect, you’ll know before you pay for it.',
       },
       {
-        question: 'How will I know it’s working?',
+        question: 'Do I need to be technical?',
         answer:
-          'We can set up reporting on response times, inquiries handled, appointments booked and follow-up results, so you can judge it on your own numbers.',
+          'No. We explain decisions in plain English, handle the setup and give you a simple guide at the end. You need to know your business, and we take care of the rest.',
       },
       {
         question: 'What happens on the free strategy call?',
         answer:
-          'We talk through how your clinic handles inquiries, bookings and follow-ups today, and where automation could help. You leave with clear next steps and no obligation.',
+          'We spend about 20 minutes on how customers find you, what happens to their inquiries and what takes up your team’s time. You leave with clear next steps and no obligation to hire us.',
       },
     ],
   },
   finalCta: {
     eyebrow: 'Start with a conversation',
-    headline: [
-      { text: 'Don’t let the clinic down the street ' },
-      { text: 'answer first', accent: true },
-    ],
+    headline: [{ text: 'Tell us where customers ' }, { text: 'slip away', accent: true }],
     description:
-      'Tell us how your clinic handles inquiries today. We’ll show you where automation can help and what it would take.',
+      'In 20 minutes we’ll look at your website, your inquiries and your follow-up, and tell you what we’d fix first.',
     cta: PRIMARY_CTA,
     reassurance: 'Free, with clear next steps and no commitment.',
     hub: {
-      label: 'AI Automation',
-      description:
-        'NivoCraft connects Instagram messages, your calendar, SMS and your CRM where supported.',
+      label: 'Websites & AI',
+      description: 'NivoCraft connects your website form, calendar, SMS and CRM where supported.',
       tools: [
-        { name: 'Instagram DM', detail: 'Capture and reply', icon: '/icons/instagram.svg' },
+        { name: 'Website', detail: 'Capture the inquiry', icon: '/icons/web-form.svg' },
         { name: 'Calendar', detail: 'Book appointments', icon: '/icons/google-calendar.svg' },
         { name: 'SMS', detail: 'Reminders and follow-ups', icon: '/icons/sms.svg' },
         { name: 'Your existing CRM', detail: 'Update client records', icon: '/icons/crm.svg' },

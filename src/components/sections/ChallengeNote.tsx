@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { type HomeContent } from '@/types/home';
+import { type ChallengesContent } from '@/types/sections';
 
 import styles from './ChallengeNote.module.css';
 
@@ -16,7 +16,7 @@ function formatWait(minutes: number): string {
 }
 
 export interface ChallengeNoteProps {
-  content: HomeContent['challenges']['note'];
+  content: ChallengesContent['note'];
 }
 
 /**

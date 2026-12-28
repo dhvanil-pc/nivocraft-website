@@ -3,20 +3,21 @@ import { Check } from 'lucide-react';
 import { AutomationHub } from '@/components/sections/AutomationHub';
 import { Reveal } from '@/components/ui/Reveal';
 import { Button } from '@/components/ui/Button';
-import { type HomeContent } from '@/types/home';
+import { cx } from '@/lib/utils/cx';
+import { type FinalCtaContent } from '@/types/sections';
 
 import styles from './FinalCta.module.css';
 
 export interface FinalCtaProps {
-  content: HomeContent['finalCta'];
+  content: FinalCtaContent;
 }
 
-/** Closing call to action on the dark background, with the tools the automation connects. */
+/** Closing call to action on the dark background, with or without the tools an automation connects. */
 export function FinalCta({ content }: FinalCtaProps) {
   return (
     <section id="book-call" className={styles.section} aria-labelledby="final-cta-title">
       <div className={styles.container}>
-        <div className={styles.grid}>
+        <div className={cx(styles.grid, !content.hub && styles.centered)}>
           <Reveal className={styles.copy}>
             <p className={styles.eyebrow}>{content.eyebrow}</p>
             <h2 id="final-cta-title" className={styles.title}>
@@ -42,9 +43,11 @@ export function FinalCta({ content }: FinalCtaProps) {
             </p>
           </Reveal>
 
-          <Reveal variant="fade" delay={150} className={styles.visual}>
-            <AutomationHub hub={content.hub} />
-          </Reveal>
+          {content.hub && (
+            <Reveal variant="fade" delay={150} className={styles.visual}>
+              <AutomationHub hub={content.hub} />
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

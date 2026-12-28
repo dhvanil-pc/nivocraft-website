@@ -1,14 +1,15 @@
 import { type Metadata } from 'next';
 
 import { siteEnv } from '@/config/env';
+import { type OgCard, ogImage } from '@/config/og';
 import { SITE } from '@/config/site';
-import { type ImageAsset } from '@/types/content';
+import { type SeoMeta } from '@/types/content';
 
 /** Root metadata shared by every page. Page metadata extends it via createMetadata. */
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | AI Receptionists and Automation for Med Spas`,
+    default: `${SITE.name} | Website Development & AI Automation`,
     template: SITE.titleTemplate,
   },
   description: SITE.description,
@@ -26,16 +27,11 @@ export const rootMetadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-export interface PageMetadataInput {
-  title: string;
-  description: string;
-  /** Path relative to the site root, e.g. "/industries/med-spas". Becomes the canonical URL. */
+export interface PageMetadataInput extends SeoMeta {
+  /** Path from ROUTES, e.g. "/industries/med-spas/". Becomes the canonical URL. */
   path: string;
-  image?: ImageAsset;
-  noIndex?: boolean;
-  /** Social sharing text, when it differs from the search title and description. */
-  openGraph?: { title: string; description: string };
-  twitterDescription?: string;
+  /** Social preview card. */
+  card?: OgCard;
 }
 
 /** Builds unique, canonical page metadata. Use in every page's metadata export. */
@@ -43,15 +39,13 @@ export function createMetadata({
   title,
   description,
   path,
-  image,
+  card = 'default',
   noIndex = false,
   openGraph,
   twitterDescription,
 }: PageMetadataInput): Metadata {
-  const preview = image ?? SITE.ogImage;
-  const images = [
-    { url: preview.src, width: preview.width, height: preview.height, alt: preview.alt },
-  ];
+  const { src, width, height, alt } = ogImage(card);
+  const images = [{ url: src, width, height, alt }];
 
   return {
     title,
@@ -67,11 +61,10 @@ export function createMetadata({
       images,
     },
     twitter: {
-      // Every page inherits the site-wide opengraph-image, so the large card is the default.
       card: 'summary_large_image',
       title: openGraph?.title ?? title,
-      description: twitterDescription ?? description,
-      images: [preview.src],
+      description: twitterDescription ?? openGraph?.description ?? description,
+      images,
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
   };

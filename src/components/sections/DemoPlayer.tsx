@@ -1,11 +1,11 @@
 import { Play } from 'lucide-react';
 
-import { type HomeContent } from '@/types/home';
+import { type DemoContent } from '@/types/sections';
 
 import styles from './DemoPlayer.module.css';
 
 export interface DemoPlayerProps {
-  content: HomeContent['demo']['video'];
+  content: DemoContent['video'];
 }
 
 /**

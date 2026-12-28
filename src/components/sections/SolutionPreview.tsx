@@ -1,12 +1,19 @@
 import { Check } from 'lucide-react';
 
 import { cx } from '@/lib/utils/cx';
-import { type SolutionMessage, type SolutionPanel } from '@/types/home';
+import { type SolutionMessage, type SolutionPanel } from '@/types/sections';
 
 import styles from './SolutionPreview.module.css';
 
 /** Example of one automation at work. The outcome always comes last, after the check it depends on. */
-export function SolutionPreview({ panel }: { panel: SolutionPanel }) {
+export function SolutionPreview({
+  panel,
+  speaker = 'Patient',
+}: {
+  panel: SolutionPanel;
+  /** Who writes in, for screen readers: a patient, a customer or a visitor. */
+  speaker?: string;
+}) {
   return (
     <div className={styles.preview}>
       <p className={styles.header}>
@@ -16,7 +23,9 @@ export function SolutionPreview({ panel }: { panel: SolutionPanel }) {
 
       <div className={styles.body}>
         {panel.type === 'chat' &&
-          panel.messages.map((message, index) => <Message key={index} message={message} />)}
+          panel.messages.map((message, index) => (
+            <Message key={index} message={message} speaker={speaker} />
+          ))}
 
         {panel.type === 'booking' && (
           <>
@@ -43,7 +52,7 @@ export function SolutionPreview({ panel }: { panel: SolutionPanel }) {
                 </li>
               ))}
             </ul>
-            <Message message={{ kind: 'check', text: panel.check }} />
+            <Message message={{ kind: 'check', text: panel.check }} speaker={speaker} />
           </>
         )}
 
@@ -72,7 +81,7 @@ export function SolutionPreview({ panel }: { panel: SolutionPanel }) {
   );
 }
 
-function Message({ message }: { message: SolutionMessage }) {
+function Message({ message, speaker }: { message: SolutionMessage; speaker: string }) {
   if (message.kind === 'stamp') return <p className={styles.stamp}>{message.text}</p>;
   if (message.kind === 'check') {
     return (
@@ -84,7 +93,9 @@ function Message({ message }: { message: SolutionMessage }) {
   }
   return (
     <p className={cx(styles.bubble, message.kind === 'in' ? styles.bubbleIn : styles.bubbleOut)}>
-      <span className="visually-hidden">{message.kind === 'in' ? 'Patient: ' : 'Assistant: '}</span>
+      <span className="visually-hidden">
+        {message.kind === 'in' ? `${speaker}: ` : 'Assistant: '}
+      </span>
       {message.text}
     </p>
   );

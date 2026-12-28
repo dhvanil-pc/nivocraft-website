@@ -1,4 +1,4 @@
-import { type HeadlineSegment } from '@/types/home';
+import { type HeadlineSegment } from '@/types/sections';
 import { cx } from '@/lib/utils/cx';
 
 import styles from './SectionHeading.module.css';

@@ -1,16 +1,13 @@
-import { ClipboardCheck, ShieldCheck, UserCheck, type LucideIcon } from 'lucide-react';
-
+import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { type HomeContent } from '@/types/home';
+import { type SecurityContent } from '@/types/sections';
 
 import styles from './Security.module.css';
 
-const ICONS: Record<string, LucideIcon> = { ShieldCheck, ClipboardCheck, UserCheck };
-
 export interface SecurityProps {
-  content: HomeContent['security'];
+  content: SecurityContent;
 }
 
 /** Three trust commitments beside a short statement of who is in control. */
@@ -31,11 +28,10 @@ export function Security({ content }: SecurityProps) {
 
         <ul className={styles.list}>
           {content.items.map((item, index) => {
-            const Icon = ICONS[item.icon];
             return (
               <Reveal as="li" key={item.title} delay={staggerDelay(index)} className={styles.item}>
                 <span className={styles.iconBox} aria-hidden="true">
-                  {Icon && <Icon width={28} height={28} strokeWidth={1.75} />}
+                  <Icon name={item.icon} size={28} strokeWidth={1.75} />
                 </span>
                 <div>
                   <h3 className={styles.itemTitle}>{item.title}</h3>

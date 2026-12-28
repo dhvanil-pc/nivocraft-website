@@ -15,7 +15,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { cx } from '@/lib/utils/cx';
 import { slugify } from '@/lib/utils/slugify';
-import { type HomeContent } from '@/types/home';
+import { type ChallengesContent } from '@/types/sections';
 
 import styles from './Challenges.module.css';
 
@@ -37,8 +37,8 @@ export function challengeId(title: string): string {
 }
 
 export interface ChallengeListProps {
-  items: HomeContent['challenges']['items'];
-  toggle: HomeContent['challenges']['toggle'];
+  items: ChallengesContent['items'];
+  toggle: ChallengesContent['toggle'];
 }
 
 /**

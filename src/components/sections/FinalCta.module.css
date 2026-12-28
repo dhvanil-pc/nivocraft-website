@@ -163,3 +163,27 @@
     font-size: clamp(1.875rem, 1.4rem + 2vw, 2.25rem);
   }
 }
+
+/* No picture: one centered column. */
+.grid.centered {
+  grid-template-columns: minmax(0, 46rem);
+  justify-content: center;
+}
+
+.centered .copy {
+  text-align: center;
+}
+
+.centered .description {
+  margin-inline: auto;
+}
+
+.centered .eyebrow,
+.centered .actions,
+.centered .reassurance {
+  justify-content: center;
+}
+
+.centered .eyebrow::before {
+  content: none;
+}

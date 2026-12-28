@@ -16,7 +16,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEve
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cx } from '@/lib/utils/cx';
 import { solutionId } from '@/lib/utils/solution-id';
-import { type HomeContent } from '@/types/home';
+import { type SolutionsContent } from '@/types/sections';
 
 import { challengeId } from './ChallengeList';
 import { SolutionPreview } from './SolutionPreview';
@@ -43,7 +43,7 @@ const PIN_QUERY =
   '(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)';
 
 export interface SolutionsProps {
-  content: HomeContent['solutions'];
+  content: SolutionsContent;
 }
 
 /**

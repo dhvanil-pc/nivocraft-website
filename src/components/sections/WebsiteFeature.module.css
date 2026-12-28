@@ -1,0 +1,50 @@
+.grid {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.grid > * {
+  min-inline-size: 0;
+}
+
+.visual {
+  position: relative;
+  padding-block-end: var(--space-10);
+  padding-inline-end: var(--space-6);
+}
+
+.phone {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 27%;
+}
+
+.items {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.title {
+  font-size: 1.1875rem;
+}
+
+.text {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.link {
+  margin-block-start: var(--space-5);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-14);
+  }
+}

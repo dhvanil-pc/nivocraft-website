@@ -1,3 +1,5 @@
+import { ROUTES } from './routes';
+
 /**
  * Permanent (308) redirects for renamed or moved URLs. Add an entry whenever a
  * published URL changes, so links and rankings carry over. Avoid chains.
@@ -8,4 +10,7 @@ export interface RedirectRule {
   permanent: boolean;
 }
 
-export const REDIRECTS: readonly RedirectRule[] = [];
+export const REDIRECTS: readonly RedirectRule[] = [
+  { source: '/privacy-policy', destination: ROUTES.privacyPolicy, permanent: true },
+  { source: '/terms-of-service', destination: ROUTES.termsAndConditions, permanent: true },
+];

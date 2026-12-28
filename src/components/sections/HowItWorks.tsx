@@ -1,26 +1,18 @@
-import {
-  ArrowRight,
-  CalendarCheck,
-  ClipboardList,
-  Layers,
-  Rocket,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { type HomeContent } from '@/types/home';
+import { type HowItWorksContent } from '@/types/sections';
 
 import styles from './HowItWorks.module.css';
 import { StepList } from './StepList';
 
-const ICONS: Record<string, LucideIcon> = { CalendarCheck, ClipboardList, Layers, Rocket };
-
 export interface HowItWorksProps {
-  content: HomeContent['howItWorks'];
+  content: HowItWorksContent;
 }
 
 /** Four steps from the strategy call to live automation, as cards joined by arrows. */
@@ -41,7 +33,6 @@ export function HowItWorks({ content }: HowItWorksProps) {
 
         <StepList className={styles.steps}>
           {content.steps.map((step, index) => {
-            const Icon = ICONS[step.icon];
             return (
               <Reveal as="li" key={step.title} delay={staggerDelay(index)} className={styles.step}>
                 <div
@@ -49,7 +40,7 @@ export function HowItWorks({ content }: HowItWorksProps) {
                 >
                   <div className={styles.head}>
                     <span className={styles.iconBox} aria-hidden="true">
-                      {Icon && <Icon width={28} height={28} strokeWidth={1.7} />}
+                      <Icon name={step.icon} size={28} strokeWidth={1.7} />
                     </span>
                     <span className={styles.count} aria-hidden="true">
                       <span className={styles.countLabel}>Step</span>
@@ -72,24 +63,28 @@ export function HowItWorks({ content }: HowItWorksProps) {
           })}
         </StepList>
 
-        <Reveal className={styles.tools}>
-          <h3 className={styles.toolsLabel}>{content.tools.label}</h3>
-          <p className={styles.toolsNote}>{content.tools.note}</p>
-          <ul className={styles.toolList}>
-            {content.tools.items.map((tool) => (
-              <li key={tool.name} className={styles.tool}>
-                <Image src={tool.icon} alt="" width={24} height={24} />
-                {tool.name}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        {content.tools && (
+          <Reveal className={styles.tools}>
+            <h3 className={styles.toolsLabel}>{content.tools.label}</h3>
+            <p className={styles.toolsNote}>{content.tools.note}</p>
+            <ul className={styles.toolList}>
+              {content.tools.items.map((tool) => (
+                <li key={tool.name} className={styles.tool}>
+                  <Image src={tool.icon} alt="" width={24} height={24} />
+                  {tool.name}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
 
-        <Reveal className={styles.cta}>
-          <Button href={content.cta.href} arrow>
-            {content.cta.label}
-          </Button>
-        </Reveal>
+        {content.cta && (
+          <Reveal className={styles.cta}>
+            <Button href={content.cta.href} arrow>
+              {content.cta.label}
+            </Button>
+          </Reveal>
+        )}
       </div>
     </section>
   );

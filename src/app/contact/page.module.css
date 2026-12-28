@@ -1,0 +1,95 @@
+.section {
+  padding-block: var(--section-padding-block);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-14);
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.grid > * {
+  min-inline-size: 0;
+}
+
+.title {
+  font-size: 1.625rem;
+  letter-spacing: -0.025em;
+}
+
+.note {
+  margin-block: var(--space-2) var(--space-7);
+  color: var(--color-text-secondary);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-10);
+}
+
+.booking {
+  padding: var(--space-7);
+  border-radius: var(--radius-2xl);
+  background: var(--glow-section-bottom), var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.bookingText {
+  margin-block-start: var(--space-3);
+  color: var(--color-text-inverse-secondary);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.points svg {
+  margin-block-start: 0.25rem;
+  color: var(--color-mint);
+}
+
+.small {
+  font-size: 1.1875rem;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.next {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-secondary);
+}
+
+.next li::marker {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-18);
+  }
+}

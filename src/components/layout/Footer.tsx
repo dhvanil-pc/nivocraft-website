@@ -2,8 +2,7 @@ import { ArrowUp, Mail } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { BUSINESS, SOCIAL_LINKS } from '@/config/business';
-import { ROUTES } from '@/config/routes';
+import { BOOKING_URL, BUSINESS, SOCIAL_LINKS } from '@/config/business';
 import { BRAND } from '@/config/brand';
 import { SITE } from '@/config/site';
 import { FOOTER } from '@/content/footer';
@@ -38,12 +37,13 @@ function LinkedInIcon() {
 }
 
 export interface FooterProps {
-  /** False on other pages: section links lead home, and the curve matches a white page. */
-  onHomePage?: boolean;
+  /** Color of the section above, which the curved edge continues into the footer. */
+  above?: 'dark' | 'light';
 }
 
 /** Site footer. Contact details and social profiles appear only once they are set. */
-export function Footer({ onHomePage = true }: FooterProps) {
+export function Footer({ above = 'dark' }: FooterProps) {
+  const onDark = above === 'dark';
   const linkedIn = SOCIAL_LINKS.find(({ platform }) => platform === 'linkedin');
   const otherContacts = [
     ...(BUSINESS.phone ? [{ label: BUSINESS.phone, href: `tel:${BUSINESS.phone}` }] : []),
@@ -57,12 +57,12 @@ export function Footer({ onHomePage = true }: FooterProps) {
     <footer className={styles.footer}>
       {/* The section above dips into the footer, so the two dark areas read as separate. */}
       <svg
-        className={cx(styles.curve, !onHomePage && styles.curveLight)}
+        className={cx(styles.curve, !onDark && styles.curveLight)}
         viewBox="0 0 1890 32"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {onHomePage && (
+        {onDark && (
           <linearGradient
             id="footer-curve-glow"
             gradientUnits="userSpaceOnUse"
@@ -79,9 +79,9 @@ export function Footer({ onHomePage = true }: FooterProps) {
         )}
         <path
           d="M0 0V15C160 26 320 32 490 32C820 32 1150 0 1480 0C1620 0 1750 5 1890 14V0Z"
-          fill={onHomePage ? 'url(#footer-curve-glow)' : undefined}
+          fill={onDark ? 'url(#footer-curve-glow)' : undefined}
         />
-        {onHomePage && (
+        {onDark && (
           <path
             className={styles.curveLine}
             d="M0 15C160 26 320 32 490 32C820 32 1150 0 1480 0C1620 0 1750 5 1890 14"
@@ -136,16 +136,25 @@ export function Footer({ onHomePage = true }: FooterProps) {
           <nav aria-label="Footer" className={styles.nav}>
             {FOOTER.groups.map((group) => (
               <div key={group.title} className={styles.group}>
-                <h3 className={styles.groupTitle}>{group.title}</h3>
+                <h2 className={styles.groupTitle}>{group.title}</h2>
                 <ul className={styles.list}>
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <a
-                        href={onHomePage ? link.href : `${ROUTES.home}${link.href}`}
-                        className={styles.link}
-                      >
-                        {link.label}
-                      </a>
+                      {link.href === BOOKING_URL ? (
+                        <a
+                          href={link.href}
+                          className={styles.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-booking=""
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link href={link.href} className={styles.link}>
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -158,15 +167,6 @@ export function Footer({ onHomePage = true }: FooterProps) {
           <p className={styles.copyright}>
             &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
-          <ul className={styles.bottomLinks}>
-            {FOOTER.legal.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={styles.link}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
           <a href="#top" className={`${styles.link} ${styles.toTop}`}>
             Back to top
             <ArrowUp aria-hidden="true" width={16} height={16} />

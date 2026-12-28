@@ -1,17 +1,33 @@
-import { type IndustrySlug } from '@/config/routes';
-import { type IndustryContent } from '@/types/content';
+import { INDUSTRY_SLUGS, type IndustrySlug } from '@/config/routes';
+import { type IndustryEntry } from '@/types/content';
 
 /**
- * Industry page registry. Add one file per industry (e.g. med-spas.ts) exporting
- * an IndustryContent object, then list it here. Only "published" entries get a
- * route, sitemap entry and structured data. Use the create-industry skill.
+ * Industries NivoCraft serves: the one list behind the menu, footer, hub page and sitemap. To add
+ * one, add its slug in src/config/routes.ts, an entry here, a content file and a route.
  */
-const INDUSTRIES: readonly IndustryContent[] = [];
+const INDUSTRIES: Record<IndustrySlug, IndustryEntry> = {
+  'med-spas': {
+    slug: 'med-spas',
+    name: 'Med Spas',
+    summary: 'Turn after-hours inquiries into booked consultations',
+    icon: 'Sparkles',
+    status: 'published',
+  },
+  hvac: {
+    slug: 'hvac',
+    name: 'HVAC',
+    summary: 'Capture service requests while your techs are on the job',
+    icon: 'AirVent',
+    status: 'published',
+  },
+};
 
-export function getPublishedIndustries(): readonly IndustryContent[] {
-  return INDUSTRIES.filter((industry) => industry.status === 'published');
+export function getPublishedIndustries(): readonly IndustryEntry[] {
+  return INDUSTRY_SLUGS.map((slug) => INDUSTRIES[slug]).filter(
+    ({ status }) => status === 'published',
+  );
 }
 
-export function getIndustry(slug: IndustrySlug): IndustryContent | undefined {
-  return getPublishedIndustries().find((industry) => industry.slug === slug);
+export function getIndustry(slug: IndustrySlug): IndustryEntry {
+  return INDUSTRIES[slug];
 }

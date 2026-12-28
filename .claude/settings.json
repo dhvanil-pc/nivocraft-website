@@ -16,11 +16,7 @@
       "Bash(git commit:*)",
       "Bash(npm install:*)"
     ],
-    "ask": [
-      "Bash(npm run lint -- --fix)",
-      "Bash(npm run format)",
-      "Bash(npm uninstall:*)"
-    ],
+    "ask": ["Bash(npm run lint -- --fix)", "Bash(npm run format)", "Bash(npm uninstall:*)"],
     "deny": [
       "Read(./.env)",
       "Read(./.env.local)",

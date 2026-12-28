@@ -1,29 +1,16 @@
 import Image from 'next/image';
-import {
-  ClipboardCheck,
-  LifeBuoy,
-  Mail,
-  MessageSquareText,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { Mail } from 'lucide-react';
 
+import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { type HomeContent } from '@/types/home';
+import { type AboutContent } from '@/types/sections';
 
 import styles from './About.module.css';
 
-const ICONS: Record<string, LucideIcon> = {
-  ClipboardCheck,
-  LifeBuoy,
-  MessageSquareText,
-  Workflow,
-};
-
 export interface AboutProps {
-  content: HomeContent['about'];
+  content: AboutContent;
 }
 
 /** Decorative curves behind the section, echoing the closing section's glow. */
@@ -67,7 +54,7 @@ export function About({ content }: AboutProps) {
             <figure className={styles.photoFigure}>
               <Image
                 src={founder.photo.src}
-                alt={founder.photo.isPlaceholder ? '' : founder.photo.alt}
+                alt={founder.photo.alt}
                 width={founder.photo.width}
                 height={founder.photo.height}
                 sizes="(min-width: 1200px) 344px, (min-width: 1024px) 320px, (min-width: 640px) 200px, 132px"
@@ -132,7 +119,6 @@ export function About({ content }: AboutProps) {
             </h3>
             <ul className={styles.differences}>
               {content.differences.map((item, index) => {
-                const Icon = ICONS[item.icon];
                 return (
                   <Reveal
                     as="li"
@@ -141,7 +127,7 @@ export function About({ content }: AboutProps) {
                     className={styles.item}
                   >
                     <span className={styles.iconBox} aria-hidden="true">
-                      {Icon && <Icon width={24} height={24} strokeWidth={1.75} />}
+                      <Icon name={item.icon} size={24} strokeWidth={1.75} />
                     </span>
                     <span>
                       <strong className={styles.itemTitle}>{item.title}</strong>

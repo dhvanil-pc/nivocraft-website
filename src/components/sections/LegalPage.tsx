@@ -17,6 +17,11 @@ export function LegalPage({ content }: { content: LegalPageContent }) {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {section.link && (
+              <p>
+                <Link href={section.link.href}>{section.link.label}</Link>
+              </p>
+            )}
           </section>
         ))
       ) : (

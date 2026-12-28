@@ -1,6 +1,9 @@
 import { BUSINESS, SOCIAL_LINKS } from '@/config/business';
 import { BRAND } from '@/config/brand';
+import { ROUTES } from '@/config/routes';
 import { SITE } from '@/config/site';
+import { getPublishedServices } from '@/content/services';
+import { type FaqItem } from '@/types/content';
 
 /**
  * Schema.org JSON-LD builders. Only emit fields backed by verified business
@@ -13,6 +16,7 @@ export interface JsonLdObject {
 
 const ORGANIZATION_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
+const FOUNDER_ID = `${SITE.url}/#founder`;
 
 function absoluteUrl(path: string): string {
   return new URL(path, SITE.url).toString();
@@ -41,6 +45,9 @@ export function organizationJsonLd(): JsonLdObject {
     logo: absoluteUrl(BRAND.iconRound.src),
     sameAs: SOCIAL_LINKS.length > 0 ? SOCIAL_LINKS.map((link) => link.url) : undefined,
     contactPoint,
+    areaServed: { '@type': 'Country', name: 'United States' },
+    founder: { '@id': FOUNDER_ID },
+    knowsAbout: getPublishedServices().map(({ name }) => name),
   };
 }
 
@@ -61,6 +68,10 @@ export interface ServiceJsonLdInput {
   description: string;
   path: string;
   serviceType?: string;
+  /** Who the service is for, on industry pages. */
+  audience?: string;
+  /** Names and paths of the individual offerings shown on the page. */
+  offerings?: readonly { name: string; path: string }[];
 }
 
 export function serviceJsonLd({
@@ -68,6 +79,8 @@ export function serviceJsonLd({
   description,
   path,
   serviceType,
+  audience,
+  offerings,
 }: ServiceJsonLdInput): JsonLdObject {
   return {
     '@context': 'https://schema.org',
@@ -78,6 +91,21 @@ export function serviceJsonLd({
     serviceType,
     areaServed: { '@type': 'Country', name: 'United States' },
     provider: { '@id': ORGANIZATION_ID },
+    audience: audience ? { '@type': 'BusinessAudience', name: audience } : undefined,
+    hasOfferCatalog: offerings
+      ? {
+          '@type': 'OfferCatalog',
+          name,
+          itemListElement: offerings.map((offering) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: offering.name,
+              url: absoluteUrl(offering.path),
+            },
+          })),
+        }
+      : undefined,
   };
 }
 
@@ -92,7 +120,9 @@ export function personJsonLd({ name, jobTitle, sameAs }: PersonJsonLdInput): Jso
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': FOUNDER_ID,
     name,
+    url: absoluteUrl(ROUTES.about),
     jobTitle,
     worksFor: { '@id': ORGANIZATION_ID },
     sameAs: sameAs && sameAs.length > 0 ? [...sameAs] : undefined,
@@ -115,6 +145,39 @@ export function breadcrumbJsonLd(items: readonly BreadcrumbItem[]): JsonLdObject
       item: absoluteUrl(item.path),
     })),
   };
+}
+
+/** Only for questions and answers that are visible on the same page. */
+export function faqJsonLd(items: readonly FaqItem[]): JsonLdObject {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+}
+
+export interface ArticleJsonLdInput {
+  name: string;
+  description: string;
+  path: string;
+  about: string;
+}
+
+/** A case study page. It is described as NivoCraft's own work, never as a client endorsement. */
+export function caseStudyJsonLd({ name, description, path, about }: ArticleJsonLdInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name,
+    description,
+    about,
+    url: absoluteUrl(path),
+    creator: { '@id': ORGANIZATION_ID },
+  } satisfies JsonLdObject;
 }
 
 /** Serialises JSON-LD safely for inline <script> tags. */

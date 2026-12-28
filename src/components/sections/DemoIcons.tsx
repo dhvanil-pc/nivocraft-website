@@ -1,4 +1,4 @@
-import { type DemoFeature } from '@/types/home';
+import { type DemoFeature } from '@/types/sections';
 
 import styles from './Demo.module.css';
 

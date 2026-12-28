@@ -2,12 +2,12 @@ import { CalendarPlus } from 'lucide-react';
 
 import { Reveal } from '@/components/ui/Reveal';
 import { Button } from '@/components/ui/Button';
-import { type HomeContent } from '@/types/home';
+import { type MidCtaContent } from '@/types/sections';
 
 import styles from './MidCta.module.css';
 
 export interface MidCtaProps {
-  content: HomeContent['midCta'];
+  content: MidCtaContent;
 }
 
 /** Closing call to action between the security and how-it-works sections. */

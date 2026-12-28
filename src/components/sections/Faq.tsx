@@ -1,21 +1,24 @@
 import { Plus } from 'lucide-react';
 
+import { JsonLd } from '@/components/shared/JsonLd';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { PRIMARY_CTA } from '@/content/cta';
-import { type HomeContent } from '@/types/home';
+import { faqJsonLd } from '@/lib/seo/json-ld';
+import { type FaqContent } from '@/types/sections';
 
 import styles from './Faq.module.css';
 
 export interface FaqProps {
-  content: HomeContent['faq'];
+  content: FaqContent;
 }
 
-/** Questions from clinic owners. Native details/summary: keyboard and screen reader support without JavaScript. */
+/** Buyer questions, with matching structured data. Native details/summary: keyboard and screen reader support without JavaScript. */
 export function Faq({ content }: FaqProps) {
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-title">
+      <JsonLd data={faqJsonLd(content.items)} />
       <div className={styles.container}>
         <div className={styles.grid}>
           <Reveal className={styles.aside}>

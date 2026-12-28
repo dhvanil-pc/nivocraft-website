@@ -7,14 +7,7 @@ export const SITE = {
   locale: 'en_US',
   language: 'en-US',
   description:
-    'NivoCraft is an AI automation agency that builds AI receptionists and workflow automation for U.S. service businesses, starting with med spas.',
+    'NivoCraft builds websites and AI automation for U.S. service businesses, including med spas and HVAC companies.',
   titleTemplate: '%s | NivoCraft',
-  /** Site-wide social preview from src/app/opengraph-image.tsx; pages inherit it. */
-  ogImage: {
-    src: '/opengraph-image',
-    width: 1200,
-    height: 630,
-    alt: 'NivoCraft AI receptionist and booking automation for med spas',
-  },
   areaServed: 'US',
 } as const;

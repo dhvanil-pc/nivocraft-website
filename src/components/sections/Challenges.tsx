@@ -2,14 +2,14 @@ import Image from 'next/image';
 
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { type HomeContent } from '@/types/home';
+import { type ChallengesContent } from '@/types/sections';
 
 import { ChallengeList } from './ChallengeList';
 import { ChallengeNote } from './ChallengeNote';
 import styles from './Challenges.module.css';
 
 export interface ChallengesProps {
-  content: HomeContent['challenges'];
+  content: ChallengesContent;
 }
 
 /** Six operational gaps that cost bookings, with an example of an unanswered inquiry. */

@@ -5,14 +5,14 @@ import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { PRIMARY_CTA } from '@/content/cta';
-import { type HomeContent } from '@/types/home';
+import { type DemoContent } from '@/types/sections';
 
 import styles from './Demo.module.css';
 import { DemoIcon } from './DemoIcons';
 import { DemoPlayer } from './DemoPlayer';
 
 export interface DemoProps {
-  content: HomeContent['demo'];
+  content: DemoContent;
 }
 
 /**
