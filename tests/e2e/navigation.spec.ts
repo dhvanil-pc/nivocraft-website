@@ -92,6 +92,37 @@ test.describe('mobile menu', () => {
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
   });
 
+  test('focus starts in the menu and cannot reach the page behind it', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await expect(page.locator('#site-menu summary').first()).toBeFocused();
+    await expect(page.locator('main')).toHaveJSProperty('inert', true);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('main')).toHaveJSProperty('inert', false);
+  });
+
+  test('the browser Back button closes the menu and frees the page', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('footer').getByRole('link', { name: 'About Us' }).click();
+    await expect(page).toHaveURL(/\/about\/$/);
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await page.goBack();
+    await expect(page).toHaveURL(/:\d+\/$/);
+    await expect(page.locator('#site-menu')).toHaveCount(0);
+    await expect(page.locator('main')).toHaveJSProperty('inert', false);
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  });
+
+  test('a short booking button follows the scroll', async ({ page }) => {
+    await page.goto('/services/');
+    const button = page.getByRole('link', { name: 'Book a Call' });
+    await expect(button).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+    await expect(button).toBeInViewport();
+    await expect(button).toHaveAttribute('href', BOOKING_URL);
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+
   test('accordions open one at a time and lead to a service', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Open menu' }).click();

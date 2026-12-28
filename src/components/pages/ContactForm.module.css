@@ -157,7 +157,6 @@
 }
 
 .submit:disabled {
-  background: var(--button-primary-bg-hover);
   cursor: progress;
 }
 

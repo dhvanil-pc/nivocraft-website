@@ -2,7 +2,14 @@
 
 import Link from 'next/link';
 import { CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react';
-import { type ReactNode, type SubmitEvent, useEffect, useRef, useState } from 'react';
+import {
+  type ReactNode,
+  type SubmitEvent,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import {
   CONTACT_LIMITS,
@@ -25,7 +32,18 @@ export interface ContactFormProps {
   privacyHref: string;
 }
 
-type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'busy';
+type Status = 'idle' | 'sending' | 'sent' | Failure;
+type Failure = 'failed' | 'busy' | 'rejected';
+
+const FAILURE_TEXT: Record<Failure, string> = {
+  failed: 'Something went wrong on our side. What you wrote is still here. You can try again, or ',
+  busy: 'We’ve had a lot of messages in a short time. Please wait ten minutes, or ',
+  rejected: 'Our spam filter stopped it. What you wrote is still here. You can try again, or ',
+};
+
+const isFailure = (status: Status): status is Failure => status in FAILURE_TEXT;
+
+const noSubscription = () => () => {};
 
 const FIELD_ORDER: ContactField[] = ['name', 'business', 'email', 'website', 'service', 'message'];
 
@@ -35,8 +53,8 @@ function mailto(email: string, form: HTMLFormElement): string {
   const lines = [value('message'), '', value('name'), value('business'), value('website')].filter(
     (line, index) => line || index === 1,
   );
-  // Mail apps cut off very long links, so the body is shortened.
-  const body = lines.join('\n').slice(0, 1500);
+  // Mail apps cut off very long links. Array.from keeps emoji whole, which encoding requires.
+  const body = Array.from(lines.join('\n').toWellFormed()).slice(0, 1500).join('');
   return `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
 }
 
@@ -55,6 +73,12 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<ContactErrors>({});
   const [fallback, setFallback] = useState(`mailto:${email}`);
+  // The button waits for the script: a plain browser submit would lose the message.
+  const ready = useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false,
+  );
   const startedAt = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -63,7 +87,7 @@ export function ContactForm({
   }, []);
 
   useEffect(() => {
-    if (status === 'sent' || status === 'failed' || status === 'busy') resultRef.current?.focus();
+    if (status === 'sent' || isFailure(status)) resultRef.current?.focus();
   }, [status]);
 
   function showErrors(form: HTMLFormElement, found: ContactErrors) {
@@ -99,7 +123,8 @@ export function ContactForm({
       if (response.status === 422) {
         return showErrors(form, (body as { fields?: ContactErrors }).fields ?? {});
       }
-      setStatus(response.status === 429 ? 'busy' : 'failed');
+      const { error } = body as { error?: string };
+      setStatus(response.status === 429 ? 'busy' : error === 'rejected' ? 'rejected' : 'failed');
     } catch {
       setStatus('failed');
     }
@@ -133,7 +158,7 @@ export function ContactForm({
   });
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate aria-busy={sending}>
+    <form className={styles.form} method="post" onSubmit={onSubmit} noValidate aria-busy={sending}>
       <noscript>
         <p className={styles.noscript}>
           This form needs JavaScript. Please email us at <a href={`mailto:${email}`}>{email}</a>{' '}
@@ -188,7 +213,13 @@ export function ContactForm({
         <div className={styles.options}>
           {services.map((service) => (
             <label key={service.id} className={styles.option}>
-              <input type="radio" name="service" value={service.id} required />
+              <input
+                type="radio"
+                name="service"
+                value={service.id}
+                aria-describedby={errors.service ? 'contact-service-error' : undefined}
+                required
+              />
               {service.label}
             </label>
           ))}
@@ -208,15 +239,13 @@ export function ContactForm({
         </label>
       </div>
 
-      {(status === 'failed' || status === 'busy') && (
+      {isFailure(status) && (
         <div ref={resultRef} tabIndex={-1} role="alert" className={styles.failure}>
           <CircleAlert aria-hidden="true" width={24} height={24} />
           <div>
             <h3 className={styles.resultTitle}>Your message was not sent</h3>
             <p>
-              {status === 'busy'
-                ? 'We’ve received several messages from this connection. Please wait ten minutes, or '
-                : 'Something went wrong on our side. What you wrote is still here. You can try again, or '}
+              {FAILURE_TEXT[status]}
               <a href={fallback}>send it by email</a> to {email}.
             </p>
           </div>
@@ -224,7 +253,7 @@ export function ContactForm({
       )}
 
       <div className={styles.footer}>
-        <button type="submit" className={styles.submit} disabled={sending}>
+        <button type="submit" className={styles.submit} disabled={!ready || sending}>
           {sending && (
             <LoaderCircle aria-hidden="true" width={20} height={20} className={styles.spinner} />
           )}

@@ -76,6 +76,30 @@ test.describe('contact form', () => {
     });
   }
 
+  test('long messages with emoji are sent', async ({ page }) => {
+    const sent = await answer(page, 200, { ok: true });
+    await page.goto('/contact/');
+    await fill(page);
+    await page.getByRole('textbox', { name: 'Message' }).fill('a' + '😀'.repeat(1400));
+    await submit(page);
+    await expect(page.getByText('Your message was sent')).toBeVisible();
+    expect(sent).toHaveLength(1);
+  });
+
+  test('a message stopped as spam says so', async ({ page }) => {
+    await answer(page, 400, { error: 'rejected' });
+    await page.goto('/contact/');
+    await fill(page);
+    await submit(page);
+    await expect(page.locator('form').getByRole('alert')).toContainText('spam filter');
+  });
+
+  test('without its script the form cannot leak details into the address', async ({ request }) => {
+    const html = await (await request.get('/contact/')).text();
+    expect(html).toMatch(/<form[^>]*method="post"/);
+    expect(html).toMatch(/<button[^>]*type="submit"[^>]*disabled/);
+  });
+
   test('a reply that is not a confirmation is never shown as success', async ({ page }) => {
     await page.route(`**${API}`, (route) => route.fulfill({ status: 200, body: '<html></html>' }));
     await page.goto('/contact/');

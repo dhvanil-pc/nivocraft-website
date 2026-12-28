@@ -12,7 +12,7 @@ test.describe('med spa page sections', () => {
       'How our AI receptionist helps your med spa book more consultations',
       'Your clinic. Your control',
       'See it in a demonstration clinic',
-      'A med spa website that',
+      'Med spa website development that',
       'Ready to see it working',
       'From strategy call to',
       'Built for your clinic',
@@ -382,5 +382,16 @@ test.describe('discovery call booking', () => {
     await button.click();
     await loaded;
     await expect(page).toHaveURL(/\/industries\/med-spas\/$/);
+  });
+
+  test('if the pop-up cannot load, the booking page opens instead', async ({ page, context }) => {
+    await context.route('https://app.cal.com/**', (route) => route.abort());
+    await context.route('https://cal.com/**', (route) =>
+      route.fulfill({ body: 'Booking page', contentType: 'text/html' }),
+    );
+    await page.goto(PAGE);
+    const opened = context.waitForEvent('page');
+    await page.getByRole('link', { name: 'Book a Free Strategy Call' }).first().click();
+    expect((await opened).url()).toBe('https://cal.com/nivocraft/discovery-call');
   });
 });

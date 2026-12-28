@@ -8,6 +8,36 @@ import { BOOKING_URL } from '@/config/business';
 const CAL_LINK = new URL(BOOKING_URL).pathname.slice(1);
 const NAMESPACE = 'discovery-call';
 const EMBED_SCRIPT = 'https://app.cal.com/embed/embed.js';
+/** How long a visitor waits for the pop-up before the plain booking page opens instead. */
+const LOAD_TIMEOUT_MS = 6000;
+
+let embed: 'unused' | 'loading' | 'ready' | 'failed' = 'unused';
+
+/** Opens the booking page in a new tab, or in this one if the browser blocks new tabs. */
+function openBookingPage() {
+  const tab = window.open(BOOKING_URL, '_blank');
+  if (tab) tab.opener = null;
+  else window.location.assign(BOOKING_URL);
+}
+
+/** An ad blocker or outage can stop the embed. The visitor still gets to the calendar. */
+function watchLoading(script: HTMLScriptElement) {
+  embed = 'loading';
+  const fail = () => {
+    if (embed !== 'loading') return;
+    embed = 'failed';
+    openBookingPage();
+  };
+  const timer = window.setTimeout(fail, LOAD_TIMEOUT_MS);
+  script.addEventListener('load', () => {
+    window.clearTimeout(timer);
+    if (embed === 'loading') embed = 'ready';
+  });
+  script.addEventListener('error', () => {
+    window.clearTimeout(timer);
+    fail();
+  });
+}
 
 type Queued = { q: unknown[][] };
 type CalNamespace = ((...args: unknown[]) => void) & Queued;
@@ -26,6 +56,7 @@ function installCal(): CalApi {
       cal.q = cal.q || [];
       const script = document.createElement('script');
       script.src = EMBED_SCRIPT;
+      watchLoading(script);
       document.head.appendChild(script);
       cal.loaded = true;
     }
@@ -75,9 +106,10 @@ export function BookingDialog() {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element | null)?.closest('a[data-booking]');
-      if (!link) return;
+      // After a failed load the link simply works as a link.
+      if (!link || embed === 'failed') return;
       event.preventDefault();
-      if (!openCalendar()) window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
+      if (!openCalendar()) openBookingPage();
     }
 
     document.addEventListener('click', onClick);

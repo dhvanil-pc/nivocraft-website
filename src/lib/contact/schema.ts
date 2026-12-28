@@ -32,7 +32,10 @@ export type ContactErrors = Partial<Record<ContactField, string>>;
 const EMAIL =
   /^[^\s@<>()[\]\\,;:"]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
 
-/** Drops control characters so nothing can break out of a header, log line or spreadsheet row. */
+/**
+ * Drops control characters so nothing can break out of a header or log line. A receiver that writes
+ * to a spreadsheet must still treat values as text, because a message may start with "=".
+ */
 function clean(value: unknown, multiline = false): string {
   if (typeof value !== 'string') return '';
   const pattern = multiline ? /[\u0000-\u0009\u000b-\u001f\u007f]/g : /[\u0000-\u001f\u007f]+/g;

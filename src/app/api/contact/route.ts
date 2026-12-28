@@ -5,7 +5,7 @@ import { validateContact } from '@/lib/contact/schema';
 const MAX_BODY_BYTES = 20_000;
 /** People need longer than this to fill in the form; scripts usually don't. */
 const MIN_FILL_MS = 2_500;
-/** Per visitor and for the whole site, within the rate limiter's window. */
+/** Attempts per visitor and valid messages for the whole site, within the limiter's window. */
 const VISITOR_LIMIT = 10;
 const SITE_LIMIT = 100;
 
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
 
   // The hosting proxy appends the address it saw, so the last entry is the one to trust.
   const visitor = request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'unknown';
-  if (isRateLimited(`visitor:${visitor}`, VISITOR_LIMIT) || isRateLimited('site', SITE_LIMIT)) {
+  if (isRateLimited(`visitor:${visitor}`, VISITOR_LIMIT)) {
     return reply(429, { error: 'rate-limited' });
   }
 
@@ -79,6 +79,9 @@ export async function POST(request: Request) {
 
   const result = validateContact(fields);
   if (!result.ok) return reply(422, { error: 'validation', fields: result.errors });
+
+  // Counted here so junk requests cannot use up the allowance for real messages.
+  if (isRateLimited('site', SITE_LIMIT)) return reply(429, { error: 'rate-limited' });
 
   const delivery = await deliverContact(result.data);
   if (delivery === 'sent') return reply(200, { ok: true });
