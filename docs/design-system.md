@@ -1,5 +1,25 @@
 # Design system
 
+## Redesigned site (December 30, 2026)
+
+Every page except Med Spas uses `src/styles/site.css`, scoped to the `.site` wrapper that `SiteFrame` renders. Direction: paper background, near-black ink, one teal accent, a serif display face and hairline rules. No gradients, glass, glows, pill badges or identical card grids.
+
+| Token                                 | Value                                | Use                                |
+| ------------------------------------- | ------------------------------------ | ---------------------------------- |
+| `--n-paper`                           | #F7F5F0                              | page background                    |
+| `--n-paper-2`/`--n-white`             | #EFEBE3 / #FFFFFF                    | alternate bands                    |
+| `--n-ink` / `--n-ink-2`               | #0B1F2A / #2A3B43                    | headings / body                    |
+| `--n-muted`                           | #4F5D64                              | labels and notes (6.25:1 on paper) |
+| `--n-accent`                          | #006B5F                              | links, buttons (5.90:1 on paper)   |
+| `--n-dark`                            | #0B1F2A                              | CTA band and footer                |
+| `--n-serif` / `--n-sans` / `--n-mono` | Newsreader 500 / Inter / system mono | headings / body / labels           |
+
+Building blocks live in `src/components/site/blocks.tsx`: `PageIntro`, `Section` (plain, alt, white, dark; optional split layout with a sticky heading), `NumberedRows`, `ProblemList`, `Steps`, `FaqList` (adds FAQPage data), `CompareTable`, `FitList`, `WorkflowExample` and `DocumentOutline` (labelled illustrations, not fake dashboards), `LinkIndex`, `Facts`, `FounderNote`, `CtaBand`. Element defaults in site.css have specificity 0,1,1, so CSS modules override headings with `:global(.site) .class`.
+
+`next.config.ts` sets `experimental.cssChunking: 'graph'` so the redesign's CSS and display font never load on the Med Spas page.
+
+## Original system (Med Spas page only)
+
 The values in `src/styles/tokens.css` are the initial NivoCraft defaults. The finalized Claude Design handoff replaces token **values**; component code should not need to change.
 
 ## Files

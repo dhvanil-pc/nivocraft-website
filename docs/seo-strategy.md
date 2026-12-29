@@ -1,16 +1,23 @@
 # SEO strategy
 
-## Pages and intent
+## Pages and intent (keyword map, December 30, 2026)
 
-| Page                              | Answers                                                     | Main topics                                                                       |
-| --------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `/`                               | Who is NivoCraft and what do they do?                       | brand, website development and AI automation agency                               |
-| `/services/`                      | Which service do I need?                                    | overview only; sends people to the two pages below                                |
-| `/services/ai-automation/`        | What can AI automation do for my business?                  | AI automation services, AI receptionist, chatbots, appointment and CRM automation |
-| `/services/website-development/`  | Who can build or fix my website?                            | website development, redesign, landing pages, maintenance, speed, audits          |
-| `/industries/med-spas/`           | How do med spas stop losing inquiries?                      | AI receptionist for med spas, med spa automation, med spa websites                |
-| `/industries/hvac/`               | How do HVAC companies capture requests while techs are out? | HVAC websites, HVAC lead capture, after-hours answering                           |
-| `/case-studies/` and detail pages | What have they built?                                       | demonstrations and own work, clearly labeled                                      |
+No paid SEO tool was used: there are no search volumes or difficulty scores. Choices come from U.S. search results observed on December 29, 2026, competitor titles and headings, and search intent.
+
+| Page                             | Primary keyword                                   | Secondary / long-tail                                                                       | Intent         |
+| -------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------- |
+| `/`                              | AI automation and websites for service businesses | NivoCraft, AI automation agency, med spa and HVAC automation                                | Brand, explore |
+| `/services/`                     | AI automation, website and AI consulting services | which service, compare services                                                             | Commercial     |
+| `/services/ai-automation/`       | AI automation services for small business         | missed-call text back, AI receptionist, appointment automation, CRM and workflow automation | Commercial     |
+| `/services/website-development/` | website development for small business            | small business website design, website redesign, landing pages, speed optimization          | Commercial     |
+| `/services/ai-consulting/`       | AI consulting for small business                  | AI strategy, AI readiness / opportunity review, AI tool selection, AI roadmap               | Commercial     |
+| `/industries/`                   | AI automation and websites for med spas and HVAC  | industries served                                                                           | Explore        |
+| `/industries/med-spas/` (frozen) | AI receptionist for med spas                      | med spa automation, med spa websites                                                        | Commercial     |
+| `/industries/hvac/`              | AI automation and websites for HVAC companies     | HVAC missed call text back, HVAC website design, estimate follow-up                         | Commercial     |
+| `/case-studies/`                 | AI automation and website case studies            | demonstration, own website                                                                  | Proof          |
+| `/about/`, `/contact/`           | NivoCraft (brand), book a discovery call          | founder-led studio                                                                          | Navigational   |
+
+Cannibalization rules: "consulting" never appears in the AI Automation title or H1, and "automation services" never in the AI Consulting title or H1. The home page targets the broad brand-plus-category phrase; the services hub targets the comparison. Each page links to the owner of a topic instead of repeating it.
 
 "HVAC automation" mostly returns building controls, so the HVAC page leads with websites and answering. One page owns each topic: other pages mention it briefly and link to the owner. Individual services are anchors on the parent page to avoid thin pages.
 

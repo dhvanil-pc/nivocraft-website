@@ -124,3 +124,9 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Independent design, code and SEO reviews led to: a booking button that follows the scroll on phones, jump links on service pages, a booking page fallback when Cal.com cannot load, menu fixes (Back button, focus), a stricter form and softer wording for speed, privacy and results claims.
 - Lighthouse on a local production build: performance 98–100 on phones and 100 on desktop, other categories 100. Live scores are not measured yet.
 - Open for the owner: webhook, Shubh Global Trade approval (draft, unpublished), lawyer review of legal pages, BAA and channel support, live check of the Cal.com pop-up.
+
+## 2026-12-30: Full redesign (branch `V2`, not deployed)
+
+- New design system and page shell for every page except Med Spas, rewritten copy, new AI Consulting service page, "Book a Discovery Call" CTA. Med Spas main content unchanged (rendered HTML compared with the December 29 baseline; only React's automatic ids differ). Its header and footer gained the AI Consulting links.
+- Performance: per-route CSS (graph chunking), server-rendered header, no scroll-reveal animations on redesigned pages, booking script warmed up on hover/focus/touch with a busy state.
+- Not measured: Lighthouse, Core Web Vitals and screenshots (no browser in the cloud run). Playwright tests updated but not run. Report and to-do list are in the redesign report folder.
