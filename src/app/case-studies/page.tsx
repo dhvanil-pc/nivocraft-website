@@ -1,37 +1,27 @@
-import { PageFrame } from '@/components/layout/PageFrame';
-import { CaseStudyList } from '@/components/pages/CaseStudyList';
-import { CaseStudyCard } from '@/components/sections/CaseStudyCards';
-import { FinalCta } from '@/components/sections/FinalCta';
-import { PageHero } from '@/components/sections/PageHero';
+import { CtaBand, PageIntro, Section } from '@/components/site/blocks';
+import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
+import { SiteFrame } from '@/components/site/SiteFrame';
 import { ROUTES } from '@/config/routes';
-import { getPublishedCaseStudies } from '@/content/case-studies';
-import { CASE_STUDIES_PAGE } from '@/content/case-studies/overview';
-import { getPublishedServices } from '@/content/services';
+import { CASE_STUDIES_HUB as PAGE } from '@/content/site/case-studies';
 import { createMetadata } from '@/lib/seo/metadata';
 
-export const metadata = createMetadata({ ...CASE_STUDIES_PAGE.seo, path: ROUTES.caseStudies });
+export const metadata = createMetadata({ ...PAGE.seo, path: ROUTES.caseStudies });
 
 export default function CaseStudiesPage() {
-  const studies = getPublishedCaseStudies();
-  const categories = getPublishedServices()
-    .filter(({ slug }) => studies.some(({ category }) => category === slug))
-    .map(({ slug, name }) => ({ id: slug, name }));
-
   return (
-    <PageFrame>
-      <PageHero
-        content={CASE_STUDIES_PAGE.hero}
-        breadcrumbs={[{ name: 'Case Studies', path: ROUTES.caseStudies }]}
+    <SiteFrame>
+      <PageIntro crumbs={[{ name: 'Case Studies', path: ROUTES.caseStudies }]} {...PAGE.intro} />
+      <Section id="projects" label="Projects" title="All projects">
+        <CaseStudyIndex />
+      </Section>
+      <Section
+        id="why"
+        label={PAGE.note.label}
+        title={PAGE.note.title}
+        tone="white"
+        intro={<p>{PAGE.note.text}</p>}
       />
-      <CaseStudyList
-        categories={categories}
-        items={studies.map((study) => ({
-          slug: study.slug,
-          category: study.category,
-          card: <CaseStudyCard study={study} headingLevel="h2" />,
-        }))}
-      />
-      <FinalCta content={CASE_STUDIES_PAGE.finalCta} />
-    </PageFrame>
+      <CtaBand title={PAGE.cta.title} text={PAGE.cta.text} />
+    </SiteFrame>
   );
 }

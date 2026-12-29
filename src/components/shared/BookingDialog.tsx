@@ -12,6 +12,8 @@ const EMBED_SCRIPT = 'https://app.cal.com/embed/embed.js';
 const LOAD_TIMEOUT_MS = 6000;
 
 let embed: 'unused' | 'loading' | 'ready' | 'failed' = 'unused';
+/** True once a visitor has clicked a booking link, so a failed load only opens a tab after a click. */
+let clicked = false;
 
 /** Opens the booking page in a new tab, or in this one if the browser blocks new tabs. */
 function openBookingPage() {
@@ -26,7 +28,7 @@ function watchLoading(script: HTMLScriptElement) {
   const fail = () => {
     if (embed !== 'loading') return;
     embed = 'failed';
-    openBookingPage();
+    if (clicked) openBookingPage();
   };
   const timer = window.setTimeout(fail, LOAD_TIMEOUT_MS);
   script.addEventListener('load', () => {
@@ -81,9 +83,38 @@ function installCal(): CalApi {
 }
 
 /**
+ * Starts downloading the embed script before the click: on hover, keyboard focus or the first touch
+ * of a booking link. The click itself then opens the calendar without the download wait, which was
+ * the main delay after pressing a booking button.
+ */
+function warmUp() {
+  if (embed !== 'unused') return;
+  try {
+    const cal = installCal();
+    if (!cal.ns[NAMESPACE]) cal('init', NAMESPACE, { origin: 'https://app.cal.com' });
+  } catch {
+    // The click handler falls back to the plain booking page.
+  }
+}
+
+/** Marks the pressed link as busy until Cal.com reports its pop-up is ready, or a few seconds pass. */
+function showBusy(link: Element) {
+  link.setAttribute('aria-busy', 'true');
+  const clear = () => link.removeAttribute('aria-busy');
+  window.setTimeout(clear, LOAD_TIMEOUT_MS);
+  try {
+    const api = (window as unknown as { Cal?: CalApi }).Cal?.ns[NAMESPACE];
+    api?.('on', { action: 'linkReady', callback: clear });
+    api?.('on', { action: 'linkFailed', callback: clear });
+  } catch {
+    clear();
+  }
+}
+
+/**
  * Cal.com's own pop-up (their embed script): the page stays visible and dimmed behind the
- * calendar, with a close icon in the top right. The script loads on the first click on a booking
- * link, never on page load. Returns false if it cannot start, so the caller opens the plain link.
+ * calendar, with a close icon in the top right. The script loads when a visitor shows intent (hover,
+ * focus or touch on a booking link) or clicks, never on page load. Returns false if it cannot start, so the caller opens the plain link.
  */
 function openCalendar(): boolean {
   try {
@@ -109,11 +140,25 @@ export function BookingDialog() {
       // After a failed load the link simply works as a link.
       if (!link || embed === 'failed') return;
       event.preventDefault();
-      if (!openCalendar()) openBookingPage();
+      clicked = true;
+      if (openCalendar()) showBusy(link);
+      else openBookingPage();
+    }
+
+    function onIntent(event: Event) {
+      if ((event.target as Element | null)?.closest?.('a[data-booking]')) warmUp();
     }
 
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    document.addEventListener('pointerover', onIntent, { passive: true });
+    document.addEventListener('focusin', onIntent);
+    document.addEventListener('touchstart', onIntent, { passive: true });
+    return () => {
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('pointerover', onIntent);
+      document.removeEventListener('focusin', onIntent);
+      document.removeEventListener('touchstart', onIntent);
+    };
   }, []);
 
   return null;

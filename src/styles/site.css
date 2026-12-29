@@ -1,0 +1,212 @@
+/*
+ * NivoCraft site design system (December 2026 redesign).
+ *
+ * Everything is scoped to `.site`, the wrapper rendered by SiteFrame, so the frozen Med Spas page
+ * (which uses PageFrame and tokens.css) is untouched. Imported only by SiteFrame, so its rules
+ * never load on the Med Spas route.
+ *
+ * Direction: paper background, near-black ink, one teal accent, serif display type, hairline rules
+ * and numbered rows instead of gradients, glass, glows and card grids.
+ */
+.site {
+  /* Color */
+  --n-paper: #f7f5f0;
+  --n-paper-2: #efebe3;
+  --n-white: #ffffff;
+  --n-ink: #0b1f2a;
+  --n-ink-2: #2a3b43;
+  --n-muted: #4f5d64;
+  --n-line: #d9d3c7;
+  --n-line-strong: #a9a294;
+  --n-accent: #006b5f;
+  --n-accent-hover: #00544a;
+  --n-accent-soft: #dcefe9;
+  --n-dark: #0b1f2a;
+  --n-dark-2: #132e3a;
+  --n-on-dark: #f3f1ec;
+  --n-on-dark-muted: #b8c4c8;
+  --n-on-dark-line: #2c4652;
+  --n-on-dark-accent: #7fd6c5;
+
+  /* Type */
+  --n-serif: var(--font-newsreader), 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --n-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --n-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --n-h1: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem);
+  --n-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --n-h3: 1.1875rem;
+  --n-body: 1.0625rem;
+  --n-small: 0.9375rem;
+  --n-label: 0.8125rem;
+
+  /* Space and layout */
+  --n-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --n-max: 74rem;
+  --n-measure: 38rem;
+  --n-section: clamp(3.5rem, 7vw, 6rem);
+  --n-radius: 4px;
+  --n-header-h: 4.25rem;
+
+  font-family: var(--n-sans);
+  font-size: var(--n-body);
+  line-height: 1.6;
+  color: var(--n-ink);
+  background: var(--n-paper);
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site main {
+  flex: 1;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--n-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+  border-radius: 2px;
+}
+
+.site :is(h1, h2) {
+  font-family: var(--n-serif);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.site h1 {
+  font-size: var(--n-h1);
+}
+
+.site h2 {
+  font-size: var(--n-h2);
+  line-height: 1.12;
+}
+
+.site :is(h3, h4) {
+  font-family: var(--n-sans);
+  font-weight: 600;
+  font-size: var(--n-h3);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.site h4 {
+  font-size: 1rem;
+}
+
+.site main a:not([class]) {
+  color: var(--n-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.site main a:not([class]):hover {
+  color: var(--n-accent-hover);
+}
+
+.site ::selection {
+  background: var(--n-accent-soft);
+  color: var(--n-ink);
+}
+
+/* Layout helpers */
+.wrap {
+  inline-size: 100%;
+  max-inline-size: calc(var(--n-max) + 2 * var(--n-gutter));
+  margin-inline: auto;
+  padding-inline: var(--n-gutter);
+}
+
+.band {
+  padding-block: var(--n-section);
+}
+
+.band-alt {
+  background: var(--n-paper-2);
+}
+
+.band-white {
+  background: var(--n-white);
+}
+
+.band-dark {
+  background: var(--n-dark);
+  color: var(--n-on-dark);
+}
+
+.site .band-dark a:not([class]) {
+  color: var(--n-on-dark-accent);
+}
+
+.site .band-dark a:not([class]):hover {
+  color: var(--n-white);
+}
+
+.band + .band:not(.band-alt, .band-dark, .band-white) {
+  border-block-start: 1px solid var(--n-line);
+}
+
+/* Small uppercase label in mono, used for section labels and row numbers. */
+.label {
+  font-family: var(--n-mono);
+  font-size: var(--n-label);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--n-muted);
+}
+
+.band-dark .label {
+  color: var(--n-on-dark-muted);
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--n-ink-2);
+  max-inline-size: var(--n-measure);
+}
+
+.band-dark .lede {
+  color: var(--n-on-dark-muted);
+}
+
+.muted {
+  color: var(--n-muted);
+}
+
+.prose {
+  max-inline-size: var(--n-measure);
+}
+
+.prose > * + * {
+  margin-block-start: 1em;
+}
+
+.visually-hidden-site {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Feedback while the booking calendar loads (set by BookingDialog). */
+.site a[data-booking][aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

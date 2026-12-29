@@ -7,3 +7,16 @@ export const PRIMARY_CTA: CtaContent = {
   href: BOOKING_URL,
   variant: 'primary',
 };
+
+/**
+ * Call to action for every redesigned page. The Med Spas page keeps PRIMARY_CTA unchanged.
+ * Same Cal.com event (20 minutes), so bookings land in the same calendar.
+ */
+export const DISCOVERY_CTA: CtaContent = {
+  label: 'Book a Discovery Call',
+  href: BOOKING_URL,
+  variant: 'primary',
+};
+
+/** Short line shown next to the discovery call button. */
+export const DISCOVERY_NOTE = '20 minutes on video. No cost, no obligation.';

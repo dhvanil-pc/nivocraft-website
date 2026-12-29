@@ -1,63 +1,88 @@
-import { PageFrame } from '@/components/layout/PageFrame';
-import { CaseStudies } from '@/components/sections/CaseStudyCards';
-import { DefinitionList } from '@/components/sections/DefinitionList';
-import { Faq } from '@/components/sections/Faq';
-import { FeatureList } from '@/components/sections/FeatureList';
-import { FinalCta } from '@/components/sections/FinalCta';
-import { HowItWorks } from '@/components/sections/HowItWorks';
-import { Journey } from '@/components/sections/Journey';
-import { Offerings } from '@/components/sections/Offerings';
-import { PageHero } from '@/components/sections/PageHero';
-import { TechStack } from '@/components/sections/TechStack';
+import Link from 'next/link';
+
+import {
+  CtaBand,
+  FaqList,
+  NumberedRows,
+  PageIntro,
+  Section,
+  Steps,
+  TickList,
+  ToolGroups,
+} from '@/components/site/blocks';
+import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
+import { SiteFrame } from '@/components/site/SiteFrame';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { WebsiteHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
-import { getService } from '@/content/services';
-import { WEBSITE_DEVELOPMENT } from '@/content/services/website-development';
+import { WEBSITE_PAGE as PAGE } from '@/content/site/services';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
-const service = getService('website-development');
-const path = ROUTES.service(service.slug);
+const path = ROUTES.service('website-development');
 
-export const metadata = createMetadata({
-  ...WEBSITE_DEVELOPMENT.seo,
-  path,
-  card: 'website-development',
-});
+export const metadata = createMetadata({ ...PAGE.seo, path, card: 'website-development' });
 
 export default function WebsiteDevelopmentPage() {
+  const { intro, included, offerings, process, stack, faq, cta } = PAGE;
   return (
-    <PageFrame>
+    <SiteFrame>
       <JsonLd
         data={serviceJsonLd({
-          name: 'Website development services',
-          description: service.summary,
+          name: PAGE.serviceName,
+          description: PAGE.seo.description,
           path,
-          serviceType: 'Website design and development',
-          offerings: service.offerings.map(({ id, name }) => ({
-            name,
-            path: ROUTES.service(service.slug, id),
+          serviceType: PAGE.serviceType,
+          offerings: offerings.items.map((item) => ({
+            name: item.title,
+            path: `${path}#${item.id}`,
           })),
         })}
       />
-      <PageHero
-        content={WEBSITE_DEVELOPMENT.hero}
-        breadcrumbs={[
+      <PageIntro
+        crumbs={[
           { name: 'Services', path: ROUTES.services },
-          { name: service.name, path },
+          { name: 'Website Development', path },
         ]}
-        visual={<WebsiteHeroVisual />}
+        {...intro}
       />
-      <Offerings service={service.slug} content={WEBSITE_DEVELOPMENT.offerings} />
-      <FeatureList content={WEBSITE_DEVELOPMENT.standards} id="standards" tone="mint" />
-      <Journey content={WEBSITE_DEVELOPMENT.together} />
-      <CaseStudies content={WEBSITE_DEVELOPMENT.caseStudies} />
-      <DefinitionList content={WEBSITE_DEVELOPMENT.ownership} id="ownership" tone="tint" />
-      <HowItWorks content={WEBSITE_DEVELOPMENT.howItWorks} />
-      <TechStack content={WEBSITE_DEVELOPMENT.stack} />
-      <Faq content={WEBSITE_DEVELOPMENT.faq} />
-      <FinalCta content={WEBSITE_DEVELOPMENT.finalCta} />
-    </PageFrame>
+      <Section
+        id="included"
+        label={included.label}
+        title={included.title}
+        intro={included.intro}
+        tone="white"
+        split
+      >
+        <TickList items={included.items} />
+      </Section>
+      <Section id="what-we-build" label={offerings.label} title={offerings.title}>
+        <NumberedRows items={offerings.items} />
+      </Section>
+      <Section id="process" label={process.label} title={process.title} tone="alt">
+        <Steps steps={process.steps} />
+      </Section>
+      <Section id="stack" label={stack.label} title={stack.title} split>
+        <ToolGroups groups={stack.groups} note={stack.note} />
+      </Section>
+      <Section
+        id="work"
+        label="Our own site"
+        title="See how we build"
+        intro={
+          <p>
+            Our own website is built the way we build for clients. Read how it was planned and
+            tested, then click around it yourself. Need the site to book and follow up too? See{' '}
+            <Link href={ROUTES.service('ai-automation')}>AI automation</Link>.
+          </p>
+        }
+        tone="white"
+      >
+        <CaseStudyIndex slugs={['nivocraft-website']} />
+      </Section>
+      <Section id="faq" label="Questions" title="Website development questions" tone="alt" split>
+        <FaqList items={faq} />
+      </Section>
+      <CtaBand title={cta.title} text={cta.text} />
+    </SiteFrame>
   );
 }

@@ -10,7 +10,7 @@ import { type SeoMeta } from '@/types/content';
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Website Development & AI Automation`,
+    default: `${SITE.name} | AI Automation, Websites & AI Consulting`,
     template: SITE.titleTemplate,
   },
   description: SITE.description,

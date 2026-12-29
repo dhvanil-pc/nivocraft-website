@@ -14,7 +14,7 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
   disclosure:
     'This is our own site, not a client project. We include it because you can click through it and judge the work yourself.',
   summary:
-    'How we turned a single med spa landing page into a full website for two services and two industries.',
+    'How we turned a single med spa landing page into a full agency website for three services and two industries, then redesigned it.',
   featured: {
     image: {
       src: '/images/case-studies/nivocraft-home-desktop.webp',
@@ -84,14 +84,15 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
       width: 1440,
       height: 900,
       caption:
-        'Service pages keep all seven offerings in one place, with a side list to jump between them.',
+        'The first agency version (December 28, 2026), before the December 30 redesign. Service pages kept all seven offerings in one place.',
     },
     {
       src: '/images/case-studies/nivocraft-hvac-desktop.webp',
       alt: 'HVAC industry page with an illustrated house at night and an example service request',
       width: 1440,
       height: 900,
-      caption: 'The HVAC page has its own look, examples and rules for urgent calls.',
+      caption:
+        'The first agency version (December 28, 2026), before the December 30 redesign. The HVAC page had its own examples and rules for urgent calls.',
     },
   ],
   previews: [],
@@ -102,7 +103,7 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
     { value: '100', label: 'Search basics' },
   ],
   outcomesNote:
-    'Google Lighthouse scores out of 100 for the 12 main pages, measured on a local production build on December 28, 2026. These are lab results before launch. Scores on the live site depend on hosting and connection, and they say nothing about sales or rankings.',
+    'Google Lighthouse scores out of 100 for the 12 main pages of the first agency version, measured on a local production build on December 28, 2026, before the December 30 redesign. The redesigned pages have not been measured yet. These are lab results, not live-site results, and they say nothing about sales or rankings.',
   relatedServices: [
     {
       service: 'website-development',

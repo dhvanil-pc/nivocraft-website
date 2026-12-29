@@ -1,0 +1,126 @@
+.root {
+  display: contents;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--n-line-strong);
+  border-radius: var(--n-radius);
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--n-ink);
+  touch-action: manipulation;
+}
+
+.bars,
+.bars::before {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1.5px;
+  background: currentColor;
+}
+
+.bars {
+  position: relative;
+  transform: translateY(-3px);
+}
+
+.bars::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 6px;
+}
+
+.bars[data-open] {
+  transform: rotate(45deg);
+}
+
+.bars[data-open]::before {
+  inset-block-start: 0;
+  transform: rotate(-90deg);
+}
+
+.panel {
+  position: fixed;
+  inset: var(--n-header-h) 0 0 0;
+  z-index: 49;
+  overflow-y: auto;
+  padding: 1rem var(--n-gutter) 2rem;
+  background: var(--n-paper);
+  border-block-start: 1px solid var(--n-line);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.list,
+.sub {
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  border-block-end: 1px solid var(--n-line);
+}
+
+.top {
+  display: block;
+  padding-block: 0.875rem;
+  font-family: var(--n-serif);
+  font-size: 1.5rem;
+  color: var(--n-ink);
+  text-decoration: none;
+}
+
+.sub {
+  padding-block-end: 0.75rem;
+}
+
+.subLink {
+  display: block;
+  padding-block: 0.5rem;
+  padding-inline-start: 1rem;
+  color: var(--n-ink-2);
+  text-decoration: none;
+}
+
+.top:hover,
+.subLink:hover {
+  color: var(--n-accent);
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 1.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--n-radius);
+  background: var(--n-accent);
+  color: var(--n-white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--n-accent-hover);
+  color: var(--n-white);
+}
+
+.note {
+  margin-block-start: 0.5rem;
+  text-align: center;
+  font-size: var(--n-small);
+  color: var(--n-muted);
+}
+
+@media (min-width: 64rem) {
+  .root {
+    display: none;
+  }
+}

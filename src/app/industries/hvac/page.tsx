@@ -1,58 +1,64 @@
-import { PageFrame } from '@/components/layout/PageFrame';
-import { Emergencies } from '@/components/sections/Emergencies';
-import { Faq } from '@/components/sections/Faq';
-import { FeatureList } from '@/components/sections/FeatureList';
-import { FinalCta } from '@/components/sections/FinalCta';
-import { HowItWorks } from '@/components/sections/HowItWorks';
-import { Journey } from '@/components/sections/Journey';
-import { PageHero } from '@/components/sections/PageHero';
-import { Problems } from '@/components/sections/Problems';
-import { WebsiteFeature } from '@/components/sections/WebsiteFeature';
+import {
+  CtaBand,
+  FaqList,
+  NumberedRows,
+  PageIntro,
+  ProblemList,
+  Section,
+  WorkflowExample,
+} from '@/components/site/blocks';
+import { SiteFrame } from '@/components/site/SiteFrame';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { Section } from '@/components/ui/Section';
-import { TextLink } from '@/components/ui/TextLink';
-import { HvacHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
-import { HVAC } from '@/content/industries/hvac';
+import { HVAC_PAGE as PAGE } from '@/content/site/industries';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
 const path = ROUTES.industry('hvac');
 
-export const metadata = createMetadata({ ...HVAC.seo, path, card: 'hvac' });
+export const metadata = createMetadata({ ...PAGE.seo, path, card: 'hvac' });
 
 export default function HvacPage() {
+  const { intro, workflow, problems, services, safety, faq, cta } = PAGE;
   return (
-    <PageFrame>
+    <SiteFrame>
       <JsonLd
         data={serviceJsonLd({
-          name: 'Websites and AI automation for HVAC companies',
-          description: HVAC.hero.description,
+          name: 'AI automation and websites for HVAC companies',
+          description: PAGE.seo.description,
           path,
-          serviceType: 'HVAC website development and service request automation',
+          serviceType: 'AI automation and website development',
           audience: 'HVAC companies',
         })}
       />
-      <PageHero
-        content={HVAC.hero}
-        breadcrumbs={[
+      <PageIntro
+        crumbs={[
           { name: 'Industries', path: ROUTES.industries },
-          { name: 'HVAC', path },
+          { name: 'HVAC Companies', path },
         ]}
-        tone="ice"
-        visual={<HvacHeroVisual />}
+        {...intro}
+        aside={<WorkflowExample {...workflow} />}
       />
-      <Problems content={HVAC.problems} />
-      <Journey content={HVAC.journey} id="service-request" tone="tint" />
-      <FeatureList content={HVAC.capabilities} id="capabilities" />
-      <Emergencies content={HVAC.emergencies} />
-      <WebsiteFeature content={HVAC.websites} id="hvac-website" />
-      <Section id="demonstration" intro={HVAC.demonstration} tone="tint">
-        <TextLink href={HVAC.demonstration.link.href}>{HVAC.demonstration.link.label}</TextLink>
+      <Section id="gaps" label={problems.label} title={problems.title} tone="white" split>
+        <ProblemList items={problems.items} />
       </Section>
-      <HowItWorks content={HVAC.howItWorks} />
-      <Faq content={HVAC.faq} />
-      <FinalCta content={HVAC.finalCta} />
-    </PageFrame>
+      <Section id="what-we-set-up" label={services.label} title={services.title}>
+        <NumberedRows items={services.items} />
+      </Section>
+      <Section
+        id="safety"
+        label={safety.label}
+        title={safety.title}
+        intro={safety.intro}
+        tone="alt"
+        split
+      >
+        <ProblemList items={safety.items} />
+      </Section>
+      <Section id="faq" label="Questions" title="Questions from HVAC owners" split>
+        <FaqList items={faq} />
+      </Section>
+      <CtaBand title={cta.title} text={cta.text} />
+    </SiteFrame>
   );
 }

@@ -1,0 +1,11 @@
+.audience {
+  margin-block-start: 0.75rem;
+  font-size: var(--n-small);
+  color: var(--n-muted);
+}
+
+.heroActions {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}

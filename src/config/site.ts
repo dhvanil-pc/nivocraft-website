@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'en_US',
   language: 'en-US',
   description:
-    'NivoCraft builds websites and AI automation for U.S. service businesses, including med spas and HVAC companies.',
+    'NivoCraft is a founder-led studio that builds AI automation and websites, and gives practical AI consulting, for U.S. service businesses such as med spas and HVAC companies.',
   titleTemplate: '%s | NivoCraft',
   areaServed: 'US',
 } as const;

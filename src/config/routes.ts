@@ -3,7 +3,7 @@
  * Paths end in a slash, matching `trailingSlash` in next.config.ts.
  */
 export const INDUSTRY_SLUGS = ['med-spas', 'hvac'] as const;
-export const SERVICE_SLUGS = ['ai-automation', 'website-development'] as const;
+export const SERVICE_SLUGS = ['ai-automation', 'website-development', 'ai-consulting'] as const;
 
 export type IndustrySlug = (typeof INDUSTRY_SLUGS)[number];
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];

@@ -1,100 +1,68 @@
-.section {
-  padding-block: var(--section-padding-block);
-}
-
 .grid {
   display: grid;
-  gap: var(--space-14);
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
+  gap: 3rem;
 }
 
-.grid > * {
+.formCol {
   min-inline-size: 0;
 }
 
-.title {
-  font-size: 1.625rem;
-  letter-spacing: -0.025em;
+:global(.site) .title {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  margin-block-end: 0.5rem;
 }
 
 .note {
-  margin-block: var(--space-2) var(--space-7);
-  color: var(--color-text-secondary);
+  margin-block-end: 1.75rem;
+  font-size: var(--n-small);
+  color: var(--n-muted);
 }
 
 .side {
   display: grid;
+  gap: 2rem;
   align-content: start;
-  gap: var(--space-10);
 }
 
 .booking {
-  padding: var(--space-7);
-  border-radius: var(--radius-2xl);
-  background: var(--glow-section-bottom), var(--color-bg-inverse);
-  color: var(--color-text-inverse);
-}
-
-.bookingText {
-  margin-block-start: var(--space-3);
-  color: var(--color-text-inverse-secondary);
-}
-
-.points {
   display: grid;
-  gap: var(--space-3);
-  margin: var(--space-5) 0 var(--space-7);
-  padding: 0;
-  list-style: none;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--n-white);
+  border: 1px solid var(--n-line);
+  border-block-start: 3px solid var(--n-accent);
+  border-radius: var(--n-radius);
 }
 
-.points li {
+.block {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: 0.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--n-line);
 }
 
-.points svg {
-  margin-block-start: 0.25rem;
-  color: var(--color-mint);
-}
-
-.small {
-  font-size: 1.1875rem;
+:global(.site) .block h2 {
+  font-family: var(--n-mono);
+  font-size: var(--n-label);
+  letter-spacing: 0.06em;
 }
 
 .email {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-block-size: 2.75rem;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
+  font-weight: 600;
+  font-size: 1.125rem;
+  word-break: break-word;
 }
 
 .next {
   display: grid;
-  gap: var(--space-3);
-  margin: var(--space-3) 0 0;
-  padding-inline-start: var(--space-5);
-  color: var(--color-text-secondary);
+  gap: 0.5rem;
+  padding-inline-start: 1.25rem;
+  color: var(--n-ink-2);
 }
 
-.next li::marker {
-  color: var(--color-accent);
-  font-weight: var(--font-weight-bold);
-}
-
-/* On large screens the booking box is already beside the form. */
-@media (min-width: 1024px) {
-  .jump {
-    display: none;
-  }
-
+@media (min-width: 64rem) {
   .grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-18);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 4rem;
   }
 }

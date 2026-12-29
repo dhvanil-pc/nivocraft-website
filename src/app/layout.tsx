@@ -2,7 +2,6 @@ import { Inter, Manrope } from 'next/font/google';
 import { type Metadata, type Viewport } from 'next';
 import { type ReactNode } from 'react';
 
-import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BookingDialog } from '@/components/shared/BookingDialog';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { SITE } from '@/config/site';
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
         {children}
         <BookingDialog />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />

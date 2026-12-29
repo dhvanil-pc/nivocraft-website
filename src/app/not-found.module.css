@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-block-size: 100dvh;
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.25rem 4rem;
+  background: #f7f5f0;
+  color: #0b1f2a;
+}
+
+.logo {
+  inline-size: 9.5rem;
+  block-size: auto;
+  margin-block-end: 2.5rem;
+}
+
+.label {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4f5d64;
+}
+
+.title {
+  font-family: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 1.6rem + 2vw, 3rem);
+  line-height: 1.1;
+}
+
+.text {
+  color: #2a3b43;
+}
+
+.links {
+  margin-block-start: 1rem;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid #0b1f2a;
+}
+
+.links li {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid #d9d3c7;
+}
+
+.links a {
+  font-weight: 600;
+  color: #006b5f;
+}
+
+.links span {
+  font-size: 0.9375rem;
+  color: #4f5d64;
+}

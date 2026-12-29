@@ -110,6 +110,40 @@ const SERVICES: Record<ServiceSlug, ServiceEntry> = {
       },
     ],
   },
+  'ai-consulting': {
+    slug: 'ai-consulting',
+    name: 'AI Consulting',
+    summary:
+      'Independent advice on where AI fits in your business, what to try first and what to leave alone.',
+    icon: 'ClipboardList',
+    status: 'published',
+    offerings: [
+      {
+        id: 'opportunity-review',
+        name: 'AI Opportunity Review',
+        icon: 'SearchCheck',
+        summary: 'Where AI can help, ranked by value',
+      },
+      {
+        id: 'roadmap',
+        name: 'Roadmap & Tool Selection',
+        icon: 'ListChecks',
+        summary: 'A written plan and a tool shortlist',
+      },
+      {
+        id: 'second-opinion',
+        name: 'Second Opinion',
+        icon: 'ClipboardCheck',
+        summary: 'A plain review of a quote or tool',
+      },
+      {
+        id: 'team-session',
+        name: 'Team Working Session',
+        icon: 'Users',
+        summary: 'Practical AI habits for your staff',
+      },
+    ],
+  },
 };
 
 export function getPublishedServices(): readonly ServiceEntry[] {

@@ -2,6 +2,7 @@
 export const CONTACT_SERVICES = [
   'ai-automation',
   'website-development',
+  'ai-consulting',
   'both',
   'not-sure',
 ] as const;

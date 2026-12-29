@@ -1,24 +1,26 @@
-import { PageFrame } from '@/components/layout/PageFrame';
-import { DefinitionList } from '@/components/sections/DefinitionList';
-import { FinalCta } from '@/components/sections/FinalCta';
-import { IndustryPanels } from '@/components/sections/IndustryPanels';
-import { PageHero } from '@/components/sections/PageHero';
+import { CtaBand, LinkIndex, PageIntro, Section } from '@/components/site/blocks';
+import { SiteFrame } from '@/components/site/SiteFrame';
 import { ROUTES } from '@/config/routes';
-import { INDUSTRIES_PAGE } from '@/content/industries/overview';
+import { INDUSTRIES_HUB as PAGE } from '@/content/site/industries';
 import { createMetadata } from '@/lib/seo/metadata';
 
-export const metadata = createMetadata({ ...INDUSTRIES_PAGE.seo, path: ROUTES.industries });
+export const metadata = createMetadata({ ...PAGE.seo, path: ROUTES.industries });
 
 export default function IndustriesPage() {
   return (
-    <PageFrame>
-      <PageHero
-        content={INDUSTRIES_PAGE.hero}
-        breadcrumbs={[{ name: 'Industries', path: ROUTES.industries }]}
+    <SiteFrame>
+      <PageIntro crumbs={[{ name: 'Industries', path: ROUTES.industries }]} {...PAGE.intro} />
+      <Section id="industries" label="Industries we serve" title="Choose your industry">
+        <LinkIndex items={PAGE.items} />
+      </Section>
+      <Section
+        id="other"
+        label={PAGE.other.label}
+        title={PAGE.other.title}
+        tone="white"
+        intro={<p>{PAGE.other.text}</p>}
       />
-      <IndustryPanels content={INDUSTRIES_PAGE.overview} hideHeading />
-      <DefinitionList content={INDUSTRIES_PAGE.approach} id="approach" tone="tint" />
-      <FinalCta content={INDUSTRIES_PAGE.finalCta} />
-    </PageFrame>
+      <CtaBand title={PAGE.cta.title} text={PAGE.cta.text} />
+    </SiteFrame>
   );
 }

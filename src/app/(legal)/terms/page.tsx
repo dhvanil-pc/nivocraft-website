@@ -1,9 +1,9 @@
-import { LegalPage } from '@/components/sections/LegalPage';
+import { LegalDocument } from '@/components/site/LegalDocument';
 import { TERMS_AND_CONDITIONS } from '@/content/legal';
 import { createMetadata } from '@/lib/seo/metadata';
 
 export const metadata = createMetadata(TERMS_AND_CONDITIONS);
 
 export default function TermsPage() {
-  return <LegalPage content={TERMS_AND_CONDITIONS} />;
+  return <LegalDocument content={TERMS_AND_CONDITIONS} />;
 }

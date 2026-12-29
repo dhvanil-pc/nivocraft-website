@@ -6,16 +6,20 @@ import { type ImageAsset } from '@/types/content';
  */
 export const OG_CARDS = {
   default: {
-    label: 'Websites and AI automation',
-    title: 'Websites that convert. Automation that saves time.',
+    label: 'AI automation, websites and AI consulting',
+    title: 'Automations and websites that answer, book and follow up.',
   },
   'ai-automation': {
-    label: 'AI & Automation',
-    title: 'AI automation that handles the busywork.',
+    label: 'AI Automation',
+    title: 'Reply, book and follow up without adding to your team’s day.',
   },
   'website-development': {
     label: 'Website Development',
-    title: 'A website that earns the next call.',
+    title: 'Fast, clear websites that bring in calls and bookings.',
+  },
+  'ai-consulting': {
+    label: 'AI Consulting',
+    title: 'Know where AI fits in your business before you spend on it.',
   },
   'med-spas': {
     label: 'For med spas',
