@@ -7,7 +7,7 @@ import { type SeoMeta } from '@/types/content';
  */
 export const HOME = {
   seo: {
-    title: 'AI Automation, Websites & AI Consulting',
+    title: 'AI Automation & Websites for Service Businesses',
     description:
       'NivoCraft builds AI automation and fast websites, and gives practical AI advice, for U.S. service businesses such as med spas and HVAC companies.',
     openGraph: {
@@ -19,7 +19,7 @@ export const HOME = {
 
   hero: {
     label: 'For U.S. service businesses',
-    title: 'Automations and websites that answer, book and follow up for you.',
+    title: 'AI automation and websites that answer, book and follow up for you.',
     lede: 'NivoCraft is a founder-led studio. We build the website your customers find, the automations that reply and book when your team is busy, and we give straight advice on where AI is worth paying for.',
     audience: 'Working with med spas and HVAC companies first.',
   },
@@ -55,7 +55,7 @@ export const HOME = {
     label: 'Services',
     title: 'Three ways we help',
     intro:
-      'Most clients start with one. They connect: advice tells you what to build, the website brings people in, and automation looks after them once they arrive.',
+      'You can start with any one of them. They also fit together: advice tells you what to build, the website brings people in, and automation looks after them once they arrive.',
     items: [
       {
         id: 'ai-automation',
@@ -87,7 +87,7 @@ export const HOME = {
       {
         id: 'ai-consulting',
         title: 'AI Consulting',
-        text: 'Independent advice before you spend: where AI can save time in your business, which tools are worth it, what to leave alone and what to try first. You get it in writing.',
+        text: 'Practical advice before you spend: where AI can save time in your business, which tools are worth it, what to leave alone and what to try first. You get it in writing.',
         points: [
           'AI opportunity review',
           'Roadmap and tool selection',
@@ -153,7 +153,7 @@ export const HOME = {
 
   work: {
     label: 'Work you can inspect',
-    title: 'Projects, labeled honestly',
+    title: 'Projects, each labeled for what it is',
     intro:
       'NivoCraft started in 2026, so we don’t have client results to quote yet. Instead, every project says plainly what it is, and you can open each one.',
   },
@@ -165,7 +165,7 @@ export const HOME = {
       {
         title: 'Discovery call',
         meta: '20 min',
-        text: 'You tell us what’s slowing you down. We ask about your tools and tell you honestly whether we can help.',
+        text: 'You tell us what’s slowing you down. We ask about your tools and tell you plainly whether we can help.',
       },
       {
         title: 'Written scope',
@@ -183,29 +183,6 @@ export const HOME = {
         text: 'Accounts in your name, a short guide for your team and the support we agreed on.',
       },
     ],
-  },
-
-  tools: {
-    label: 'Tools',
-    title: 'Built on tools you can keep',
-    intro:
-      'We prefer widely used software, so you’re never stuck with something only we understand.',
-    groups: [
-      {
-        title: 'Automation',
-        tools: ['n8n', 'Webhooks and APIs', 'Large language models such as Google Gemini'],
-      },
-      {
-        title: 'Channels',
-        tools: ['SMS', 'Email', 'Website chat and forms', 'Instagram and WhatsApp where supported'],
-      },
-      {
-        title: 'Business software',
-        tools: ['Google Calendar', 'Airtable', 'Your existing CRM or booking system'],
-      },
-      { title: 'Websites', tools: ['Next.js', 'React', 'TypeScript'] },
-    ],
-    note: 'Tool names are listed to show what we build with. They don’t imply a partnership or endorsement. We confirm what your own software can connect to before quoting.',
   },
 
   founder: {

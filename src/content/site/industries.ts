@@ -30,7 +30,7 @@ export const INDUSTRIES_HUB = {
   other: {
     label: 'Other businesses',
     title: 'Not on the list?',
-    text: 'If your business depends on calls, inquiries or appointments, such as a dental or physical therapy practice, a home services company or a local professional firm, much of the same work applies. Tell us how you work on a discovery call and we’ll say honestly whether we’re a fit.',
+    text: 'If your business depends on calls, inquiries or appointments, such as a dental or physical therapy practice, a home services company or a local professional firm, much of the same work applies. Tell us how you work on a discovery call and we’ll tell you whether we’re a fit.',
   },
   cta: {
     title: 'Talk it through for your business',

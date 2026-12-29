@@ -9,7 +9,7 @@ export const CASE_STUDIES_HUB = {
   intro: {
     label: 'Case studies',
     title: 'Our work, labeled honestly',
-    lede: 'Each project says what it is: a demonstration, our own site or client work. We don’t publish results we can’t back up, or name clients who haven’t agreed.',
+    lede: 'Each project says what it is: a demonstration, our own site or client work. We publish only results we can back up, and client projects only with the client’s permission.',
   },
   note: {
     label: 'Why so few',

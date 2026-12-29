@@ -19,7 +19,7 @@ async function fill(page: Page) {
   await page.getByLabel('Full name').fill('Test Person');
   await page.getByLabel('Business name').fill('Example Heating');
   await page.getByLabel('Business email').fill('test@example.com');
-  await page.getByLabel('Both Services').check();
+  await page.getByLabel('More than one').check();
   await page.getByRole('textbox', { name: 'Message' }).fill('This is an automated test message.');
 }
 
@@ -121,7 +121,7 @@ test.describe('contact form', () => {
   test('offers the booking calendar as an alternative', async ({ page }) => {
     await page.goto('/contact/');
     await expect(
-      page.locator('main').getByRole('link', { name: 'Book a Free Strategy Call' }),
+      page.locator('main').getByRole('link', { name: 'Book a Discovery Call' }),
     ).toHaveAttribute('href', BOOKING_URL);
   });
 });

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 
-import { ArrowLink } from '@/components/site/Button';
 import {
   CtaBand,
   FaqList,
@@ -74,26 +73,15 @@ export default function AiAutomationPage() {
         intro="Lumen Aesthetics is a fictional med spa we built to show a complete AI front desk, step by step."
         tone="alt"
         headExtra={
-          <p>
-            Planning first? See{' '}
-            <ArrowLink href={ROUTES.service('ai-consulting')}>AI consulting</ArrowLink>
+          <p className="muted">
+            Industry examples: <Link href={ROUTES.industry('med-spas')}>med spas</Link> and{' '}
+            <Link href={ROUTES.industry('hvac')}>HVAC companies</Link>. Not sure what to automate
+            first? Start with <Link href={ROUTES.service('ai-consulting')}>AI consulting</Link>.
           </p>
         }
       >
         <CaseStudyIndex slugs={['lumen-aesthetics']} />
       </Section>
-      <Section
-        id="industries"
-        label="Industries"
-        title="Automation for your industry"
-        intro={
-          <p>
-            See what we automate for <Link href={ROUTES.industry('med-spas')}>med spas</Link> and{' '}
-            <Link href={ROUTES.industry('hvac')}>HVAC companies</Link>, including the tools each one
-            usually runs on.
-          </p>
-        }
-      />
       <Section id="faq" label="Questions" title="AI automation questions" tone="white" split>
         <FaqList items={faq} />
       </Section>

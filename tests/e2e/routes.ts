@@ -4,6 +4,7 @@ export const PAGES = [
   '/services/',
   '/services/ai-automation/',
   '/services/website-development/',
+  '/services/ai-consulting/',
   '/industries/',
   '/industries/med-spas/',
   '/industries/hvac/',

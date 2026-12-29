@@ -111,7 +111,7 @@ test('unknown addresses and unpublished case studies return the custom 404 page'
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('find that page');
-    await expect(page.getByRole('link', { name: 'Home page' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
   }
 });
 
@@ -173,6 +173,7 @@ test.describe('seo infrastructure', () => {
       '/': ['Organization', 'WebSite', 'FAQPage'],
       '/services/ai-automation/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/services/website-development/': ['Service', 'BreadcrumbList', 'FAQPage'],
+      '/services/ai-consulting/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/industries/med-spas/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/industries/hvac/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/case-studies/lumen-aesthetics/': ['CreativeWork', 'BreadcrumbList'],
@@ -204,7 +205,14 @@ test.describe('seo infrastructure', () => {
   });
 
   test('social preview cards are served', async ({ request }) => {
-    for (const card of ['default', 'ai-automation', 'website-development', 'med-spas', 'hvac']) {
+    for (const card of [
+      'default',
+      'ai-automation',
+      'website-development',
+      'ai-consulting',
+      'med-spas',
+      'hvac',
+    ]) {
       const response = await request.get(`/og/${card}.png`);
       expect(response.headers()['content-type'], card).toBe('image/png');
     }

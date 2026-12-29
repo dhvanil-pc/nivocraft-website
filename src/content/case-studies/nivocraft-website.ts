@@ -25,7 +25,7 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
   },
   overview: [
     'NivoCraft started with one page about AI receptionists for med spas. It did that job well, but it left out half of what we do and spoke to one kind of business.',
-    'We needed a site that explains two services, speaks to two industries in their own terms and leaves room to grow, while keeping the original page’s speed.',
+    'We needed a site that explains each service (two at first, three after the redesign), speaks to two industries in their own terms and leaves room to grow, while keeping the original page’s speed.',
   ],
   challenges: [
     'One page was trying to be a home page, a service page and an industry page.',

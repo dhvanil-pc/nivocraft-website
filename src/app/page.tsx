@@ -10,7 +10,6 @@ import {
   ProblemList,
   Section,
   Steps,
-  ToolGroups,
   WorkflowExample,
 } from '@/components/site/blocks';
 import { SiteFrame } from '@/components/site/SiteFrame';
@@ -27,19 +26,8 @@ export const metadata = createMetadata({ ...HOME.seo, path: ROUTES.home });
 
 /** Home page. Copy lives in src/content/site/home.ts. */
 export default function HomePage() {
-  const {
-    hero,
-    heroWorkflow,
-    services,
-    problems,
-    industries,
-    work,
-    process,
-    tools,
-    founder,
-    faq,
-    cta,
-  } = HOME;
+  const { hero, heroWorkflow, services, problems, industries, work, process, founder, faq, cta } =
+    HOME;
   return (
     <SiteFrame>
       <JsonLd data={personJsonLd({ name: FOUNDER.name, jobTitle: FOUNDER.role })} />
@@ -82,6 +70,7 @@ export default function HomePage() {
         title={industries.title}
         intro={industries.intro}
         headExtra={<ArrowLink href={ROUTES.industries}>All industries</ArrowLink>}
+        split
       >
         <LinkIndex items={industries.items} />
       </Section>
@@ -92,17 +81,6 @@ export default function HomePage() {
 
       <Section id="process" label={process.label} title={process.title}>
         <Steps steps={process.steps} />
-      </Section>
-
-      <Section
-        id="tools"
-        label={tools.label}
-        title={tools.title}
-        intro={tools.intro}
-        tone="white"
-        split
-      >
-        <ToolGroups groups={tools.groups} note={tools.note} />
       </Section>
 
       <Section id="founder" label={founder.label} title={founder.title}>

@@ -114,7 +114,7 @@ const SERVICES: Record<ServiceSlug, ServiceEntry> = {
     slug: 'ai-consulting',
     name: 'AI Consulting',
     summary:
-      'Independent advice on where AI fits in your business, what to try first and what to leave alone.',
+      'Practical advice on where AI fits in your business, what to try first and what to leave alone.',
     icon: 'ClipboardList',
     status: 'published',
     offerings: [

@@ -12,8 +12,8 @@ const EMBED_SCRIPT = 'https://app.cal.com/embed/embed.js';
 const LOAD_TIMEOUT_MS = 6000;
 
 let embed: 'unused' | 'loading' | 'ready' | 'failed' = 'unused';
-/** True once a visitor has clicked a booking link, so a failed load only opens a tab after a click. */
-let clicked = false;
+/** Set by a click while the script is still loading; a failure then opens the plain page. */
+let waiting = false;
 
 /** Opens the booking page in a new tab, or in this one if the browser blocks new tabs. */
 function openBookingPage() {
@@ -22,23 +22,35 @@ function openBookingPage() {
   else window.location.assign(BOOKING_URL);
 }
 
-/** An ad blocker or outage can stop the embed. The visitor still gets to the calendar. */
+/** Drops queued pop-up commands, so a late script load can't open a second calendar. */
+function clearQueue() {
+  const cal = (window as unknown as { Cal?: CalApi }).Cal;
+  if (!cal) return;
+  cal.q = [];
+  for (const api of Object.values(cal.ns)) api.q = [];
+}
+
+/** Gives up on the pop-up and sends a visitor who clicked to the plain booking page. */
+function fail() {
+  if (embed !== 'loading') return;
+  embed = 'failed';
+  clearQueue();
+  if (waiting) openBookingPage();
+  waiting = false;
+}
+
+/**
+ * An ad blocker or outage can stop the embed. Loading may start on hover, so the timeout only
+ * starts once someone clicks (see onClick); a failed load before any click just leaves the booking
+ * links working as plain links.
+ */
 function watchLoading(script: HTMLScriptElement) {
   embed = 'loading';
-  const fail = () => {
-    if (embed !== 'loading') return;
-    embed = 'failed';
-    if (clicked) openBookingPage();
-  };
-  const timer = window.setTimeout(fail, LOAD_TIMEOUT_MS);
   script.addEventListener('load', () => {
-    window.clearTimeout(timer);
     if (embed === 'loading') embed = 'ready';
+    waiting = false;
   });
-  script.addEventListener('error', () => {
-    window.clearTimeout(timer);
-    fail();
-  });
+  script.addEventListener('error', fail);
 }
 
 type Queued = { q: unknown[][] };
@@ -140,9 +152,17 @@ export function BookingDialog() {
       // After a failed load the link simply works as a link.
       if (!link || embed === 'failed') return;
       event.preventDefault();
-      clicked = true;
-      if (openCalendar()) showBusy(link);
-      else openBookingPage();
+      if (!openCalendar()) {
+        openBookingPage();
+        return;
+      }
+      showBusy(link);
+      if (embed === 'loading' && !waiting) {
+        waiting = true;
+        window.setTimeout(() => {
+          if (waiting) fail();
+        }, LOAD_TIMEOUT_MS);
+      }
     }
 
     function onIntent(event: Event) {

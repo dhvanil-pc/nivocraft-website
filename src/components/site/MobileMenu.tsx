@@ -26,6 +26,10 @@ export function MobileMenu({ items, cta }: { items: SiteNavItem[]; cta: CtaConte
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = 'hidden';
+    // Keep the keyboard and screen readers inside the menu while it covers the page.
+    const behind = document.querySelectorAll<HTMLElement>('.site > main, .site > footer');
+    for (const element of behind) element.inert = true;
+    document.querySelector<HTMLElement>('#mobile-menu a')?.focus();
     function onKey(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setOpen(false);
@@ -38,6 +42,7 @@ export function MobileMenu({ items, cta }: { items: SiteNavItem[]; cta: CtaConte
     wide.addEventListener('change', onWide);
     return () => {
       root.style.overflow = previous;
+      for (const element of behind) element.inert = false;
       window.removeEventListener('keydown', onKey);
       wide.removeEventListener('change', onWide);
     };
@@ -54,7 +59,7 @@ export function MobileMenu({ items, cta }: { items: SiteNavItem[]; cta: CtaConte
         onClick={() => setOpen((value) => !value)}
       >
         <span className={styles.bars} aria-hidden="true" data-open={open || undefined} />
-        {open ? 'Close' : 'Menu'}
+        <span className={styles.toggleText}>Menu</span>
       </button>
       <div id="mobile-menu" className={styles.panel} hidden={!open}>
         <nav aria-label="Mobile">

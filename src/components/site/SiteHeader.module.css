@@ -129,15 +129,37 @@
 }
 
 .cta {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.ctaLong {
   display: none;
 }
 
 @media (min-width: 40rem) {
-  .cta {
-    display: inline-flex;
-    min-block-size: 2.625rem;
-    padding: 0.5rem 1rem;
-    font-size: 0.9375rem;
+  .ctaLong {
+    display: inline;
+  }
+
+  .ctaShort {
+    display: none;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .inner {
+    gap: 0.75rem;
+  }
+
+  .logo {
+    inline-size: 7.5rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
   }
 }
 

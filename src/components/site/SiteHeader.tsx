@@ -74,7 +74,8 @@ export function SiteHeader() {
 
         <div className={styles.actions}>
           <Button href={DISCOVERY_CTA.href} className={styles.cta}>
-            {DISCOVERY_CTA.label}
+            <span className={styles.ctaLong}>{DISCOVERY_CTA.label}</span>
+            <span className={styles.ctaShort}>Book a call</span>
           </Button>
           <MobileMenu items={SITE_NAV} cta={DISCOVERY_CTA} />
         </div>

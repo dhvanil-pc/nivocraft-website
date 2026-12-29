@@ -63,9 +63,7 @@ export function SiteFooter() {
       </div>
 
       <div className={`wrap ${styles.bottom}`}>
-        <p>
-          © {year} {`NivoCraft`}. Serving businesses across the United States.
-        </p>
+        <p>© {year} NivoCraft. Serving businesses across the United States.</p>
         <ul className={styles.legal}>
           {[PRIVACY_POLICY, TERMS_AND_CONDITIONS, COOKIE_POLICY].map((page) => (
             <li key={page.path}>

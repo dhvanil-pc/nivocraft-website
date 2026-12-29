@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import {
   CompareTable,
   CtaBand,
@@ -11,7 +9,6 @@ import {
   ProblemList,
   Section,
   Steps,
-  TickList,
 } from '@/components/site/blocks';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { JsonLd } from '@/components/shared/JsonLd';
@@ -32,19 +29,8 @@ export const metadata = createMetadata({ ...PAGE.seo, path, card: 'ai-consulting
  * the owner, so it carries no prices or promised results.
  */
 export default function AiConsultingPage() {
-  const {
-    intro,
-    questions,
-    familiar,
-    engagements,
-    deliverable,
-    process,
-    compare,
-    fit,
-    data,
-    faq,
-    cta,
-  } = PAGE;
+  const { intro, questions, familiar, engagements, deliverable, process, compare, fit, faq, cta } =
+    PAGE;
   return (
     <SiteFrame>
       <JsonLd
@@ -106,21 +92,6 @@ export default function AiConsultingPage() {
       </Section>
       <Section id="fit" label={fit.label} title={fit.title}>
         <FitList fit={fit.fit} notFit={fit.notFit} />
-      </Section>
-      <Section
-        id="data"
-        label={data.label}
-        title={data.title}
-        tone="alt"
-        split
-        headExtra={
-          <p className="muted">
-            Working with patient information? See how we approach it for{' '}
-            <Link href={ROUTES.industry('med-spas')}>med spas</Link>.
-          </p>
-        }
-      >
-        <TickList items={data.items} />
       </Section>
       <Section id="faq" label="Questions" title="AI consulting questions" split>
         <FaqList items={faq} />

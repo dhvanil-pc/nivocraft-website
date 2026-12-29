@@ -252,7 +252,7 @@
   color: var(--n-ink-2);
 }
 
-.problemLabel {
+:global(.site) .problemLabel {
   color: var(--n-accent);
 }
 
@@ -431,6 +431,20 @@
 
 .table td {
   color: var(--n-ink-2);
+}
+
+.tableHint {
+  position: sticky;
+  inset-inline-start: 0;
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--n-muted);
+}
+
+@media (min-width: 48rem) {
+  .tableHint {
+    display: none;
+  }
 }
 
 /* Fit lists */

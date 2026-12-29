@@ -307,6 +307,7 @@ export function CompareTable({ caption, columns, rows }: CompareTableProps) {
           ))}
         </tbody>
       </table>
+      <p className={styles.tableHint}>Swipe sideways to see every column.</p>
     </div>
   );
 }

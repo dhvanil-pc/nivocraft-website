@@ -18,7 +18,7 @@ export const SERVICES_HUB = {
   } satisfies SeoMeta,
   intro: {
     label: 'Services',
-    title: 'Three services, one goal: fewer missed customers and less busywork',
+    title: 'AI automation, websites and AI consulting for service businesses',
     lede: 'Pick the one that matches your problem today. If you’re not sure, the discovery call is where we work it out together.',
   },
   list: [
@@ -87,11 +87,11 @@ export const SERVICES_HUB = {
   },
   together: {
     label: 'How they connect',
-    title: 'Most projects use more than one',
+    title: 'How the services work together',
     rows: [
       {
         title: 'Advice first, then a build',
-        text: 'A consulting review often ends with one clear automation worth building. You can hire us for it, or take the plan elsewhere.',
+        text: 'A consulting review can end with one clear automation worth building. You can hire us for it, or take the plan elsewhere.',
       },
       {
         title: 'A website that hands off cleanly',
@@ -107,7 +107,7 @@ export const SERVICES_HUB = {
     {
       question: 'Can I hire you for just one service?',
       answer:
-        'Yes. Each service stands on its own. Many clients start with one small project and add to it once they’ve seen how we work.',
+        'Yes. Each service stands on its own. Starting with one small project is a sensible way to see how we work before committing to more.',
     },
     {
       question: 'What’s the difference between AI consulting and AI automation?',
@@ -117,7 +117,7 @@ export const SERVICES_HUB = {
     {
       question: 'Do you work with businesses outside med spas and HVAC?',
       answer:
-        'Often, yes, if you’re a U.S. service business that depends on calls, inquiries or appointments. Tell us about your business on the discovery call and we’ll say honestly whether we’re a good fit.',
+        'Often, yes, if you’re a U.S. service business that depends on calls, inquiries or appointments. Tell us about your business on the discovery call and we’ll tell you whether we’re a good fit.',
     },
   ] satisfies FaqItem[],
   cta: {
@@ -178,12 +178,12 @@ export const AI_AUTOMATION_PAGE = {
     label: 'What we automate',
     title: 'The jobs we take off your team’s plate',
     intro:
-      'Each one can be built on its own. Most businesses start with the one that loses them the most customers.',
+      'Each one can be built on its own. We suggest starting with the one that loses you the most customers.',
     items: [
       {
         id: 'ai-receptionist',
         title: 'AI receptionist',
-        text: 'Replies to texts, website chat and supported direct messages from information you approve, collects the details you need, then books or hands over. It works by text, not voice, and never guesses at answers it wasn’t given.',
+        text: 'Replies to texts, supported direct messages and missed calls (by text), using only information you approve. It collects the details you need, then books the visit or hands the conversation to your team.',
         meta: 'Missed-call text back · SMS · website chat · supported DMs',
       },
       {
@@ -456,7 +456,7 @@ export const AI_CONSULTING_PAGE = {
   seo: {
     title: 'AI Consulting for Small Businesses',
     description:
-      'Practical AI consulting for U.S. service businesses: an AI opportunity review, a written roadmap, tool selection and honest advice on what to skip.',
+      'Practical AI consulting for U.S. service businesses: an AI opportunity review, a written roadmap, tool selection and clear advice on what to skip.',
     openGraph: {
       title: 'AI Consulting for Small Businesses | NivoCraft',
       description: 'Know where AI fits in your business before you spend on it.',
@@ -467,7 +467,7 @@ export const AI_CONSULTING_PAGE = {
   intro: {
     label: 'AI Consulting',
     title: 'Know where AI fits in your business before you spend on it',
-    lede: 'Independent, practical AI consulting for small service businesses. We look at how your business actually runs, then tell you in writing where AI can save time or win customers, which tools are worth it, and what to leave alone.',
+    lede: 'Practical AI consulting for small service businesses. We look at how your business actually runs, then tell you in writing where AI can save time or win customers, which tools are worth it, and what to leave alone.',
   },
   questions: {
     title: 'Questions we help you answer',
@@ -481,20 +481,20 @@ export const AI_CONSULTING_PAGE = {
   },
   familiar: {
     label: 'Sound familiar?',
-    title: 'Why owners ask for advice first',
+    title: 'Reasons to get advice first',
     items: [
       {
-        problem: '“Every vendor says their tool has AI now.”',
+        problem: 'Every vendor now sells AI',
         detail: 'Quotes and demos are hard to compare, and nobody explains the running costs.',
         fix: 'We compare your options side by side, with costs and trade-offs in plain English.',
       },
       {
-        problem: '“My staff use ChatGPT, but there’s no plan.”',
+        problem: 'Staff use AI tools with no plan',
         detail: 'Some of it helps, some of it shouldn’t touch customer information.',
         fix: 'We write simple guidelines and show your team where AI is genuinely useful.',
       },
       {
-        problem: '“I don’t want to pay for something we won’t use.”',
+        problem: 'Software that never gets used',
         detail: 'A failed software project costs money and your team’s patience.',
         fix: 'We start with one small, measurable step instead of a big rollout.',
       },
@@ -527,13 +527,13 @@ export const AI_CONSULTING_PAGE = {
         id: 'team-session',
         title: 'Team working session',
         text: 'A practical session for your staff on using AI tools well in everyday work, with simple rules for customer information and when to ask a person.',
-        meta: 'For your team · Practical, not theory',
+        meta: 'For your team · Everyday examples',
       },
     ],
   },
   deliverable: {
     label: 'What you walk away with',
-    title: 'A short document you can act on, not a slide deck',
+    title: 'A short written plan you can act on',
     intro:
       'You keep the written review whether or not you hire us to build anything. It’s written so you could hand it to any developer or vendor.',
     outline: {
@@ -624,7 +624,7 @@ export const AI_CONSULTING_PAGE = {
     title: 'Is AI consulting right for you?',
     fit: [
       'You run a service business with a small team and no IT department',
-      'You’re getting pitched AI tools and want a neutral opinion',
+      'You’re being pitched AI tools and want a second opinion before you buy',
       'You want a plan you can carry out with us, another provider or in-house',
       'You’re willing to share how your business really runs today',
     ],
@@ -632,16 +632,6 @@ export const AI_CONSULTING_PAGE = {
       'You need an enterprise AI strategy or a large data science program',
       'You want legal, HIPAA or compliance sign-off (we flag issues; your advisers decide)',
       'You already know exactly what to build; go straight to AI automation',
-    ],
-  },
-  data: {
-    label: 'Your information',
-    title: 'How we handle what you share',
-    items: [
-      'We ask for examples and descriptions first, not customer records.',
-      'If we need access to a tool, we use the least access that answers the question.',
-      'Anything you share stays private and is used only for your review.',
-      'Our notes on data and privacy are practical guidance, not legal advice.',
     ],
   },
   faq: [
@@ -678,11 +668,11 @@ export const AI_CONSULTING_PAGE = {
     {
       question: 'How long does it take, and what does it cost?',
       answer:
-        'It depends on which engagement you choose and the size of your business. Scope, timeline and a fixed fee are agreed in writing before we start.',
+        'It depends on which engagement you choose and the size of your business. Scope, timeline and price are agreed in writing before we start.',
     },
   ] satisfies FaqItem[],
   cta: {
     title: 'Bring your AI question to a 20-minute call',
-    text: 'Tell us what you’re considering. We’ll tell you honestly whether you need consulting, a build or neither.',
+    text: 'Tell us what you’re considering. We’ll tell you whether you need consulting, a build or neither.',
   },
 };

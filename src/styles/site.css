@@ -150,6 +150,11 @@
   border-block-start: 1px solid var(--n-line);
 }
 
+.site .band-dark :focus-visible,
+.site footer :focus-visible {
+  outline-color: var(--n-on-dark-accent);
+}
+
 /* Small uppercase label in mono, used for section labels and row numbers. */
 .label {
   font-family: var(--n-mono);

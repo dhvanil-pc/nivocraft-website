@@ -10,11 +10,11 @@ export const ABOUT_PAGE = {
   intro: {
     label: 'About NivoCraft',
     title: 'A small studio where you talk to the person doing the work',
-    lede: 'NivoCraft builds AI automation and websites, and gives practical AI advice, for service businesses in the United States. It was started in 2026 by Dhvanil Patel, who plans, builds and supports every project.',
+    lede: 'NivoCraft builds AI automation and websites, and gives practical AI advice, for service businesses in the United States. It was started in 2026 by Dhvanil Patel and is run by him alone: he plans, builds and supports every project.',
   },
   facts: [
     { term: 'Founded', value: '2026' },
-    { term: 'Led by', value: 'Dhvanil Patel, founder' },
+    { term: 'Team', value: 'One person: Dhvanil Patel, founder' },
     { term: 'Serves', value: 'U.S. service businesses' },
     { term: 'Services', value: 'AI automation, websites, AI consulting' },
   ],
@@ -62,7 +62,7 @@ export const ABOUT_PAGE = {
     ],
   },
   cta: {
-    title: 'Twenty minutes, one honest answer',
+    title: 'Twenty minutes, one straight answer',
     text: 'Tell us about your business. If we can help, we’ll explain how. If we can’t, we’ll say that too.',
   },
 };
