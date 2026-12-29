@@ -3,7 +3,7 @@ import { type ContactServiceId } from '@/lib/contact/schema';
 
 export const CONTACT = {
   seo: {
-    title: 'Contact Us',
+    title: 'Contact NivoCraft or Book a Discovery Call',
     description:
       'Contact NivoCraft about AI automation, a website or AI consulting, or book a free 20-minute discovery call. You’ll hear back from the founder directly.',
   } satisfies SeoMeta,

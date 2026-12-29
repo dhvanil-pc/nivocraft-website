@@ -4,7 +4,7 @@ import { type FaqItem, type SeoMeta } from '@/types/content';
 /** Industries hub and HVAC page copy. The Med Spas page has its own frozen content file. */
 export const INDUSTRIES_HUB = {
   seo: {
-    title: 'Industries: AI Automation & Websites for Med Spas and HVAC',
+    title: 'AI Automation & Websites for Med Spas and HVAC',
     description:
       'NivoCraft builds AI automation and websites for med spas and HVAC companies, written around how each business takes inquiries, books work and follows up.',
   } satisfies SeoMeta,
@@ -42,7 +42,7 @@ export const HVAC_PAGE = {
   seo: {
     title: 'AI Automation & Websites for HVAC Companies',
     description:
-      'Missed-call text back, after-hours request capture, estimate follow-up, maintenance reminders and fast websites for U.S. HVAC companies. Built around your dispatch rules.',
+      'Missed-call text back, after-hours request capture, estimate follow-up, maintenance reminders and fast websites for U.S. HVAC companies.',
     openGraph: {
       title: 'AI Automation & Websites for HVAC Companies | NivoCraft',
       description: 'Capture service requests while your techs are on the job.',

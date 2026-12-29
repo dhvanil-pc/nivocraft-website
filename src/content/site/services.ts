@@ -12,9 +12,9 @@ import { type FaqItem, type SeoMeta } from '@/types/content';
 
 export const SERVICES_HUB = {
   seo: {
-    title: 'AI Automation, Website Development & AI Consulting Services',
+    title: 'Services: AI Automation, Websites & Consulting',
     description:
-      'Compare NivoCraft’s three services for U.S. service businesses: AI automation, website development and AI consulting. See what each includes and where to start.',
+      'Compare NivoCraft’s services for U.S. service businesses: AI automation, website development and AI consulting. See what each includes and where to start.',
   } satisfies SeoMeta,
   intro: {
     label: 'Services',
@@ -134,7 +134,7 @@ export const AI_AUTOMATION_PAGE = {
   seo: {
     title: 'AI Automation Services for Small Businesses',
     description:
-      'AI automation for U.S. service businesses: missed-call text back, AI receptionists, booking, lead follow-up and CRM workflows, built around your tools and approved by you.',
+      'AI automation for U.S. service businesses: missed-call text back, AI receptionists, booking, lead follow-up and CRM workflows, built around your tools.',
     openGraph: {
       title: 'AI Automation Services for Small Businesses | NivoCraft',
       description:
@@ -301,9 +301,9 @@ export const AI_AUTOMATION_PAGE = {
 
 export const WEBSITE_PAGE = {
   seo: {
-    title: 'Website Development Services for Small Businesses',
+    title: 'Website Development for Small Businesses',
     description:
-      'Custom website development for U.S. service businesses: fast, mobile-friendly sites, redesigns and landing pages built to bring in calls, bookings and quote requests.',
+      'Custom website development for U.S. service businesses: fast, mobile-friendly sites, redesigns and landing pages that bring in calls, bookings and quotes.',
     openGraph: {
       title: 'Website Development for Small Businesses | NivoCraft',
       description:

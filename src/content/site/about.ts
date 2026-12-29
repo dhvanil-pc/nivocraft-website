@@ -3,9 +3,9 @@ import { type SeoMeta } from '@/types/content';
 /** Verified facts only: founded 2026, founder-led, no team size, office, awards or client counts. */
 export const ABOUT_PAGE = {
   seo: {
-    title: 'About NivoCraft: A Founder-Led AI Automation & Web Studio',
+    title: 'About NivoCraft: Founder-Led AI & Web Studio',
     description:
-      'NivoCraft is a founder-led studio, started in 2026, that builds AI automation and websites and gives practical AI advice to U.S. service businesses. Meet Dhvanil Patel.',
+      'NivoCraft is a founder-led studio, started in 2026, building AI automation and websites and giving AI advice to U.S. service businesses. Meet Dhvanil Patel.',
   } satisfies SeoMeta,
   intro: {
     label: 'About NivoCraft',

@@ -7,7 +7,7 @@ import { type SeoMeta } from '@/types/content';
  */
 export const HOME = {
   seo: {
-    title: 'AI Automation, Websites & AI Consulting for Service Businesses',
+    title: 'AI Automation, Websites & AI Consulting',
     description:
       'NivoCraft builds AI automation and fast websites, and gives practical AI advice, for U.S. service businesses such as med spas and HVAC companies.',
     openGraph: {
