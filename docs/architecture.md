@@ -22,7 +22,7 @@ src/types       content and SEO types
 
 Since the December 30, 2026 redesign there are two page shells:
 
-- `SiteFrame` (`src/components/site/`): every page except Med Spas. Scoped design system in `src/styles/site.css`, server-rendered header with CSS-only menus, a small client `MobileMenu`, footer, and shared blocks in `blocks.tsx`. `art.tsx` holds the drawings, `visuals.ts` maps each service and industry to its color and drawing, and `WorkCards.tsx` lists the case studies. Copy lives in `src/content/site/`.
+- `SiteFrame` (`src/components/site/`): every page except Med Spas. Scoped design system in `src/styles/site.css`, server-rendered header with CSS-only menus, a small client `MobileMenu`, footer, and shared blocks in `blocks.tsx`. Copy lives in `src/content/site/`.
 - `PageFrame` (`src/components/layout/`): only `/industries/med-spas/`, which is frozen. It keeps the original header, footer, sections and `PRIMARY_CTA` ("Book a Free Strategy Call"). Do not restyle the components it uses.
 
 | Route                                                                                | Composed in                     | Content                                     |
