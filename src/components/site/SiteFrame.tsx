@@ -1,4 +1,4 @@
-import { Familjen_Grotesk } from 'next/font/google';
+import { Newsreader } from 'next/font/google';
 import { type ReactNode } from 'react';
 
 import { SiteFooter } from './SiteFooter';
@@ -6,12 +6,12 @@ import { SiteHeader } from './SiteHeader';
 
 import '@/styles/site.css';
 
-/** Display face for headings: a grotesque with some character, close in weight to the wordmark. */
-const familjen = Familjen_Grotesk({
+/** Display serif for headings. One weight keeps the download small. */
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['700'],
+  weight: ['500'],
   display: 'swap',
-  variable: '--font-familjen',
+  variable: '--font-newsreader',
 });
 
 /**
@@ -20,7 +20,7 @@ const familjen = Familjen_Grotesk({
  */
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
-    <div className={`site ${familjen.variable}`}>
+    <div className={`site ${newsreader.variable}`}>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         {children}

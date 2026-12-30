@@ -16,14 +16,14 @@ import styles from './SiteHeader.module.css';
  */
 export function SiteHeader() {
   return (
-    <header className={`tone-ink ${styles.header}`}>
+    <header className={styles.header}>
       <div className={`wrap ${styles.inner}`}>
         <Link href={ROUTES.home} className={styles.brand} aria-label="NivoCraft home">
           <Image
-            src={BRAND.logoHorizontalDark.src}
+            src={BRAND.logoHorizontalLight.src}
             alt=""
-            width={BRAND.logoHorizontalDark.width}
-            height={BRAND.logoHorizontalDark.height}
+            width={BRAND.logoHorizontalLight.width}
+            height={BRAND.logoHorizontalLight.height}
             sizes="160px"
             className={styles.logo}
             priority
@@ -54,7 +54,7 @@ export function SiteHeader() {
                   )}
                 </Link>
                 {item.children && (
-                  <div className={`tone-white ${styles.panel}`}>
+                  <div className={styles.panel}>
                     <ul>
                       {item.children.map((child) => (
                         <li key={child.href}>

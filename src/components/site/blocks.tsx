@@ -8,10 +8,8 @@ import { type BreadcrumbItem, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo/json
 import { cx } from '@/lib/utils/cx';
 import { type FaqItem } from '@/types/content';
 
-import { CornerRibbon, HERO_TOKENS, HeroRibbon, PortraitRibbon } from './art';
-import { BookCall, TextLink } from './Button';
+import { ArrowLink, BookCall } from './Button';
 import styles from './blocks.module.css';
-import { type Tone, VISUALS } from './visuals';
 
 /* ------------------------------------------------------------------ */
 /* Breadcrumbs                                                         */
@@ -44,25 +42,25 @@ export function Crumbs({ items }: { items: BreadcrumbItem[] }) {
 
 export interface PageIntroProps {
   crumbs?: BreadcrumbItem[];
+  label: string;
   title: ReactNode;
   lede: ReactNode;
-  tone?: Tone;
   /** Defaults to the discovery call button. Pass null for none. */
   actions?: ReactNode;
-  /** Right-hand column on wide screens. Without one, a cropped ribbon fills the corner. */
+  /** Right-hand column on wide screens. */
   aside?: ReactNode;
 }
 
-export function PageIntro({ crumbs, title, lede, tone = 'ink', actions, aside }: PageIntroProps) {
+export function PageIntro({ crumbs, label, title, lede, actions, aside }: PageIntroProps) {
   return (
     <section
-      className={cx(`tone-${tone}`, styles.intro, Boolean(aside) && styles.introSplit)}
+      className={cx(styles.intro, Boolean(aside) && styles.introSplit)}
       aria-labelledby="page-title"
     >
-      {!aside && <CornerRibbon className={styles.introRibbon} />}
       <div className={cx('wrap', styles.introGrid)}>
         <div className={styles.introMain}>
           {crumbs && <Crumbs items={crumbs} />}
+          <p className="label">{label}</p>
           <h1 id="page-title" className={styles.introTitle}>
             {title}
           </h1>
@@ -80,64 +78,15 @@ export function PageIntro({ crumbs, title, lede, tone = 'ink', actions, aside }:
 }
 
 /* ------------------------------------------------------------------ */
-/* Home hero: headline, then one inquiry carried along the ribbon      */
-/* ------------------------------------------------------------------ */
-
-export function HomeHero({
-  title,
-  lede,
-  actions,
-  workflow,
-}: {
-  title: string;
-  lede: ReactNode;
-  actions: ReactNode;
-  workflow: { title: string; steps: WorkflowStep[]; note: string };
-}) {
-  return (
-    <section className={cx('tone-ink', styles.hero)} aria-labelledby="page-title">
-      <div className={cx('wrap', styles.heroHead)}>
-        <h1 id="page-title">{title}</h1>
-        <div className={styles.heroSide}>
-          <div className="lede">{lede}</div>
-          {actions}
-        </div>
-      </div>
-      <figure className={styles.heroFlow}>
-        <HeroRibbon className={styles.heroRibbon} />
-        <ol className={styles.heroSteps}>
-          {workflow.steps.map((step, index) => {
-            const { Icon, fill } = HERO_TOKENS[index % HERO_TOKENS.length]!;
-            return (
-              <li key={step.title}>
-                <span className={styles.heroToken} style={{ background: fill }} aria-hidden="true">
-                  <Icon size={22} strokeWidth={2.25} />
-                </span>
-                <span className={styles.heroTime}>{step.time}</span>
-                <span className={styles.heroStepTitle}>{step.title}</span>
-                <span className={styles.heroDetail}>{step.detail}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <figcaption className={cx('wrap', styles.heroNote)}>
-          Example: {workflow.title.charAt(0).toLowerCase() + workflow.title.slice(1)}.{' '}
-          {workflow.note}
-        </figcaption>
-      </figure>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Section and heading                                                 */
 /* ------------------------------------------------------------------ */
 
 export interface SectionProps {
   id?: string;
+  label?: string;
   title: ReactNode;
   intro?: ReactNode;
-  tone?: Tone;
+  tone?: 'plain' | 'alt' | 'white' | 'dark';
   /** Heading on the left, content on the right (wide screens). */
   split?: boolean;
   children?: ReactNode;
@@ -147,122 +96,77 @@ export interface SectionProps {
 
 export function Section({
   id,
+  label,
   title,
   intro,
-  tone = 'white',
+  tone = 'plain',
   split,
   children,
   headExtra,
 }: SectionProps) {
   const headingId = id ? `${id}-title` : undefined;
   return (
-    <section id={id} aria-labelledby={headingId} className={cx('band', `tone-${tone}`)}>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cx(
+        'band',
+        tone === 'alt' && 'band-alt',
+        tone === 'white' && 'band-white',
+        tone === 'dark' && 'band-dark',
+      )}
+    >
       <div className={cx('wrap', split && styles.split)}>
         <header className={cx(styles.head, split && styles.headSticky)}>
+          {label && <p className="label">{label}</p>}
           <h2 id={headingId}>{title}</h2>
-          {intro && <div className="lede">{intro}</div>}
+          {intro && <div className={cx('lede', styles.headIntro)}>{intro}</div>}
           {headExtra}
         </header>
-        {children && <div className={styles.body}>{children}</div>}
+        {children && <div className={cx(styles.body, split && styles.bodySplit)}>{children}</div>}
       </div>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Service panels: one color world per service, stacking on scroll     */
+/* Numbered rows: the main way to list services and offerings          */
 /* ------------------------------------------------------------------ */
 
-export interface ServicePanelItem {
-  title: string;
-  text: string;
-  points?: string[];
-  link: { label: string; href: string };
-}
-
-export function ServicePanels({ items }: { items: ServicePanelItem[] }) {
-  return (
-    <ul className={styles.panels}>
-      {items.map((item) => {
-        const { tone, Art } = VISUALS[item.link.href]!;
-        return (
-          <li key={item.title} className={cx(`tone-${tone}`, styles.panel)}>
-            <div className={styles.panelText}>
-              <h3 className={styles.panelTitle}>{item.title}</h3>
-              <p>{item.text}</p>
-              {item.points && <TickList items={item.points} columns />}
-              <TextLink href={item.link.href}>{item.link.label}</TextLink>
-            </div>
-            <Art className={styles.panelArt} />
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Offerings: large rows with room to read                             */
-/* ------------------------------------------------------------------ */
-
-export interface OfferItem {
+export interface RowItem {
   id?: string;
   title: string;
   text: ReactNode;
-  /** Short facts, separated by a middle dot, shown as chips. */
+  points?: string[];
+  /** Small mono line, such as "Typical first project". */
   meta?: string;
   link?: { label: string; href: string };
 }
 
-export function OfferRows({ items, compact }: { items: OfferItem[]; compact?: boolean }) {
+export function NumberedRows({ items, compact }: { items: RowItem[]; compact?: boolean }) {
   return (
-    <ul className={cx(styles.offers, compact && styles.offersCompact)}>
-      {items.map((item) => (
-        <li key={item.title} id={item.id} className={styles.offer}>
-          <h3 className={styles.offerTitle}>{item.title}</h3>
-          <div className={styles.offerBody}>
-            <div>{item.text}</div>
-            <OfferFoot item={item} />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Four or fewer choices a visitor picks between, as solid tiles of uneven width. */
-export function OfferTiles({ items, tones }: { items: OfferItem[]; tones: Tone[] }) {
-  return (
-    <ul className={styles.tiles}>
+    <ol className={cx(styles.rows, compact && styles.rowsCompact)}>
       {items.map((item, index) => (
-        <li
-          key={item.title}
-          id={item.id}
-          className={cx(`tone-${tones[index % tones.length]}`, styles.tile)}
-        >
-          <h3 className={styles.tileTitle}>{item.title}</h3>
-          <div className={styles.offerBody}>
-            <div>{item.text}</div>
-            <OfferFoot item={item} />
+        <li key={item.title} id={item.id} className={styles.row}>
+          <span className={styles.rowNumber} aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3 className={styles.rowTitle}>{item.title}</h3>
+          <div className={styles.rowBody}>
+            <div className={styles.rowText}>{item.text}</div>
+            {item.points && (
+              <ul className={styles.ticks}>
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            )}
+            {item.meta && <p className={styles.rowMeta}>{item.meta}</p>}
+            {item.link && <ArrowLink href={item.link.href}>{item.link.label}</ArrowLink>}
           </div>
         </li>
       ))}
-    </ul>
-  );
-}
-
-function OfferFoot({ item }: { item: OfferItem }) {
-  return (
-    <>
-      {item.meta && (
-        <ul className={styles.chips}>
-          {item.meta.split(' · ').map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
-      )}
-      {item.link && <TextLink href={item.link.href}>{item.link.label}</TextLink>}
-    </>
+    </ol>
   );
 }
 
@@ -270,13 +174,11 @@ function OfferFoot({ item }: { item: OfferItem }) {
 /* Problem and fix pairs                                               */
 /* ------------------------------------------------------------------ */
 
-export interface ProblemItem {
-  problem: string;
-  detail: string;
-  fix: ReactNode;
-}
-
-export function ProblemList({ items }: { items: ProblemItem[] }) {
+export function ProblemList({
+  items,
+}: {
+  items: { problem: string; detail: string; fix: ReactNode }[];
+}) {
   return (
     <dl className={styles.problems}>
       {items.map((item) => (
@@ -285,24 +187,10 @@ export function ProblemList({ items }: { items: ProblemItem[] }) {
             <span className={styles.problemTitle}>{item.problem}</span>
             <span className={styles.problemDetail}>{item.detail}</span>
           </dt>
-          <dd>{item.fix}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** The same pairs as a message thread: the owner's problem on the left, our answer on the right. */
-export function ProblemThread({ items }: { items: ProblemItem[] }) {
-  return (
-    <dl className={styles.thread}>
-      {items.map((item) => (
-        <div key={item.problem} className={styles.exchange}>
-          <dt className={styles.bubbleIn}>
-            <span className={styles.problemTitle}>{item.problem}</span>
-            <span className={styles.problemDetail}>{item.detail}</span>
-          </dt>
-          <dd className={styles.bubbleOut}>{item.fix}</dd>
+          <dd>
+            <span className={cx('label', styles.problemLabel)}>What we do</span>
+            {item.fix}
+          </dd>
         </div>
       ))}
     </dl>
@@ -316,10 +204,13 @@ export function ProblemThread({ items }: { items: ProblemItem[] }) {
 export function Steps({ steps }: { steps: { title: string; text: string; meta?: string }[] }) {
   return (
     <ol className={styles.steps}>
-      {steps.map((step) => (
+      {steps.map((step, index) => (
         <li key={step.title} className={styles.step}>
+          <p className={styles.stepNumber}>
+            <span className="label">Step {index + 1}</span>
+            {step.meta && <span className={styles.stepMeta}>{step.meta}</span>}
+          </p>
           <h3>{step.title}</h3>
-          {step.meta && <p className={styles.stepMeta}>{step.meta}</p>}
           <p className={styles.stepText}>{step.text}</p>
         </li>
       ))}
@@ -356,20 +247,25 @@ export function FaqList({ items }: { items: FaqItem[] }) {
 export function CtaBand({
   title,
   text,
-  tone = 'sun',
+  secondary,
 }: {
   title: string;
   text: string;
-  /** Pages that open in yellow close in another color. */
-  tone?: Tone;
+  secondary?: ReactNode;
 }) {
   return (
-    <section className={cx(`tone-${tone}`, styles.cta)} aria-labelledby="cta-title">
-      <CornerRibbon className={styles.ctaRibbon} />
-      <div className={cx('wrap', styles.ctaInner)}>
-        <h2 id="cta-title">{title}</h2>
-        <p className="lede">{text}</p>
-        <BookCall />
+    <section className="band band-dark" aria-labelledby="cta-title">
+      <div className={cx('wrap', styles.cta)}>
+        <div>
+          <h2 id="cta-title" className={styles.ctaTitle}>
+            {title}
+          </h2>
+          <p className="lede">{text}</p>
+        </div>
+        <div className={styles.ctaActions}>
+          <BookCall variant="light" />
+          {secondary}
+        </div>
       </div>
     </section>
   );
@@ -381,8 +277,7 @@ export function CtaBand({
 
 export interface CompareTableProps {
   caption: string;
-  /** A column without a link (the page you are on) names its tone itself. */
-  columns: { label: string; href?: string; tone?: Tone }[];
+  columns: { label: string; href?: string }[];
   rows: { label: string; cells: string[] }[];
 }
 
@@ -395,11 +290,7 @@ export function CompareTable({ caption, columns, rows }: CompareTableProps) {
           <tr>
             <td />
             {columns.map((column) => (
-              <th
-                key={column.label}
-                scope="col"
-                className={`tone-${column.tone ?? VISUALS[column.href ?? '']?.tone ?? 'white'}`}
-              >
+              <th key={column.label} scope="col">
                 {column.href ? <Link href={column.href}>{column.label}</Link> : column.label}
               </th>
             ))}
@@ -468,10 +359,11 @@ export function WorkflowExample({
   note: string;
 }) {
   return (
-    <figure className={cx('tone-ink', styles.flow)}>
-      <p className={styles.flowTitle}>
-        <span className={styles.flowKind}>Example workflow</span> {title}
-      </p>
+    <figure className={styles.flow}>
+      <div className={styles.flowHead}>
+        <span className="label">Example workflow</span>
+        <span className={styles.flowTitle}>{title}</span>
+      </div>
       <ol className={styles.flowSteps}>
         {steps.map((step) => (
           <li key={step.title}>
@@ -500,8 +392,9 @@ export function DocumentOutline({
   note: string;
 }) {
   return (
-    <figure className={cx('tone-white', styles.doc)}>
+    <figure className={styles.doc}>
       <div className={styles.docPage}>
+        <p className="label">Sample outline</p>
         <p className={styles.docTitle}>{title}</p>
         <ol className={styles.docList}>
           {sections.map((section) => (
@@ -518,36 +411,31 @@ export function DocumentOutline({
 }
 
 /* ------------------------------------------------------------------ */
-/* Link tiles: services and industries, each in its own color          */
+/* Index of links (services, industries, case studies)                 */
 /* ------------------------------------------------------------------ */
 
-export interface LinkTileItem {
+export interface IndexItem {
   title: string;
   href: string;
   text: string;
   meta?: string;
 }
 
-export function LinkTiles({ items }: { items: LinkTileItem[] }) {
+export function LinkIndex({ items }: { items: IndexItem[] }) {
   return (
-    <ul className={cx(styles.linkTiles, items.length === 3 && styles.linkTilesThree)}>
-      {items.map((item) => {
-        const { tone, Art } = VISUALS[item.href]!;
-        return (
-          <li key={item.href} className={cx(`tone-${tone}`, styles.linkTile)}>
-            <Art className={styles.linkTileArt} />
-            <div className={styles.linkTileText}>
-              <h3 className={styles.tileTitle}>
-                <Link href={item.href} className={styles.cover}>
-                  {item.title}
-                </Link>
-              </h3>
-              <p>{item.text}</p>
-              {item.meta && <p className={styles.linkTileMeta}>{item.meta}</p>}
-            </div>
-          </li>
-        );
-      })}
+    <ul className={styles.index}>
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link href={item.href} className={styles.indexLink}>
+            <span className={styles.indexTitle}>{item.title}</span>
+            <span className={styles.indexText}>{item.text}</span>
+            {item.meta && <span className={cx('label', styles.indexMeta)}>{item.meta}</span>}
+            <span className={styles.indexArrow} aria-hidden="true">
+              →
+            </span>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -561,7 +449,7 @@ export function Facts({ items }: { items: { term: string; value: string }[] }) {
     <dl className={styles.facts}>
       {items.map((item) => (
         <div key={item.term}>
-          <dt>{item.term}</dt>
+          <dt className="label">{item.term}</dt>
           <dd>{item.value}</dd>
         </div>
       ))}
@@ -573,53 +461,34 @@ export function Facts({ items }: { items: { term: string; value: string }[] }) {
 /* Founder note                                                        */
 /* ------------------------------------------------------------------ */
 
-interface PortraitPhoto {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
 export interface FounderNoteProps {
-  /** Left out where the page has already shown the portrait. */
-  photo?: PortraitPhoto;
+  photo: { src: string; alt: string; width: number; height: number };
   name: string;
   role: string;
   paragraphs: string[];
   link?: { label: string; href: string };
 }
 
-/** The founder's portrait in front of the ribbon. */
-export function Portrait({ photo, priority }: { photo: PortraitPhoto; priority?: boolean }) {
+export function FounderNote({ photo, name, role, paragraphs, link }: FounderNoteProps) {
   return (
-    <div className={styles.portrait}>
-      <PortraitRibbon className={styles.portraitRibbon} />
+    <div className={styles.founder}>
       <Image
         src={photo.src}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
-        sizes="(min-width: 64rem) 420px, 320px"
+        sizes="(min-width: 48rem) 240px, 160px"
         className={styles.founderPhoto}
-        priority={priority}
       />
-    </div>
-  );
-}
-
-export function FounderNote({ photo, name, role, paragraphs, link }: FounderNoteProps) {
-  return (
-    <div className={cx(photo && styles.founder)}>
-      {photo && <Portrait photo={photo} />}
       <div className={styles.founderText}>
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
         <p className={styles.founderSign}>
           <span className={styles.founderName}>{name}</span>
-          <span>{role}</span>
+          <span className="muted">{role}</span>
         </p>
-        {link && <TextLink href={link.href}>{link.label}</TextLink>}
+        {link && <ArrowLink href={link.href}>{link.label}</ArrowLink>}
       </div>
     </div>
   );
@@ -651,7 +520,7 @@ export function ToolGroups({
       <dl className={styles.tools}>
         {groups.map((group) => (
           <div key={group.title}>
-            <dt>{group.title}</dt>
+            <dt className="label">{group.title}</dt>
             <dd>{group.tools.join(' · ')}</dd>
           </div>
         ))}

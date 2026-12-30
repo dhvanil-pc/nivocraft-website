@@ -4,7 +4,7 @@ import {
   DocumentOutline,
   FaqList,
   FitList,
-  OfferTiles,
+  NumberedRows,
   PageIntro,
   ProblemList,
   Section,
@@ -25,8 +25,8 @@ export const metadata = createMetadata({ ...PAGE.seo, path, card: 'ai-consulting
 
 /**
  * AI Consulting. Its own layout on purpose: questions first, then engagements, the written
- * deliverable and a comparison with the build services. The four offers were
- * confirmed by the owner on December 30, 2026; prices are agreed in writing, never shown here.
+ * deliverable and a comparison with the build services. Scope is modest and not yet confirmed by
+ * the owner, so it carries no prices or promised results.
  */
 export default function AiConsultingPage() {
   const { intro, questions, familiar, engagements, deliverable, process, compare, fit, faq, cta } =
@@ -52,9 +52,8 @@ export default function AiConsultingPage() {
           { name: 'AI Consulting', path },
         ]}
         {...intro}
-        tone="sun"
         aside={
-          <div className={`tone-ink ${styles.questions}`}>
+          <div className={styles.questions}>
             <h2 className={styles.questionsTitle}>{questions.title}</h2>
             <ol className={styles.questionList}>
               {questions.items.map((question) => (
@@ -64,34 +63,40 @@ export default function AiConsultingPage() {
           </div>
         }
       />
-      <Section id="sound-familiar" title={familiar.title} split>
+      <Section id="sound-familiar" label={familiar.label} title={familiar.title} tone="white" split>
         <ProblemList items={familiar.items} />
       </Section>
-      <Section id="engagements" title={engagements.title} intro={engagements.intro} tone="mist">
-        <OfferTiles items={engagements.items} tones={['blue', 'mint', 'coral', 'sky']} />
+      <Section
+        id="engagements"
+        label={engagements.label}
+        title={engagements.title}
+        intro={engagements.intro}
+      >
+        <NumberedRows items={engagements.items} />
       </Section>
       <Section
         id="deliverable"
+        label={deliverable.label}
         title={deliverable.title}
         intro={deliverable.intro}
-        tone="blue"
+        tone="alt"
         split
       >
         <DocumentOutline {...deliverable.outline} />
       </Section>
-      <Section id="process" title={process.title}>
+      <Section id="process" label={process.label} title={process.title}>
         <Steps steps={process.steps} />
       </Section>
-      <Section id="compare" title={compare.title} tone="mist">
+      <Section id="compare" label={compare.label} title={compare.title} tone="white">
         <CompareTable caption={compare.caption} columns={compare.columns} rows={compare.rows} />
       </Section>
-      <Section id="fit" title={fit.title}>
+      <Section id="fit" label={fit.label} title={fit.title}>
         <FitList fit={fit.fit} notFit={fit.notFit} />
       </Section>
-      <Section id="faq" title="AI consulting questions" split>
+      <Section id="faq" label="Questions" title="AI consulting questions" split>
         <FaqList items={faq} />
       </Section>
-      <CtaBand title={cta.title} text={cta.text} tone="mint" />
+      <CtaBand title={cta.title} text={cta.text} />
     </SiteFrame>
   );
 }

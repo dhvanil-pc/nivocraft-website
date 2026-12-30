@@ -9,6 +9,7 @@ export const INDUSTRIES_HUB = {
       'NivoCraft builds AI automation and websites for med spas and HVAC companies, written around how each business takes inquiries, books work and follows up.',
   } satisfies SeoMeta,
   intro: {
+    label: 'Industries',
     title: 'Built for med spas and HVAC companies first',
     lede: 'A med spa and an HVAC company both lose customers to slow replies, but for different reasons and through different software. We start with two industries so our examples, wording and integrations fit yours.',
   },
@@ -27,6 +28,7 @@ export const INDUSTRIES_HUB = {
     },
   ],
   other: {
+    label: 'Other businesses',
     title: 'Not on the list?',
     text: 'If your business depends on calls, inquiries or appointments, such as a dental or physical therapy practice, a home services company or a local professional firm, much of the same work applies. Tell us how you work on a discovery call and we’ll tell you whether we’re a fit.',
   },
@@ -47,6 +49,7 @@ export const HVAC_PAGE = {
     },
   } satisfies SeoMeta,
   intro: {
+    label: 'For HVAC companies',
     title: 'AI automation and websites for HVAC companies',
     lede: 'When your techs are on jobs and the office line is busy, calls go to voicemail and homeowners call the next company. We set up text-back, request capture and follow-up that run on your rules, and websites that make it easy to book a visit.',
   },
@@ -77,6 +80,7 @@ export const HVAC_PAGE = {
     note: 'An illustration of a workflow we can build. Times, addresses and details are examples.',
   },
   problems: {
+    label: 'Where jobs slip away',
     title: 'Common gaps in an HVAC office',
     items: [
       {
@@ -102,6 +106,7 @@ export const HVAC_PAGE = {
     ],
   },
   services: {
+    label: 'What we set up',
     title: 'Automation and websites for HVAC',
     items: [
       {
@@ -128,6 +133,7 @@ export const HVAC_PAGE = {
     ],
   },
   safety: {
+    label: 'Safety rules first',
     title: 'Some requests should never wait for automation',
     intro:
       'We write these rules with you before anything goes live. Final wording and escalation contacts are yours to approve.',

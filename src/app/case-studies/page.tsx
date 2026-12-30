@@ -1,5 +1,5 @@
 import { CtaBand, PageIntro, Section } from '@/components/site/blocks';
-import { WorkCards } from '@/components/site/WorkCards';
+import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { ROUTES } from '@/config/routes';
 import { CASE_STUDIES_HUB as PAGE } from '@/content/site/case-studies';
@@ -11,14 +11,16 @@ export default function CaseStudiesPage() {
   return (
     <SiteFrame>
       <PageIntro crumbs={[{ name: 'Case Studies', path: ROUTES.caseStudies }]} {...PAGE.intro} />
-      <Section id="projects" title="All projects">
-        <WorkCards />
+      <Section id="projects" label="Projects" title="All projects">
+        <CaseStudyIndex />
       </Section>
-      <Section id="why" title={PAGE.note.title} tone="mist" split>
-        <div className="prose">
-          <p>{PAGE.note.text}</p>
-        </div>
-      </Section>
+      <Section
+        id="why"
+        label={PAGE.note.label}
+        title={PAGE.note.title}
+        tone="white"
+        intro={<p>{PAGE.note.text}</p>}
+      />
       <CtaBand title={PAGE.cta.title} text={PAGE.cta.text} />
     </SiteFrame>
   );

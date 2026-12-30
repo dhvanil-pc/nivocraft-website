@@ -17,6 +17,7 @@ export const SERVICES_HUB = {
       'Compare NivoCraft’s services for U.S. service businesses: AI automation, website development and AI consulting. See what each includes and where to start.',
   } satisfies SeoMeta,
   intro: {
+    label: 'Services',
     title: 'AI automation, websites and AI consulting for service businesses',
     lede: 'Pick the one that matches your problem today. If you’re not sure, the discovery call is where we work it out together.',
   },
@@ -41,6 +42,7 @@ export const SERVICES_HUB = {
     },
   ],
   compare: {
+    label: 'Side by side',
     title: 'Which one fits your situation',
     caption: 'Comparison of NivoCraft services',
     columns: [
@@ -84,6 +86,7 @@ export const SERVICES_HUB = {
     ],
   },
   together: {
+    label: 'How they connect',
     title: 'How the services work together',
     rows: [
       {
@@ -141,6 +144,7 @@ export const AI_AUTOMATION_PAGE = {
   serviceName: 'AI automation services',
   serviceType: 'AI automation and business process automation',
   intro: {
+    label: 'AI Automation',
     title: 'AI automation services for small businesses',
     lede: 'We build systems that answer new inquiries in minutes, offer open times, remind people of appointments, follow up with leads who go quiet and keep your records current. Your team handles the conversations that need a person.',
   },
@@ -171,6 +175,7 @@ export const AI_AUTOMATION_PAGE = {
     note: 'An illustration based on our Lumen Aesthetics demonstration, which uses a fictional clinic and fictional patients.',
   },
   offerings: {
+    label: 'What we automate',
     title: 'The jobs we take off your team’s plate',
     intro:
       'Each one can be built on its own. We suggest starting with the one that loses you the most customers.',
@@ -214,6 +219,7 @@ export const AI_AUTOMATION_PAGE = {
     ],
   },
   deliverables: {
+    label: 'What you get',
     title: 'Every automation project includes',
     items: [
       'A written workflow map before anything is built',
@@ -225,6 +231,7 @@ export const AI_AUTOMATION_PAGE = {
     ],
   },
   limits: {
+    label: 'Where automation is not the answer',
     title: 'What we won’t automate',
     items: [
       {
@@ -306,10 +313,12 @@ export const WEBSITE_PAGE = {
   serviceName: 'Website development services',
   serviceType: 'Website design and development',
   intro: {
+    label: 'Website Development',
     title: 'Website development for small service businesses',
     lede: 'We plan, write, design and build fast websites that explain what you do in plain words and make it easy to call, book or ask for a quote. You own the site, the domain and the code.',
   },
   included: {
+    label: 'In every build',
     title: 'What every website includes',
     intro: 'These aren’t add-ons. A site without them costs you customers.',
     items: [
@@ -324,6 +333,7 @@ export const WEBSITE_PAGE = {
     ],
   },
   offerings: {
+    label: 'What we build',
     title: 'Website services',
     items: [
       {
@@ -364,6 +374,7 @@ export const WEBSITE_PAGE = {
     ],
   },
   process: {
+    label: 'How a website project runs',
     title: 'Four steps, with your review at each one',
     steps: [
       {
@@ -389,6 +400,7 @@ export const WEBSITE_PAGE = {
     ],
   },
   stack: {
+    label: 'Under the hood',
     title: 'Built with widely used tools',
     groups: [
       { title: 'Framework', tools: ['Next.js', 'React', 'TypeScript'] },
@@ -453,6 +465,7 @@ export const AI_CONSULTING_PAGE = {
   serviceName: 'AI consulting services',
   serviceType: 'AI consulting and AI strategy',
   intro: {
+    label: 'AI Consulting',
     title: 'Know where AI fits in your business before you spend on it',
     lede: 'Practical AI consulting for small service businesses. We look at how your business actually runs, then tell you in writing where AI can save time or win customers, which tools are worth it, and what to leave alone.',
   },
@@ -467,6 +480,7 @@ export const AI_CONSULTING_PAGE = {
     ],
   },
   familiar: {
+    label: 'Sound familiar?',
     title: 'Reasons to get advice first',
     items: [
       {
@@ -487,6 +501,7 @@ export const AI_CONSULTING_PAGE = {
     ],
   },
   engagements: {
+    label: 'Ways to work together',
     title: 'Pick the smallest engagement that answers your question',
     intro: 'Each one has a fixed scope agreed in writing before it starts.',
     items: [
@@ -517,6 +532,7 @@ export const AI_CONSULTING_PAGE = {
     ],
   },
   deliverable: {
+    label: 'What you walk away with',
     title: 'A short written plan you can act on',
     intro:
       'You keep the written review whether or not you hire us to build anything. It’s written so you could hand it to any developer or vendor.',
@@ -546,6 +562,7 @@ export const AI_CONSULTING_PAGE = {
     },
   },
   process: {
+    label: 'How it works',
     title: 'Four steps from question to plan',
     steps: [
       {
@@ -571,10 +588,11 @@ export const AI_CONSULTING_PAGE = {
     ],
   },
   compare: {
+    label: 'Consulting or a build?',
     title: 'How consulting differs from our other services',
     caption: 'How AI consulting differs from AI automation and website development',
     columns: [
-      { label: 'AI Consulting', tone: 'sun' as const },
+      { label: 'AI Consulting' },
       { label: 'AI Automation', href: ROUTES.service('ai-automation') },
       { label: 'Website Development', href: ROUTES.service('website-development') },
     ],
@@ -602,6 +620,7 @@ export const AI_CONSULTING_PAGE = {
     ],
   },
   fit: {
+    label: 'Who it’s for',
     title: 'Is AI consulting right for you?',
     fit: [
       'You run a service business with a small team and no IT department',

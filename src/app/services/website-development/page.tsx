@@ -3,15 +3,14 @@ import Link from 'next/link';
 import {
   CtaBand,
   FaqList,
-  OfferRows,
+  NumberedRows,
   PageIntro,
   Section,
   Steps,
   TickList,
   ToolGroups,
 } from '@/components/site/blocks';
-import { WebsiteArt } from '@/components/site/art';
-import { WorkCards } from '@/components/site/WorkCards';
+import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
@@ -45,23 +44,29 @@ export default function WebsiteDevelopmentPage() {
           { name: 'Website Development', path },
         ]}
         {...intro}
-        tone="blue"
-        aside={<WebsiteArt />}
       />
-      <Section id="included" title={included.title} intro={included.intro} tone="mist" split>
+      <Section
+        id="included"
+        label={included.label}
+        title={included.title}
+        intro={included.intro}
+        tone="white"
+        split
+      >
         <TickList items={included.items} />
       </Section>
-      <Section id="what-we-build" title={offerings.title}>
-        <OfferRows items={offerings.items} />
+      <Section id="what-we-build" label={offerings.label} title={offerings.title}>
+        <NumberedRows items={offerings.items} />
       </Section>
-      <Section id="process" title={process.title} tone="sky">
+      <Section id="process" label={process.label} title={process.title} tone="alt">
         <Steps steps={process.steps} />
       </Section>
-      <Section id="stack" title={stack.title} split>
+      <Section id="stack" label={stack.label} title={stack.title} split>
         <ToolGroups groups={stack.groups} note={stack.note} />
       </Section>
       <Section
         id="work"
+        label="Our own site"
         title="See how we build"
         intro={
           <p>
@@ -70,11 +75,11 @@ export default function WebsiteDevelopmentPage() {
             <Link href={ROUTES.service('ai-automation')}>AI automation</Link>.
           </p>
         }
-        tone="ink"
+        tone="white"
       >
-        <WorkCards slugs={['nivocraft-website']} />
+        <CaseStudyIndex slugs={['nivocraft-website']} />
       </Section>
-      <Section id="faq" title="Website development questions" split>
+      <Section id="faq" label="Questions" title="Website development questions" tone="alt" split>
         <FaqList items={faq} />
       </Section>
       <CtaBand title={cta.title} text={cta.text} />

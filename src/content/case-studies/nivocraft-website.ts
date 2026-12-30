@@ -37,7 +37,7 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
     {
       title: 'A page for each question',
       description:
-        'A page for each service and industry, and a home page that sends people to the right one.',
+        'Two service pages, two industry pages and a home page that sends people to the right one.',
     },
     {
       title: 'A menu that explains itself',

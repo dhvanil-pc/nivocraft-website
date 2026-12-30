@@ -10,12 +10,12 @@
   min-inline-size: 2.75rem;
   justify-content: center;
   padding: 0.5rem 0.75rem;
-  border: 1.5px solid var(--fg-soft);
+  border: 1px solid var(--n-line-strong);
   border-radius: var(--n-radius);
   background: transparent;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--n-ink);
   touch-action: manipulation;
 }
 
@@ -72,7 +72,8 @@
   z-index: 49;
   overflow-y: auto;
   padding: 1rem var(--n-gutter) 2rem;
-  border-block-start: 1px solid var(--line);
+  background: var(--n-paper);
+  border-block-start: 1px solid var(--n-line);
 }
 
 .panel[hidden] {
@@ -86,18 +87,15 @@
 }
 
 .list > li {
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--n-line);
 }
 
 .top {
   display: block;
   padding-block: 0.875rem;
-  font-family: var(--n-display);
-  font-size: 1.875rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--fg);
+  font-family: var(--n-serif);
+  font-size: 1.5rem;
+  color: var(--n-ink);
   text-decoration: none;
 }
 
@@ -110,13 +108,13 @@
   min-block-size: 2.75rem;
   padding-block: 0.625rem;
   padding-inline-start: 1rem;
-  color: var(--fg-soft);
+  color: var(--n-ink-2);
   text-decoration: none;
 }
 
 .top:hover,
 .subLink:hover {
-  color: var(--n-mint);
+  color: var(--n-accent);
 }
 
 .cta {
@@ -125,22 +123,22 @@
   margin-block-start: 1.5rem;
   padding: 0.875rem 1rem;
   border-radius: var(--n-radius);
-  background: var(--btn);
-  color: var(--btn-fg);
+  background: var(--n-accent);
+  color: var(--n-white);
   font-weight: 600;
   text-decoration: none;
 }
 
 .cta:hover {
-  background: var(--btn-hover);
-  color: var(--btn-hover-fg);
+  background: var(--n-accent-hover);
+  color: var(--n-white);
 }
 
 .note {
   margin-block-start: 0.5rem;
   text-align: center;
   font-size: var(--n-small);
-  color: var(--fg-soft);
+  color: var(--n-muted);
 }
 
 @media (min-width: 64rem) {

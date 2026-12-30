@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  gap: 4rem;
+  gap: 3rem;
 }
 
 .formCol {
@@ -8,60 +8,61 @@
 }
 
 :global(.site) .title {
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
-  margin-block-end: 0.75rem;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  margin-block-end: 0.5rem;
 }
 
 .note {
-  margin-block-end: 2rem;
-  color: var(--fg-soft);
+  margin-block-end: 1.75rem;
+  font-size: var(--n-small);
+  color: var(--n-muted);
 }
 
 .side {
   display: grid;
-  gap: 2.5rem;
+  gap: 2rem;
   align-content: start;
 }
 
 .booking {
   display: grid;
-  gap: 1.25rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: var(--n-radius-lg);
-  scroll-margin-block-start: calc(var(--n-header-h) + 1.5rem);
-}
-
-:global(.site) .booking .title {
-  margin-block-end: 0;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--n-white);
+  border: 1px solid var(--n-line);
+  border-block-start: 3px solid var(--n-accent);
+  border-radius: var(--n-radius);
 }
 
 .block {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--n-line);
 }
 
 :global(.site) .block h2 {
-  font-size: var(--n-h3);
-  letter-spacing: -0.015em;
+  font-family: var(--n-mono);
+  font-size: var(--n-label);
+  letter-spacing: 0.06em;
 }
 
 .email {
   font-weight: 600;
-  font-size: 1.1875rem;
-  color: var(--accent);
+  font-size: 1.125rem;
   word-break: break-word;
 }
 
 .next {
   display: grid;
-  gap: 0.625rem;
+  gap: 0.5rem;
   padding-inline-start: 1.25rem;
-  color: var(--fg-soft);
+  color: var(--n-ink-2);
 }
 
 @media (min-width: 64rem) {
   .grid {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 5.5rem;
+    gap: 4rem;
   }
 }

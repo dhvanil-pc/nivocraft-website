@@ -8,8 +8,9 @@ export const ABOUT_PAGE = {
       'NivoCraft is a founder-led studio, started in 2026, building AI automation and websites and giving AI advice to U.S. service businesses. Meet Dhvanil Patel.',
   } satisfies SeoMeta,
   intro: {
+    label: 'About NivoCraft',
     title: 'A small studio where you talk to the person doing the work',
-    lede: 'NivoCraft builds AI automation and websites, and gives practical AI advice, for service businesses in the United States. It was started in 2026 by Dhvanil Patel and is a one-person studio: the founder plans, builds and supports every project.',
+    lede: 'NivoCraft builds AI automation and websites, and gives practical AI advice, for service businesses in the United States. It was started in 2026 by Dhvanil Patel and is run by him alone: he plans, builds and supports every project.',
   },
   facts: [
     { term: 'Founded', value: '2026' },
@@ -18,6 +19,7 @@ export const ABOUT_PAGE = {
     { term: 'Services', value: 'AI automation, websites, AI consulting' },
   ],
   story: {
+    label: 'Why NivoCraft exists',
     title: 'Small businesses deserve the systems big ones have',
     paragraphs: [
       'Larger companies have staff whose whole job is answering inquiries quickly, following up and keeping records clean. A med spa with two people at the front desk, or an HVAC company where the owner still answers the phone, usually doesn’t.',
@@ -26,6 +28,7 @@ export const ABOUT_PAGE = {
     ],
   },
   principles: {
+    label: 'How we work',
     title: 'Principles we hold ourselves to',
     items: [
       {
@@ -51,6 +54,7 @@ export const ABOUT_PAGE = {
     ],
   },
   founder: {
+    label: 'The founder',
     title: 'Meet Dhvanil',
     paragraphs: [
       'I started NivoCraft to build the kind of systems I wish every small business had: websites that explain clearly what you do, and automations that make sure no inquiry gets forgotten.',

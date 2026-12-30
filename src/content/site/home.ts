@@ -18,9 +18,10 @@ export const HOME = {
   } satisfies SeoMeta,
 
   hero: {
+    label: 'For U.S. service businesses',
     title: 'AI automation and websites that answer, book and follow up for you.',
     lede: 'NivoCraft is a founder-led studio. We build the website your customers find, the automations that reply and book when your team is busy, and we give straight advice on where AI is worth paying for.',
-    audience: 'For U.S. service businesses, starting with med spas and HVAC companies.',
+    audience: 'Working with med spas and HVAC companies first.',
   },
 
   heroWorkflow: {
@@ -51,6 +52,7 @@ export const HOME = {
   },
 
   services: {
+    label: 'Services',
     title: 'Three ways we help',
     intro:
       'You can start with any one of them. They also fit together: advice tells you what to build, the website brings people in, and automation looks after them once they arrive.',
@@ -98,6 +100,7 @@ export const HOME = {
   },
 
   problems: {
+    label: 'Problems we solve',
     title: 'Where small service businesses lose time and customers',
     intro: 'If two or three of these sound like last week, a 20-minute call is worth it.',
     items: [
@@ -130,6 +133,7 @@ export const HOME = {
   },
 
   industries: {
+    label: 'Industries',
     title: 'Built around how your industry works',
     intro:
       'We start with two industries so the examples, wording and integrations fit. Other service businesses are welcome on a call.',
@@ -148,12 +152,14 @@ export const HOME = {
   },
 
   work: {
+    label: 'Work you can inspect',
     title: 'Projects, each labeled for what it is',
     intro:
       'NivoCraft started in 2026, so we don’t have client results to quote yet. Instead, every project says plainly what it is, and you can open each one.',
   },
 
   process: {
+    label: 'How a project runs',
     title: 'From first call to handover',
     steps: [
       {
@@ -180,6 +186,7 @@ export const HOME = {
   },
 
   founder: {
+    label: 'Who you work with',
     title: 'You talk to the person doing the work',
     paragraphs: [
       'I’m Dhvanil, and I started NivoCraft in 2026. When you book a call, you speak with me. When you have a question halfway through a project, you ask me.',
@@ -188,6 +195,7 @@ export const HOME = {
   },
 
   faq: {
+    label: 'Questions',
     title: 'Common questions',
     items: [
       {

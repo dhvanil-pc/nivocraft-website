@@ -10,6 +10,7 @@ import styles from './Button.module.css';
 export interface ButtonProps {
   href: string;
   children: ReactNode;
+  variant?: 'primary' | 'secondary' | 'light';
   className?: string;
 }
 
@@ -18,11 +19,11 @@ function isExternal(href: string) {
 }
 
 /**
- * A link styled as a button. Its colors come from the tone of the band it sits on. Booking links get `data-booking`, which BookingDialog turns into the
+ * A link styled as a button. Booking links get `data-booking`, which BookingDialog turns into the
  * Cal.com pop-up; without JavaScript they open Cal.com in a new tab.
  */
-export function Button({ href, children, className }: ButtonProps) {
-  const classes = cx(styles.button, className);
+export function Button({ href, children, variant = 'primary', className }: ButtonProps) {
+  const classes = cx(styles.button, styles[variant], className);
   if (href === BOOKING_URL) {
     return (
       <a href={href} className={classes} data-booking target="_blank" rel="noopener noreferrer">
@@ -45,17 +46,29 @@ export function Button({ href, children, className }: ButtonProps) {
 }
 
 /** The site's one primary action, with its short note. */
-export function BookCall({ note = true, className }: { note?: boolean; className?: string }) {
+export function BookCall({
+  note = true,
+  variant = 'primary',
+  className,
+}: {
+  note?: boolean;
+  variant?: 'primary' | 'light';
+  className?: string;
+}) {
   return (
     <div className={cx(styles.book, className)}>
-      <Button href={DISCOVERY_CTA.href}>{DISCOVERY_CTA.label}</Button>
-      {note && <p className={styles.note}>{DISCOVERY_NOTE}</p>}
+      <Button href={DISCOVERY_CTA.href} variant={variant}>
+        {DISCOVERY_CTA.label}
+      </Button>
+      {note && (
+        <p className={cx(styles.note, variant === 'light' && styles.noteLight)}>{DISCOVERY_NOTE}</p>
+      )}
     </div>
   );
 }
 
-/** Underlined text link for secondary actions. */
-export function TextLink({
+/** Text link with a trailing arrow, for secondary actions. */
+export function ArrowLink({
   href,
   children,
   className,
@@ -65,13 +78,21 @@ export function TextLink({
   className?: string;
 }) {
   const classes = cx(styles.arrow, className);
+  const inner = (
+    <>
+      {children}
+      <span aria-hidden="true" className={styles.arrowGlyph}>
+        →
+      </span>
+    </>
+  );
   return isExternal(href) ? (
     <a href={href} className={classes}>
-      {children}
+      {inner}
     </a>
   ) : (
     <Link href={href} className={classes}>
-      {children}
+      {inner}
     </Link>
   );
 }
