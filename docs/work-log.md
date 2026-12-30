@@ -130,3 +130,10 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - New design system and page shell for every page except Med Spas, rewritten copy, new AI Consulting service page, "Book a Discovery Call" CTA. Med Spas main content unchanged (rendered HTML compared with the December 29 baseline; only React's automatic ids differ). Its header and footer gained the AI Consulting links.
 - Performance: per-route CSS (graph chunking), server-rendered header, no scroll-reveal animations on redesigned pages, booking script warmed up on hover/focus/touch with a busy state.
 - Not measured: Lighthouse, Core Web Vitals and screenshots (no browser in the cloud run). Playwright tests updated but not run. Report and to-do list are in the redesign report folder.
+
+## 2026-12-30: One design system, set by the Med Spas page (branch `V2`, not deployed)
+
+- Owner's direction: the whole site follows the Med Spas page's design, with few colors. All other pages now use its tokens, shell and sections; the first redesign's paper-and-serif look and the short-lived multi-color version are gone. Pages, copy, addresses, anchors, AI Consulting's four offers and the "Book a Discovery Call" button stayed.
+- New shared sections: `Problems`, `ServiceLanes` for three services, `Checklist`, `CompareTable` (stacks on phones), `RelatedPages`, `TextSection`, and the AI Consulting parts.
+- Med Spas page: header, main and footer HTML and every style rule it uses are the same as before.
+- Not measured: Lighthouse and a real browser view. Playwright's browser tests are updated but only the request-based ones were run.

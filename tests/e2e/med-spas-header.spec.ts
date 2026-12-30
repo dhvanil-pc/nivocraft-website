@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 import { BOOKING_URL } from './routes';
 
 /**
- * The Med Spas page keeps the original header, footer and menus. The rest of the site uses the
- * redesigned header, tested in navigation.spec.ts.
+ * The header, footer and menus that every page shares, tested on the Med Spas page, which has its
+ * own booking label. See navigation.spec.ts for the other pages.
  */
 const MED_SPAS = '/industries/med-spas/';
 

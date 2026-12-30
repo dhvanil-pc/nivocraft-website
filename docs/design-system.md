@@ -1,26 +1,15 @@
 # Design system
 
-## Redesigned site (December 30, 2026)
+One system for the whole site. The Med Spas page (`/industries/med-spas/`) is the reference: other pages reuse its tokens, sections and rhythm, and it does not change to suit them.
 
-Every page except Med Spas uses `src/styles/site.css`, scoped to the `.site` wrapper that `SiteFrame` renders. Direction: paper background, near-black ink, one teal accent, a serif display face and hairline rules. No gradients, glass, glows, pill badges or identical card grids.
+## Look
 
-| Token                                 | Value                                | Use                                |
-| ------------------------------------- | ------------------------------------ | ---------------------------------- |
-| `--n-paper`                           | #F7F5F0                              | page background                    |
-| `--n-paper-2`/`--n-white`             | #EFEBE3 / #FFFFFF                    | alternate bands                    |
-| `--n-ink` / `--n-ink-2`               | #0B1F2A / #2A3B43                    | headings / body                    |
-| `--n-muted`                           | #4F5D64                              | labels and notes (6.25:1 on paper) |
-| `--n-accent`                          | #006B5F                              | links, buttons (5.90:1 on paper)   |
-| `--n-dark`                            | #0B1F2A                              | CTA band and footer                |
-| `--n-serif` / `--n-sans` / `--n-mono` | Newsreader 500 / Inter / system mono | headings / body / labels           |
-
-Building blocks live in `src/components/site/blocks.tsx`: `PageIntro`, `Section` (plain, alt, white, dark; optional split layout with a sticky heading), `NumberedRows`, `ProblemList`, `Steps`, `FaqList` (adds FAQPage data), `CompareTable`, `FitList`, `WorkflowExample` and `DocumentOutline` (labelled illustrations, not fake dashboards), `LinkIndex`, `Facts`, `FounderNote`, `CtaBand`. Element defaults in site.css have specificity 0,1,1, so CSS modules override headings with `:global(.site) .class`.
-
-`next.config.ts` sets `experimental.cssChunking: 'graph'` so the redesign's CSS and display font never load on the Med Spas page.
-
-## Original system (Med Spas page only)
-
-The values in `src/styles/tokens.css` are the initial NivoCraft defaults. The finalized Claude Design handoff replaces token **values**; component code should not need to change.
+- **Colors:** teal, mint and navy with slate text. No color per service or industry. Red appears only in the "before" card, orange only on small "needs you" tags inside example screens.
+- **Type:** Manrope for headings, with part of each heading in the accent color; Inter for text. Section headings open with a small uppercase eyebrow and a short line.
+- **Rhythm:** a pale mint opening (navy on AI Automation), then white, tint and mint sections broken up by navy ones with a teal glow from the bottom edge. Every page ends on the navy discovery call section or on white before the footer.
+- **Shapes:** pill buttons, 16 to 24px corners on cards and pictures, soft shadows.
+- **Motion:** `Reveal` fades sections in once, `enter-*` classes play in the opening, and the tool hub lights up in order. All of it is off with reduced motion, and content is visible without scripts.
+- **Pictures:** drawn previews of real outputs (a conversation, a booking, a website, a report), photos, and the project's own screenshots. Invented people, dates and businesses are labeled as examples.
 
 ## Files
 
@@ -34,15 +23,14 @@ The values in `src/styles/tokens.css` are the initial NivoCraft defaults. The fi
 
 ## Brand palette
 
-| Token                     | Value   | Semantic use                              |
-| ------------------------- | ------- | ----------------------------------------- |
-| `--brand-midnight-navy`   | #0B2530 | Text, inverse backgrounds                 |
-| `--brand-deep-teal`       | #0F766E | Accent, primary buttons, links, focus     |
-| `--brand-electric-mint`   | #5EEAD4 | Highlights on dark backgrounds, selection |
-| `--brand-soft-mint-white` | #F5FAF9 | Subtle section backgrounds                |
-| `--brand-white`           | #FFFFFF | Base background, surfaces                 |
-| `--brand-slate-gray`      | #475569 | Muted text                                |
-| `--brand-light-border`    | #DCE8E5 | Borders, dividers                         |
+| Token                   | Value   | Semantic use                              |
+| ----------------------- | ------- | ----------------------------------------- |
+| `--brand-midnight-navy` | #0B1F2A | Text, dark sections                       |
+| `--brand-deep-teal`     | #007568 | Primary buttons, lines                    |
+| `--color-accent`        | #006F63 | Accent words in headings, links, icons    |
+| `--brand-electric-mint` | #5EEAD4 | Accents and buttons on dark sections only |
+| `--brand-pale-mint`     | #E6FCF8 | Soft panels and card tints                |
+| `--brand-light-border`  | #DCE5E3 | Borders, dividers                         |
 
 Components use semantic tokens (`--color-text`, `--color-accent`, `--color-border`), never brand tokens or hex values. Electric mint fails contrast on white for text; use it only on navy or as a fill.
 
@@ -55,20 +43,12 @@ Components use semantic tokens (`--color-text`, `--color-accent`, `--color-borde
 
 ## Page building blocks
 
-- `PageHero` opens every page except med spas; `Section` sets spacing, tone and heading; `Headline` colors the accent words.
-- Vary the layout between neighboring sections: rows (`Problems`), timeline (`Journey`), split list (`DefinitionList`), open columns (`FeatureList`), cards only for things people choose between.
-- `visuals/` holds original drawings: `SitePreview` for sample websites, `Previews` for sample conversations and records. Label invented people, dates and businesses as examples.
+- `PageHero` opens every page except Med Spas, which has its own `Hero`. `Section` sets spacing, tone (`white`, `tint`, `mint`, `navy`), heading and layout (`stack`, or `split` with a heading that stays in view).
+- Shared with Med Spas: `BeforeAfter`, `Security` (dark list), `CaseStudies`, `WebsiteFeature`, `HowItWorks`, `About`, `Faq`, `FinalCta`. Changing one changes that page, so extend it with an optional prop instead.
+- For the other pages: `Problems`, `ServiceLanes`, `ServiceCatalog`, `Offerings`, `Journey` (timeline), `IndustryPanels`, `FeatureList`, `Checklist`, `ToolsGrid`, `CompareTable`, `Emergencies`, `TechStack`, `RelatedPages`, `TextSection`, `DefinitionList`. Parts used by one page live in `components/pages/`.
+- Vary the layout between neighboring sections, and use cards only for things people choose between or compare.
 - Icons come from the registry in `ui/Icon`. Add a name there before using it in content.
 
 ## Buttons
 
-One `Button` component in `src/components/ui/Button/` (built in the UI phase), driven by `--button-*` tokens:
-
-| Variant     | Look                  | Use                                    |
-| ----------- | --------------------- | -------------------------------------- |
-| `primary`   | Teal fill, white text | Main CTA ("Book a Free Strategy Call") |
-| `secondary` | Navy fill, light text | Second action on light backgrounds     |
-| `outline`   | Teal border and text  | Low-emphasis action                    |
-| `text`      | Teal text, no box     | Inline or tertiary action              |
-
-Props: `variant`, `shape: 'default' | 'pill'`, `size`, `href` (renders a link) or `type` (renders a button), `disabled`. Required states: hover (darker fill or subtle background), `:focus-visible` (`--focus-ring`), active, disabled (`--button-disabled-opacity`, no pointer events). Minimum height `--button-height` (44px).
+One `Button` component in `src/components/ui/`, driven by `--button-*` tokens. `variant` is `primary` or `outline`, `tone` is `light` or `dark` (mint fill on navy), `size` is `default` or `sm`, and `arrow` adds a trailing arrow. `TextLink` is for links that should not compete with a button. A booking button is always `DISCOVERY_CTA`, except on Med Spas.

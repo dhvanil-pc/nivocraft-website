@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Act as the project manager in the main conversation. NivoCraft builds AI automation for U.S. businesses, initially med spas. Use docs/project-overview.md, docs/architecture.md, docs/design-system.md and docs/seo-strategy.md as needed. Preserve verified claims. Since the December 30, 2026 redesign, every page except Med Spas uses SiteFrame (src/components/site) and the "Book a Discovery Call" CTA (DISCOVERY_CTA); the Med Spas page is frozen with its original design and PRIMARY_CTA. See docs/design-system.md.
+Act as the project manager in the main conversation. NivoCraft builds AI automation for U.S. businesses, initially med spas. Use docs/project-overview.md, docs/architecture.md, docs/design-system.md and docs/seo-strategy.md as needed. Preserve verified claims. The whole site uses one design system, set by the Med Spas page: PageFrame, src/components and src/styles/tokens.css. The Med Spas page is frozen: its content, styling and "Book a Free Strategy Call" button (PRIMARY_CTA) must not change, so check it before and after editing a component it uses. Every other page uses "Book a Discovery Call" (DISCOVERY_CTA). See docs/design-system.md.
 
 ## Delivery workflow
 
