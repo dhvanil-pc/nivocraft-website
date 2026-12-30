@@ -1,7 +1,6 @@
 import { ROUTES } from '@/config/routes';
 import { type NavigationContent } from '@/types/content';
 
-import { PRIMARY_CTA } from './cta';
 import { getPublishedIndustries } from './industries';
 import { getPublishedServices } from './services';
 
@@ -40,6 +39,5 @@ export const NAVIGATION: NavigationContent = {
     { label: 'Case Studies', href: ROUTES.caseStudies },
     { label: 'About Us', href: ROUTES.about },
   ],
-  cta: PRIMARY_CTA,
   shortCta: 'Book a Call',
 };

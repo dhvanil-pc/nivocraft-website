@@ -1,103 +1,39 @@
-import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
-import { ArrowLink, BookCall } from '@/components/site/Button';
-import {
-  CtaBand,
-  FaqList,
-  FounderNote,
-  LinkIndex,
-  NumberedRows,
-  PageIntro,
-  ProblemList,
-  Section,
-  Steps,
-  WorkflowExample,
-} from '@/components/site/blocks';
-import { SiteFrame } from '@/components/site/SiteFrame';
+import { PageFrame } from '@/components/layout/PageFrame';
+import { About } from '@/components/sections/About';
+import { CaseStudies } from '@/components/sections/CaseStudyCards';
+import { Faq } from '@/components/sections/Faq';
+import { FinalCta } from '@/components/sections/FinalCta';
+import { HowItWorks } from '@/components/sections/HowItWorks';
+import { IndustryPanels } from '@/components/sections/IndustryPanels';
+import { Journey } from '@/components/sections/Journey';
+import { PageHero } from '@/components/sections/PageHero';
+import { Problems } from '@/components/sections/Problems';
+import { ServiceLanes } from '@/components/sections/ServiceLanes';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { HomeHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
 import { FOUNDER } from '@/content/founder';
-import { HOME } from '@/content/site/home';
+import { HOME } from '@/content/home';
 import { personJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
-import styles from './home.module.css';
-
 export const metadata = createMetadata({ ...HOME.seo, path: ROUTES.home });
 
-/** Home page. Copy lives in src/content/site/home.ts. */
+/** Home page. Copy lives in src/content/home.ts. */
 export default function HomePage() {
-  const { hero, heroWorkflow, services, problems, industries, work, process, founder, faq, cta } =
-    HOME;
   return (
-    <SiteFrame>
+    <PageFrame>
       <JsonLd data={personJsonLd({ name: FOUNDER.name, jobTitle: FOUNDER.role })} />
-      <PageIntro
-        label={hero.label}
-        title={hero.title}
-        lede={
-          <>
-            <p>{hero.lede}</p>
-            <p className={styles.audience}>{hero.audience}</p>
-          </>
-        }
-        actions={
-          <div className={styles.heroActions}>
-            <BookCall />
-            <ArrowLink href={ROUTES.services}>See what we do</ArrowLink>
-          </div>
-        }
-        aside={<WorkflowExample {...heroWorkflow} />}
-      />
-
-      <Section id="services" label={services.label} title={services.title} intro={services.intro}>
-        <NumberedRows items={services.items} />
-      </Section>
-
-      <Section
-        id="problems"
-        label={problems.label}
-        title={problems.title}
-        intro={problems.intro}
-        tone="white"
-        split
-      >
-        <ProblemList items={problems.items} />
-      </Section>
-
-      <Section
-        id="industries"
-        label={industries.label}
-        title={industries.title}
-        intro={industries.intro}
-        headExtra={<ArrowLink href={ROUTES.industries}>All industries</ArrowLink>}
-        split
-      >
-        <LinkIndex items={industries.items} />
-      </Section>
-
-      <Section id="work" label={work.label} title={work.title} intro={work.intro} tone="alt">
-        <CaseStudyIndex />
-      </Section>
-
-      <Section id="process" label={process.label} title={process.title}>
-        <Steps steps={process.steps} />
-      </Section>
-
-      <Section id="founder" label={founder.label} title={founder.title}>
-        <FounderNote
-          photo={FOUNDER.photo}
-          name={FOUNDER.name}
-          role={FOUNDER.role}
-          paragraphs={founder.paragraphs}
-          link={{ label: 'More about NivoCraft', href: ROUTES.about }}
-        />
-      </Section>
-
-      <Section id="faq" label={faq.label} title={faq.title} tone="alt" split>
-        <FaqList items={faq.items} />
-      </Section>
-
-      <CtaBand title={cta.title} text={cta.text} />
-    </SiteFrame>
+      <PageHero content={HOME.hero} visual={<HomeHeroVisual />} />
+      <Problems content={HOME.problems} />
+      <ServiceLanes content={HOME.services} />
+      <Journey content={HOME.journey} />
+      <IndustryPanels content={HOME.industries} />
+      <CaseStudies content={HOME.caseStudies} tone="tint" />
+      <HowItWorks content={HOME.howItWorks} />
+      <About content={HOME.about} />
+      <Faq content={HOME.faq} />
+      <FinalCta content={HOME.finalCta} />
+    </PageFrame>
   );
 }

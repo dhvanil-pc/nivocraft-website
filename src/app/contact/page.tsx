@@ -1,7 +1,10 @@
+import { Check, Mail } from 'lucide-react';
+
+import { PageFrame } from '@/components/layout/PageFrame';
 import { ContactForm } from '@/components/pages/ContactForm';
-import { ArrowLink, BookCall } from '@/components/site/Button';
-import { PageIntro, TickList } from '@/components/site/blocks';
-import { SiteFrame } from '@/components/site/SiteFrame';
+import { PageHero } from '@/components/sections/PageHero';
+import { Button } from '@/components/ui/Button';
+import { TextLink } from '@/components/ui/TextLink';
 import { BUSINESS } from '@/config/business';
 import { ROUTES } from '@/config/routes';
 import { CONTACT } from '@/content/contact';
@@ -15,17 +18,15 @@ export const metadata = createMetadata({ ...CONTACT.seo, path: ROUTES.contact })
 export default function ContactPage() {
   const { hero, form, booking, next } = CONTACT;
   return (
-    <SiteFrame>
-      <PageIntro
-        crumbs={[{ name: 'Contact', path: ROUTES.contact }]}
-        label={hero.label}
-        title={hero.title}
-        lede={<p>{hero.description}</p>}
-        actions={<ArrowLink href="#book">Or book a 20-minute call</ArrowLink>}
-      />
-      <div className="band">
-        <div className={`wrap ${styles.grid}`}>
-          <section aria-labelledby="form-title" className={styles.formCol}>
+    <PageFrame endsOn="light">
+      <PageHero content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}>
+        <p className={styles.jump}>
+          <TextLink href="#book">Or book a 20-minute call</TextLink>
+        </p>
+      </PageHero>
+      <div className={styles.section}>
+        <div className={styles.grid}>
+          <section aria-labelledby="form-title">
             <h2 id="form-title" className={styles.title}>
               {form.title}
             </h2>
@@ -39,25 +40,35 @@ export default function ContactPage() {
               privacyHref={ROUTES.privacyPolicy}
             />
           </section>
-          <aside className={styles.side} aria-label="Other ways to reach us">
+          <div className={styles.side}>
             <section id="book" className={styles.booking} aria-labelledby="booking-title">
               <h2 id="booking-title" className={styles.title}>
                 {booking.title}
               </h2>
-              <p>{booking.description}</p>
-              <TickList items={booking.points} />
-              <BookCall note={false} />
+              <p className={styles.bookingText}>{booking.description}</p>
+              <ul className={styles.points}>
+                {booking.points.map((point) => (
+                  <li key={point}>
+                    <Check aria-hidden="true" width={18} height={18} strokeWidth={2.25} />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <Button href={DISCOVERY_CTA.href} tone="dark" arrow>
+                {DISCOVERY_CTA.label}
+              </Button>
             </section>
-            <section aria-labelledby="email-title" className={styles.block}>
-              <h2 id="email-title" className="label">
+            <section aria-labelledby="email-title">
+              <h2 id="email-title" className={styles.small}>
                 Email
               </h2>
               <a href={`mailto:${BUSINESS.email}`} className={styles.email}>
+                <Mail aria-hidden="true" width={20} height={20} strokeWidth={1.75} />
                 {BUSINESS.email}
               </a>
             </section>
-            <section aria-labelledby="next-title" className={styles.block}>
-              <h2 id="next-title" className="label">
+            <section aria-labelledby="next-title">
+              <h2 id="next-title" className={styles.small}>
                 {next.title}
               </h2>
               <ol className={styles.next}>
@@ -66,9 +77,9 @@ export default function ContactPage() {
                 ))}
               </ol>
             </section>
-          </aside>
+          </div>
         </div>
       </div>
-    </SiteFrame>
+    </PageFrame>
   );
 }

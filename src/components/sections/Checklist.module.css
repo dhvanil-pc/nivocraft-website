@@ -1,0 +1,50 @@
+.list {
+  display: grid;
+  gap: 0 var(--space-10);
+  margin: 0;
+  padding: 0;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.mark {
+  display: grid;
+  align-self: start;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-block-start: -0.125rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-mint-pressed-soft);
+  color: var(--color-accent-strong);
+}
+
+.issue {
+  background: var(--color-challenge-icon-bg);
+  color: var(--color-challenge-icon);
+}
+
+.dark li {
+  border-color: var(--color-border-dark);
+}
+
+.dark .mark {
+  background: color-mix(in srgb, var(--color-mint) 12%, var(--color-surface-dark));
+  color: var(--color-mint);
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

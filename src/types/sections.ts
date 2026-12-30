@@ -246,6 +246,7 @@ export interface MedSpaPageContent {
 /* ---------- Shared sections for the agency, service and industry pages ---------- */
 
 export interface PageHeroContent {
+  eyebrow?: string;
   headline: HeadlineSegment[];
   description: string;
   primaryCta?: CtaContent;
@@ -311,9 +312,9 @@ export interface OfferingsContent extends SectionIntro {
   items: OfferingDetail[];
 }
 
-/** Rows that pair a situation the owner recognizes with where to start. */
+/** Situations an owner recognizes, each with what it costs and what we do about it. */
 export interface ProblemsContent extends SectionIntro {
-  items: { problem: string; effect: string; fix: LinkItem }[];
+  items: { icon: string; problem: string; detail: string; fix: string }[];
 }
 
 export interface JourneyContent extends SectionIntro {
@@ -324,11 +325,16 @@ export interface JourneyContent extends SectionIntro {
 
 export interface FeatureListContent extends SectionIntro {
   items: IconItem[];
-  note?: string;
+  link?: LinkItem;
 }
 
-export interface UseCasesContent extends SectionIntro {
-  items: { title: string; when: string; then: string; link?: LinkItem }[];
+/** Short statements with a check mark. */
+export interface ChecklistContent extends SectionIntro {
+  items: string[];
+}
+
+export interface RelatedPagesContent extends SectionIntro {
+  items: (IconItem & { href: string })[];
 }
 
 export interface WebsiteFeatureContent extends SectionIntro {
@@ -343,21 +349,26 @@ export interface CaseStudiesIntro extends SectionIntro {
   link?: LinkItem;
 }
 
-export interface WhyContent extends SectionIntro {
-  body: string;
-  founder: Founder;
-  items: { title: string; description: string }[];
-  link?: LinkItem;
-}
-
 export interface ServicesOverviewContent extends SectionIntro {
   lanes: {
     slug: ServiceSlug;
     title: string;
     description: string;
+    points: string[];
     linkLabel: string;
     visual: OfferingVisualContent;
   }[];
+}
+
+export interface ServiceCatalogContent extends SectionIntro {
+  lanes: { slug: ServiceSlug; title: string; description: string; benefit: string }[];
+}
+
+/** A comparison table. Every row has one cell per column. */
+export interface CompareContent extends SectionIntro {
+  caption: string;
+  columns: { label: string; href?: string }[];
+  rows: { label: string; cells: string[] }[];
 }
 
 export interface IndustriesOverviewContent extends SectionIntro {
@@ -370,93 +381,113 @@ export interface IndustriesOverviewContent extends SectionIntro {
   }[];
 }
 
-export interface HomePageContent {
+export interface EmergenciesContent extends SectionIntro {
+  rules: { when: string; then: string }[];
+  note: string;
+}
+
+export interface TechStackContent {
+  title: string;
+  description: string;
+  items: { name: string; why: string }[];
+}
+
+/** Ways to hire us for advice. The first one is the suggested start. */
+export interface EngagementsContent extends SectionIntro {
+  items: (IconItem & { id: string; meta: string })[];
+}
+
+/** The written document a consulting client receives, shown as an outline. */
+export interface DeliverableContent extends SectionIntro {
+  outline: { title: string; sections: { heading: string; text: string }[]; note: string };
+}
+
+export interface FitContent extends SectionIntro {
+  fit: { title: string; items: string[] };
+  notFit: { title: string; items: string[] };
+}
+
+/* ---------- One type per page ---------- */
+
+interface PageContent {
   seo: SeoMeta;
   hero: PageHeroContent;
+  finalCta: FinalCtaContent;
+}
+
+/** Name and type used in the page's Service structured data. */
+interface ServicePageContent extends PageContent {
+  service: { name: string; type: string };
+  faq: FaqContent;
+}
+
+export interface HomePageContent extends PageContent {
   problems: ProblemsContent;
   services: ServicesOverviewContent;
-  together: JourneyContent;
+  journey: JourneyContent;
   industries: IndustriesOverviewContent;
-  howItWorks: HowItWorksContent;
   caseStudies: CaseStudiesIntro;
-  why: WhyContent;
+  howItWorks: HowItWorksContent;
+  about: AboutContent;
   faq: FaqContent;
-  finalCta: FinalCtaContent;
 }
 
-export interface ServicesPageContent {
-  seo: SeoMeta;
-  hero: PageHeroContent;
-  problems: ProblemsContent;
-  catalog: SectionIntro & { lanes: { slug: ServiceSlug; benefit: string; linkLabel: string }[] };
-  together: JourneyContent;
-  useCases: UseCasesContent;
-  howItWorks: HowItWorksContent;
-  caseStudies: CaseStudiesIntro;
+export interface ServicesPageContent extends PageContent {
+  catalog: ServiceCatalogContent;
+  compare: CompareContent;
+  together: SecurityContent;
   faq: FaqContent;
-  finalCta: FinalCtaContent;
 }
 
-export interface AiAutomationPageContent {
-  seo: SeoMeta;
-  hero: PageHeroContent;
+export interface AiAutomationPageContent extends ServicePageContent {
   offerings: OfferingsContent;
-  recovery: JourneyContent;
+  journey: JourneyContent;
+  included: ChecklistContent;
   tools: SectionIntro & ToolsContent;
-  useCases: UseCasesContent;
-  security: SecurityContent;
-  howItWorks: HowItWorksContent;
   caseStudies: CaseStudiesIntro;
-  faq: FaqContent;
-  finalCta: FinalCtaContent;
+  limits: SecurityContent;
+  related: RelatedPagesContent;
 }
 
-export interface WebsitePageContent {
-  seo: SeoMeta;
-  hero: PageHeroContent;
+export interface WebsitePageContent extends ServicePageContent {
   offerings: OfferingsContent;
-  standards: FeatureListContent;
-  together: JourneyContent;
-  ownership: SectionIntro & { items: { title: string; description: string }[] };
-  stack: { title: string; description: string; items: { name: string; why: string }[] };
+  included: ChecklistContent;
   howItWorks: HowItWorksContent;
   caseStudies: CaseStudiesIntro;
-  faq: FaqContent;
-  finalCta: FinalCtaContent;
+  stack: TechStackContent;
 }
 
-export interface HvacPageContent {
-  seo: SeoMeta;
-  hero: PageHeroContent;
+export interface ConsultingPageContent extends ServicePageContent {
+  questions: { title: string; items: string[] };
   problems: ProblemsContent;
+  engagements: EngagementsContent;
+  deliverable: DeliverableContent;
+  howItWorks: HowItWorksContent;
+  compare: CompareContent;
+  fit: FitContent;
+}
+
+export interface HvacPageContent extends ServicePageContent {
+  beforeAfter: BeforeAfterContent;
   journey: JourneyContent;
   capabilities: FeatureListContent;
-  emergencies: SectionIntro & { rules: { when: string; then: string }[]; note: string };
+  emergencies: EmergenciesContent;
   websites: WebsiteFeatureContent;
   howItWorks: HowItWorksContent;
-  demonstration: SectionIntro & { link: LinkItem };
-  faq: FaqContent;
-  finalCta: FinalCtaContent;
 }
 
-export interface IndustriesPageContent {
-  seo: SeoMeta;
-  hero: PageHeroContent;
+export interface IndustriesPageContent extends PageContent {
   overview: IndustriesOverviewContent;
-  approach: SectionIntro & { items: { title: string; description: string }[] };
-  finalCta: FinalCtaContent;
+  other: SectionIntro & { text: string };
 }
 
-export interface AboutPageContent {
-  seo: SeoMeta;
-  hero: PageHeroContent & { founder: Founder };
-  story: { title: string; paragraphs: string[] };
-  mission: { title: string; statement: string };
-  services: { title: string; items: { title: string; description: string; link: LinkItem }[] };
-  problems: { title: string; description: string; items: string[] };
-  approach: { title: string; description: string; items: { title: string; description: string }[] };
-  howItWorks: HowItWorksContent;
-  why: { title: string; items: { title: string; description: string }[] };
-  values: { title: string; items: { title: string; description: string }[] };
-  finalCta: FinalCtaContent;
+export interface CaseStudiesPageContent extends PageContent {
+  note: SectionIntro & { text: string };
+}
+
+export interface AboutPageContent extends PageContent {
+  facts: { term: string; value: string }[];
+  story: SectionIntro & { paragraphs: string[] };
+  principles: SecurityContent;
+  founder: SectionIntro & { paragraphs: string[] };
 }

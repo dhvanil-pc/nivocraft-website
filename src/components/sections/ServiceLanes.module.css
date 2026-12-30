@@ -1,0 +1,77 @@
+.lanes {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.lane {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.visual,
+.copy {
+  min-inline-size: 0;
+}
+
+/* A mint panel behind the picture, as in the Med Spas previews. */
+.visual {
+  container: preview / inline-size;
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-mint);
+}
+
+.title {
+  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.text {
+  margin-block-start: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-6) 0 var(--space-7);
+  padding: 0;
+  font-weight: var(--font-weight-medium);
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.points svg {
+  margin-block-start: 0.25rem;
+  color: var(--color-accent);
+}
+
+@media (min-width: 560px) {
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .lanes {
+    gap: var(--space-20);
+  }
+
+  .lane {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .lane:nth-child(odd) .visual {
+    order: 1;
+  }
+}

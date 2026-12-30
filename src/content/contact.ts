@@ -8,8 +8,6 @@ export const CONTACT = {
       'Contact NivoCraft about AI automation, a website or AI consulting, or book a free 20-minute discovery call. You’ll hear back from the founder directly.',
   } satisfies SeoMeta,
   hero: {
-    label: 'Contact',
-    title: 'Tell us what you’re working on',
     headline: [{ text: 'Tell us ' }, { text: 'what you’re working on', accent: true }],
     description:
       'Write to us or pick a time to talk. Either way, you’ll hear from Dhvanil, the founder.',

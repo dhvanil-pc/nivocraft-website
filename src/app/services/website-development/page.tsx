@@ -1,20 +1,16 @@
-import Link from 'next/link';
-
-import {
-  CtaBand,
-  FaqList,
-  NumberedRows,
-  PageIntro,
-  Section,
-  Steps,
-  TickList,
-  ToolGroups,
-} from '@/components/site/blocks';
-import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
-import { SiteFrame } from '@/components/site/SiteFrame';
+import { PageFrame } from '@/components/layout/PageFrame';
+import { CaseStudies } from '@/components/sections/CaseStudyCards';
+import { Checklist } from '@/components/sections/Checklist';
+import { Faq } from '@/components/sections/Faq';
+import { FinalCta } from '@/components/sections/FinalCta';
+import { HowItWorks } from '@/components/sections/HowItWorks';
+import { Offerings } from '@/components/sections/Offerings';
+import { PageHero } from '@/components/sections/PageHero';
+import { TechStack } from '@/components/sections/TechStack';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { WebsiteHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
-import { WEBSITE_PAGE as PAGE } from '@/content/site/services';
+import { WEBSITE_DEVELOPMENT as PAGE } from '@/content/services/website-development';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
@@ -23,66 +19,35 @@ const path = ROUTES.service('website-development');
 export const metadata = createMetadata({ ...PAGE.seo, path, card: 'website-development' });
 
 export default function WebsiteDevelopmentPage() {
-  const { intro, included, offerings, process, stack, faq, cta } = PAGE;
   return (
-    <SiteFrame>
+    <PageFrame>
       <JsonLd
         data={serviceJsonLd({
-          name: PAGE.serviceName,
+          name: PAGE.service.name,
           description: PAGE.seo.description,
           path,
-          serviceType: PAGE.serviceType,
-          offerings: offerings.items.map((item) => ({
-            name: item.title,
-            path: `${path}#${item.id}`,
+          serviceType: PAGE.service.type,
+          offerings: PAGE.offerings.items.map(({ id, headline }) => ({
+            name: headline,
+            path: ROUTES.service('website-development', id),
           })),
         })}
       />
-      <PageIntro
-        crumbs={[
+      <PageHero
+        content={PAGE.hero}
+        breadcrumbs={[
           { name: 'Services', path: ROUTES.services },
           { name: 'Website Development', path },
         ]}
-        {...intro}
+        visual={<WebsiteHeroVisual />}
       />
-      <Section
-        id="included"
-        label={included.label}
-        title={included.title}
-        intro={included.intro}
-        tone="white"
-        split
-      >
-        <TickList items={included.items} />
-      </Section>
-      <Section id="what-we-build" label={offerings.label} title={offerings.title}>
-        <NumberedRows items={offerings.items} />
-      </Section>
-      <Section id="process" label={process.label} title={process.title} tone="alt">
-        <Steps steps={process.steps} />
-      </Section>
-      <Section id="stack" label={stack.label} title={stack.title} split>
-        <ToolGroups groups={stack.groups} note={stack.note} />
-      </Section>
-      <Section
-        id="work"
-        label="Our own site"
-        title="See how we build"
-        intro={
-          <p>
-            Our own website is built the way we build for clients. Read how it was planned and
-            tested, then click around it yourself. Need the site to book and follow up too? See{' '}
-            <Link href={ROUTES.service('ai-automation')}>AI automation</Link>.
-          </p>
-        }
-        tone="white"
-      >
-        <CaseStudyIndex slugs={['nivocraft-website']} />
-      </Section>
-      <Section id="faq" label="Questions" title="Website development questions" tone="alt" split>
-        <FaqList items={faq} />
-      </Section>
-      <CtaBand title={cta.title} text={cta.text} />
-    </SiteFrame>
+      <Checklist content={PAGE.included} id="included" tone="navy" />
+      <Offerings service="website-development" content={PAGE.offerings} />
+      <CaseStudies content={PAGE.caseStudies} tone="tint" />
+      <HowItWorks content={PAGE.howItWorks} />
+      <TechStack content={PAGE.stack} />
+      <Faq content={PAGE.faq} />
+      <FinalCta content={PAGE.finalCta} />
+    </PageFrame>
   );
 }

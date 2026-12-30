@@ -1,102 +1,54 @@
-import {
-  CompareTable,
-  CtaBand,
-  DocumentOutline,
-  FaqList,
-  FitList,
-  NumberedRows,
-  PageIntro,
-  ProblemList,
-  Section,
-  Steps,
-} from '@/components/site/blocks';
-import { SiteFrame } from '@/components/site/SiteFrame';
+import { PageFrame } from '@/components/layout/PageFrame';
+import { Deliverable, Engagements, Fit, QuestionCard } from '@/components/pages/ConsultingSections';
+import { CompareTable } from '@/components/sections/CompareTable';
+import { Faq } from '@/components/sections/Faq';
+import { FinalCta } from '@/components/sections/FinalCta';
+import { HowItWorks } from '@/components/sections/HowItWorks';
+import { PageHero } from '@/components/sections/PageHero';
+import { Problems } from '@/components/sections/Problems';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
-import { AI_CONSULTING_PAGE as PAGE } from '@/content/site/services';
+import { AI_CONSULTING as PAGE } from '@/content/services/ai-consulting';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
-
-import styles from './page.module.css';
 
 const path = ROUTES.service('ai-consulting');
 
 export const metadata = createMetadata({ ...PAGE.seo, path, card: 'ai-consulting' });
 
-/**
- * AI Consulting. Its own layout on purpose: questions first, then engagements, the written
- * deliverable and a comparison with the build services. Scope is modest and not yet confirmed by
- * the owner, so it carries no prices or promised results.
- */
+/** AI Consulting: questions first, then the four offers and the written document they lead to. */
 export default function AiConsultingPage() {
-  const { intro, questions, familiar, engagements, deliverable, process, compare, fit, faq, cta } =
-    PAGE;
   return (
-    <SiteFrame>
+    <PageFrame>
       <JsonLd
         data={serviceJsonLd({
-          name: PAGE.serviceName,
+          name: PAGE.service.name,
           description: PAGE.seo.description,
           path,
-          serviceType: PAGE.serviceType,
+          serviceType: PAGE.service.type,
           audience: 'Small and mid-sized U.S. service businesses',
-          offerings: engagements.items.map((item) => ({
-            name: item.title,
-            path: `${path}#${item.id}`,
+          offerings: PAGE.engagements.items.map(({ id, title }) => ({
+            name: title,
+            path: ROUTES.service('ai-consulting', id),
           })),
         })}
       />
-      <PageIntro
-        crumbs={[
+      <PageHero
+        content={PAGE.hero}
+        breadcrumbs={[
           { name: 'Services', path: ROUTES.services },
           { name: 'AI Consulting', path },
         ]}
-        {...intro}
-        aside={
-          <div className={styles.questions}>
-            <h2 className={styles.questionsTitle}>{questions.title}</h2>
-            <ol className={styles.questionList}>
-              {questions.items.map((question) => (
-                <li key={question}>{question}</li>
-              ))}
-            </ol>
-          </div>
-        }
+        visual={<QuestionCard content={PAGE.questions} />}
       />
-      <Section id="sound-familiar" label={familiar.label} title={familiar.title} tone="white" split>
-        <ProblemList items={familiar.items} />
-      </Section>
-      <Section
-        id="engagements"
-        label={engagements.label}
-        title={engagements.title}
-        intro={engagements.intro}
-      >
-        <NumberedRows items={engagements.items} />
-      </Section>
-      <Section
-        id="deliverable"
-        label={deliverable.label}
-        title={deliverable.title}
-        intro={deliverable.intro}
-        tone="alt"
-        split
-      >
-        <DocumentOutline {...deliverable.outline} />
-      </Section>
-      <Section id="process" label={process.label} title={process.title}>
-        <Steps steps={process.steps} />
-      </Section>
-      <Section id="compare" label={compare.label} title={compare.title} tone="white">
-        <CompareTable caption={compare.caption} columns={compare.columns} rows={compare.rows} />
-      </Section>
-      <Section id="fit" label={fit.label} title={fit.title}>
-        <FitList fit={fit.fit} notFit={fit.notFit} />
-      </Section>
-      <Section id="faq" label="Questions" title="AI consulting questions" split>
-        <FaqList items={faq} />
-      </Section>
-      <CtaBand title={cta.title} text={cta.text} />
-    </SiteFrame>
+      <Engagements content={PAGE.engagements} />
+      <Problems content={PAGE.problems} />
+      <Deliverable content={PAGE.deliverable} />
+      <HowItWorks content={PAGE.howItWorks} />
+      <CompareTable content={PAGE.compare} tone="tint" />
+      <Fit content={PAGE.fit} />
+      <Faq content={PAGE.faq} />
+      <FinalCta content={PAGE.finalCta} />
+    </PageFrame>
   );
 }

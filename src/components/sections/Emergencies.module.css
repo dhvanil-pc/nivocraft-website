@@ -1,0 +1,36 @@
+.rules {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-dark);
+}
+
+.when {
+  font-size: 1.1875rem;
+}
+
+.then {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+  color: var(--color-text-inverse-secondary);
+}
+
+.then svg {
+  margin-block-start: 0.1875rem;
+  color: var(--color-mint);
+}
+
+.note {
+  margin-block-start: var(--space-5);
+  color: var(--color-text-inverse-soft);
+  font-size: 0.9375rem;
+}

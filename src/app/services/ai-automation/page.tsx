@@ -1,20 +1,18 @@
-import Link from 'next/link';
-
-import {
-  CtaBand,
-  FaqList,
-  NumberedRows,
-  PageIntro,
-  ProblemList,
-  Section,
-  TickList,
-  WorkflowExample,
-} from '@/components/site/blocks';
-import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
-import { SiteFrame } from '@/components/site/SiteFrame';
+import { PageFrame } from '@/components/layout/PageFrame';
+import { CaseStudies } from '@/components/sections/CaseStudyCards';
+import { Checklist } from '@/components/sections/Checklist';
+import { Faq } from '@/components/sections/Faq';
+import { FinalCta } from '@/components/sections/FinalCta';
+import { Journey } from '@/components/sections/Journey';
+import { Offerings } from '@/components/sections/Offerings';
+import { PageHero } from '@/components/sections/PageHero';
+import { RelatedPages } from '@/components/sections/RelatedPages';
+import { Security } from '@/components/sections/Security';
+import { ToolsGrid } from '@/components/sections/ToolsGrid';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { InboxPreview } from '@/components/visuals/Previews';
 import { ROUTES } from '@/config/routes';
-import { AI_AUTOMATION_PAGE as PAGE } from '@/content/site/services';
+import { AI_AUTOMATION as PAGE } from '@/content/services/ai-automation';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
@@ -23,69 +21,38 @@ const path = ROUTES.service('ai-automation');
 export const metadata = createMetadata({ ...PAGE.seo, path, card: 'ai-automation' });
 
 export default function AiAutomationPage() {
-  const { intro, workflow, offerings, deliverables, limits, faq, cta } = PAGE;
   return (
-    <SiteFrame>
+    <PageFrame>
       <JsonLd
         data={serviceJsonLd({
-          name: PAGE.serviceName,
+          name: PAGE.service.name,
           description: PAGE.seo.description,
           path,
-          serviceType: PAGE.serviceType,
-          offerings: offerings.items.map((item) => ({
-            name: item.title,
-            path: `${path}#${item.id}`,
+          serviceType: PAGE.service.type,
+          offerings: PAGE.offerings.items.map(({ id, headline }) => ({
+            name: headline,
+            path: ROUTES.service('ai-automation', id),
           })),
         })}
       />
-      <PageIntro
-        crumbs={[
+      <PageHero
+        content={PAGE.hero}
+        breadcrumbs={[
           { name: 'Services', path: ROUTES.services },
           { name: 'AI Automation', path },
         ]}
-        {...intro}
-        aside={<WorkflowExample {...workflow} />}
+        tone="navy"
+        visual={<InboxPreview />}
       />
-      <Section
-        id="what-we-automate"
-        label={offerings.label}
-        title={offerings.title}
-        intro={offerings.intro}
-      >
-        <NumberedRows items={offerings.items} />
-      </Section>
-      <Section
-        id="included"
-        label={deliverables.label}
-        title={deliverables.title}
-        tone="white"
-        split
-      >
-        <TickList items={deliverables.items} />
-      </Section>
-      <Section id="limits" label={limits.label} title={limits.title} split>
-        <ProblemList items={limits.items} />
-      </Section>
-      <Section
-        id="examples"
-        label="See it working"
-        title="A demonstration you can open"
-        intro="Lumen Aesthetics is a fictional med spa we built to show a complete AI front desk, step by step."
-        tone="alt"
-        headExtra={
-          <p className="muted">
-            Industry examples: <Link href={ROUTES.industry('med-spas')}>med spas</Link> and{' '}
-            <Link href={ROUTES.industry('hvac')}>HVAC companies</Link>. Not sure what to automate
-            first? Start with <Link href={ROUTES.service('ai-consulting')}>AI consulting</Link>.
-          </p>
-        }
-      >
-        <CaseStudyIndex slugs={['lumen-aesthetics']} />
-      </Section>
-      <Section id="faq" label="Questions" title="AI automation questions" tone="white" split>
-        <FaqList items={faq} />
-      </Section>
-      <CtaBand title={cta.title} text={cta.text} />
-    </SiteFrame>
+      <Offerings service="ai-automation" content={PAGE.offerings} />
+      <Journey content={PAGE.journey} />
+      <Checklist content={PAGE.included} id="included" tone="white" />
+      <ToolsGrid content={PAGE.tools} />
+      <CaseStudies content={PAGE.caseStudies} />
+      <Security content={PAGE.limits} id="limits" />
+      <RelatedPages content={PAGE.related} />
+      <Faq content={PAGE.faq} />
+      <FinalCta content={PAGE.finalCta} />
+    </PageFrame>
   );
 }

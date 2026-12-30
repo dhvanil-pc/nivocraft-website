@@ -16,6 +16,7 @@ import { WebsiteFeature } from '@/components/sections/WebsiteFeature';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
+import { PRIMARY_CTA } from '@/content/cta';
 import { MED_SPAS } from '@/content/industries/med-spas';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
@@ -27,7 +28,7 @@ export const metadata = createMetadata({ ...MED_SPAS.seo, path, card: 'med-spas'
 /** The original med spa landing page, with sections added for websites and the demonstration. */
 export default function MedSpasPage() {
   return (
-    <PageFrame>
+    <PageFrame cta={PRIMARY_CTA}>
       <JsonLd
         data={serviceJsonLd({
           name: 'AI receptionist and websites for med spas',

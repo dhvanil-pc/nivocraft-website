@@ -8,12 +8,13 @@ import styles from './Security.module.css';
 
 export interface SecurityProps {
   content: SecurityContent;
+  id?: string;
 }
 
-/** Three trust commitments beside a short statement of who is in control. */
-export function Security({ content }: SecurityProps) {
+/** Commitments or limits on the dark background, beside a short statement of what they add up to. */
+export function Security({ content, id = 'data-security' }: SecurityProps) {
   return (
-    <section id="data-security" className={styles.section} aria-labelledby="security-title">
+    <section id={id} className={styles.section} aria-labelledby="security-title">
       <div className={styles.container}>
         <Reveal>
           <SectionHeading

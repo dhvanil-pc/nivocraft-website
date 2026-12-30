@@ -2,12 +2,12 @@ import { ArrowUp, Mail } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { BOOKING_URL, BUSINESS, SOCIAL_LINKS } from '@/config/business';
+import { BUSINESS, SOCIAL_LINKS } from '@/config/business';
 import { BRAND } from '@/config/brand';
 import { SITE } from '@/config/site';
 import { FOOTER } from '@/content/footer';
 import { cx } from '@/lib/utils/cx';
-import { type SocialLink } from '@/types/content';
+import { type CtaContent, type SocialLink } from '@/types/content';
 
 import styles from './Footer.module.css';
 
@@ -39,10 +39,12 @@ function LinkedInIcon() {
 export interface FooterProps {
   /** Color of the section above, which the curved edge continues into the footer. */
   above?: 'dark' | 'light';
+  /** Booking link, listed under Company. */
+  cta: CtaContent;
 }
 
 /** Site footer. Contact details and social profiles appear only once they are set. */
-export function Footer({ above = 'dark' }: FooterProps) {
+export function Footer({ above = 'dark', cta }: FooterProps) {
   const onDark = above === 'dark';
   const linkedIn = SOCIAL_LINKS.find(({ platform }) => platform === 'linkedin');
   const otherContacts = [
@@ -140,23 +142,24 @@ export function Footer({ above = 'dark' }: FooterProps) {
                 <ul className={styles.list}>
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      {link.href === BOOKING_URL ? (
-                        <a
-                          href={link.href}
-                          className={styles.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-booking=""
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link href={link.href} className={styles.link}>
-                          {link.label}
-                        </Link>
-                      )}
+                      <Link href={link.href} className={styles.link}>
+                        {link.label}
+                      </Link>
                     </li>
                   ))}
+                  {group.booking && (
+                    <li>
+                      <a
+                        href={cta.href}
+                        className={styles.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-booking=""
+                      >
+                        {cta.label}
+                      </a>
+                    </li>
+                  )}
                 </ul>
               </div>
             ))}

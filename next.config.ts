@@ -38,8 +38,8 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   experimental: {
-    // Group CSS per route by cost instead of merging everything shared. Keeps the redesign's styles
-    // and display font out of the Med Spas page, and keeps each page's render-blocking CSS small.
+    // Group CSS per route by cost instead of merging everything shared, which keeps each page's
+    // render-blocking CSS small.
     cssChunking: 'graph',
   },
   async redirects() {

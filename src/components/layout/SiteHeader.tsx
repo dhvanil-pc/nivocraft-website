@@ -1,10 +1,11 @@
 import { Icon } from '@/components/ui/Icon';
 import { NAVIGATION } from '@/content/navigation';
+import { type CtaContent } from '@/types/content';
 
 import { HeaderBar, type HeaderItem } from './HeaderBar';
 
 /** Site header. Icons render here, on the server; HeaderBar holds the interactive part. */
-export function SiteHeader() {
+export function SiteHeader({ cta }: { cta: CtaContent }) {
   const items: HeaderItem[] = NAVIGATION.items.map((item) =>
     'columns' in item
       ? {
@@ -20,5 +21,5 @@ export function SiteHeader() {
       : item,
   );
 
-  return <HeaderBar items={items} cta={NAVIGATION.cta} shortCta={NAVIGATION.shortCta} />;
+  return <HeaderBar items={items} cta={cta} shortCta={NAVIGATION.shortCta} />;
 }

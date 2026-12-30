@@ -126,12 +126,12 @@ export type NavItem = LinkItem | NavMenu;
 export interface NavigationContent {
   shortCta: string;
   items: NavItem[];
-  cta: CtaContent;
 }
 
 export interface FooterContent {
   description: string;
-  groups: { title: string; links: LinkItem[] }[];
+  /** `booking` adds the page's own booking link at the end of the group. */
+  groups: { title: string; links: LinkItem[]; booking?: boolean }[];
 }
 
 export interface LegalPageContent {

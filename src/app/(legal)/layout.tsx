@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 
-import { SiteFrame } from '@/components/site/SiteFrame';
+import { PageFrame } from '@/components/layout/PageFrame';
 
 /** Shared frame for the legal pages. */
 export default function LegalLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <SiteFrame>{children}</SiteFrame>;
+  return <PageFrame endsOn="light">{children}</PageFrame>;
 }

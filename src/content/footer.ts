@@ -1,7 +1,6 @@
 import { ROUTES } from '@/config/routes';
 import { type FooterContent } from '@/types/content';
 
-import { PRIMARY_CTA } from './cta';
 import { getPublishedIndustries } from './industries';
 import { PRIVACY_POLICY, TERMS_AND_CONDITIONS } from './legal';
 import { getPublishedServices } from './services';
@@ -30,11 +29,11 @@ export const FOOTER: FooterContent = {
     },
     {
       title: 'Company',
+      booking: true,
       links: [
         { label: 'About Us', href: ROUTES.about },
         { label: 'Case Studies', href: ROUTES.caseStudies },
         { label: 'Contact Us', href: ROUTES.contact },
-        { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href },
       ],
     },
     {
