@@ -19,7 +19,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`tone-ink ${styles.footer}`}>
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.about}>
           <Link href={ROUTES.home} aria-label="NivoCraft home" className={styles.brand}>

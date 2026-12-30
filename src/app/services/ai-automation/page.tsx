@@ -3,14 +3,14 @@ import Link from 'next/link';
 import {
   CtaBand,
   FaqList,
-  NumberedRows,
+  OfferRows,
   PageIntro,
   ProblemList,
   Section,
   TickList,
   WorkflowExample,
 } from '@/components/site/blocks';
-import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
+import { WorkCards } from '@/components/site/WorkCards';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
@@ -44,34 +44,23 @@ export default function AiAutomationPage() {
           { name: 'AI Automation', path },
         ]}
         {...intro}
+        tone="mint"
         aside={<WorkflowExample {...workflow} />}
       />
-      <Section
-        id="what-we-automate"
-        label={offerings.label}
-        title={offerings.title}
-        intro={offerings.intro}
-      >
-        <NumberedRows items={offerings.items} />
+      <Section id="what-we-automate" title={offerings.title} intro={offerings.intro}>
+        <OfferRows items={offerings.items} />
       </Section>
-      <Section
-        id="included"
-        label={deliverables.label}
-        title={deliverables.title}
-        tone="white"
-        split
-      >
+      <Section id="included" title={deliverables.title} tone="sky" split>
         <TickList items={deliverables.items} />
       </Section>
-      <Section id="limits" label={limits.label} title={limits.title} split>
+      <Section id="limits" title={limits.title} split>
         <ProblemList items={limits.items} />
       </Section>
       <Section
         id="examples"
-        label="See it working"
         title="A demonstration you can open"
         intro="Lumen Aesthetics is a fictional med spa we built to show a complete AI front desk, step by step."
-        tone="alt"
+        tone="ink"
         headExtra={
           <p className="muted">
             Industry examples: <Link href={ROUTES.industry('med-spas')}>med spas</Link> and{' '}
@@ -80,9 +69,9 @@ export default function AiAutomationPage() {
           </p>
         }
       >
-        <CaseStudyIndex slugs={['lumen-aesthetics']} />
+        <WorkCards slugs={['lumen-aesthetics']} />
       </Section>
-      <Section id="faq" label="Questions" title="AI automation questions" tone="white" split>
+      <Section id="faq" title="AI automation questions" split>
         <FaqList items={faq} />
       </Section>
       <CtaBand title={cta.title} text={cta.text} />

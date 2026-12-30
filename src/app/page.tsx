@@ -1,26 +1,23 @@
-import { CaseStudyIndex } from '@/components/site/CaseStudyIndex';
-import { ArrowLink, BookCall } from '@/components/site/Button';
+import { BookCall, TextLink } from '@/components/site/Button';
 import {
   CtaBand,
   FaqList,
   FounderNote,
-  LinkIndex,
-  NumberedRows,
-  PageIntro,
-  ProblemList,
+  HomeHero,
+  LinkTiles,
+  ProblemThread,
   Section,
+  ServicePanels,
   Steps,
-  WorkflowExample,
 } from '@/components/site/blocks';
 import { SiteFrame } from '@/components/site/SiteFrame';
+import { WorkCards } from '@/components/site/WorkCards';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
 import { FOUNDER } from '@/content/founder';
 import { HOME } from '@/content/site/home';
 import { personJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
-
-import styles from './home.module.css';
 
 export const metadata = createMetadata({ ...HOME.seo, path: ROUTES.home });
 
@@ -31,59 +28,44 @@ export default function HomePage() {
   return (
     <SiteFrame>
       <JsonLd data={personJsonLd({ name: FOUNDER.name, jobTitle: FOUNDER.role })} />
-      <PageIntro
-        label={hero.label}
+      <HomeHero
         title={hero.title}
         lede={
           <>
             <p>{hero.lede}</p>
-            <p className={styles.audience}>{hero.audience}</p>
+            <p>{hero.audience}</p>
           </>
         }
-        actions={
-          <div className={styles.heroActions}>
-            <BookCall />
-            <ArrowLink href={ROUTES.services}>See what we do</ArrowLink>
-          </div>
-        }
-        aside={<WorkflowExample {...heroWorkflow} />}
+        actions={<BookCall />}
+        workflow={heroWorkflow}
       />
 
-      <Section id="services" label={services.label} title={services.title} intro={services.intro}>
-        <NumberedRows items={services.items} />
+      <Section id="services" title={services.title} intro={services.intro}>
+        <ServicePanels items={services.items} />
       </Section>
 
-      <Section
-        id="problems"
-        label={problems.label}
-        title={problems.title}
-        intro={problems.intro}
-        tone="white"
-        split
-      >
-        <ProblemList items={problems.items} />
+      <Section id="problems" title={problems.title} intro={problems.intro} tone="sky">
+        <ProblemThread items={problems.items} />
       </Section>
 
       <Section
         id="industries"
-        label={industries.label}
         title={industries.title}
         intro={industries.intro}
-        headExtra={<ArrowLink href={ROUTES.industries}>All industries</ArrowLink>}
-        split
+        headExtra={<TextLink href={ROUTES.industries}>All industries</TextLink>}
       >
-        <LinkIndex items={industries.items} />
+        <LinkTiles items={industries.items} />
       </Section>
 
-      <Section id="work" label={work.label} title={work.title} intro={work.intro} tone="alt">
-        <CaseStudyIndex />
+      <Section id="work" title={work.title} intro={work.intro} tone="ink">
+        <WorkCards />
       </Section>
 
-      <Section id="process" label={process.label} title={process.title}>
+      <Section id="process" title={process.title}>
         <Steps steps={process.steps} />
       </Section>
 
-      <Section id="founder" label={founder.label} title={founder.title}>
+      <Section id="founder" title={founder.title} tone="coral">
         <FounderNote
           photo={FOUNDER.photo}
           name={FOUNDER.name}
@@ -93,7 +75,7 @@ export default function HomePage() {
         />
       </Section>
 
-      <Section id="faq" label={faq.label} title={faq.title} tone="alt" split>
+      <Section id="faq" title={faq.title} split>
         <FaqList items={faq.items} />
       </Section>
 

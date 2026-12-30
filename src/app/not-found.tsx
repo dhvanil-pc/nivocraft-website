@@ -27,27 +27,28 @@ const LINKS = [
 export default function NotFound() {
   return (
     <main id="main" tabIndex={-1} className={styles.page}>
-      <Link href={ROUTES.home} aria-label="NivoCraft home">
-        <Image
-          src={BRAND.logoHorizontalLight.src}
-          alt=""
-          width={BRAND.logoHorizontalLight.width}
-          height={BRAND.logoHorizontalLight.height}
-          sizes="150px"
-          className={styles.logo}
-        />
-      </Link>
-      <p className={styles.label}>Error 404</p>
-      <h1 className={styles.title}>We couldn’t find that page</h1>
-      <p className={styles.text}>The link may be old or mistyped. One of these might help:</p>
-      <ul className={styles.links}>
-        {LINKS.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href}>{link.label}</Link>
-            <span>{link.text}</span>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.inner}>
+        <Link href={ROUTES.home} aria-label="NivoCraft home">
+          <Image
+            src={BRAND.logoHorizontalDark.src}
+            alt=""
+            width={BRAND.logoHorizontalDark.width}
+            height={BRAND.logoHorizontalDark.height}
+            sizes="150px"
+            className={styles.logo}
+          />
+        </Link>
+        <h1 className={styles.title}>We couldn’t find that page</h1>
+        <p className={styles.text}>The link may be old or mistyped. One of these might help:</p>
+        <ul className={styles.links}>
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href}>{link.label}</Link>
+              <span>{link.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
   );
 }

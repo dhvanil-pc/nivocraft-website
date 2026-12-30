@@ -1,10 +1,10 @@
 .disclosure {
   max-inline-size: 38rem;
   padding: 1rem 1.25rem;
-  border-inline-start: 3px solid var(--n-accent);
-  background: var(--n-white);
+  border-radius: var(--n-radius);
+  background: var(--chip);
+  color: var(--chip-fg);
   font-size: var(--n-small);
-  color: var(--n-ink-2);
 }
 
 .figure {
@@ -15,7 +15,7 @@
 .caption {
   margin-block-start: 0.75rem;
   font-size: 0.875rem;
-  color: var(--n-muted);
+  color: var(--fg-soft);
 }
 
 .factsWrap {
@@ -35,37 +35,34 @@
 }
 
 .preview {
-  padding: 1rem;
-  background: var(--n-white);
-  border: 1px solid var(--n-line);
-  border-radius: var(--n-radius);
+  overflow: hidden;
+  border-radius: var(--n-radius-lg);
 }
 
 .screenshot {
   inline-size: 100%;
   block-size: auto;
-  border: 1px solid var(--n-line);
   border-radius: var(--n-radius);
 }
 
 .outcomes {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
   margin: 0;
-  border-block-start: 1px solid var(--n-ink);
-  padding-block-start: 1.5rem;
 }
 
 .outcomes dt {
   font-size: var(--n-small);
-  color: var(--n-muted);
+  color: var(--fg-soft);
 }
 
 .outcomes dd {
   margin: 0;
-  font-family: var(--n-serif);
-  font-size: 2.25rem;
-  line-height: 1.1;
+  font-family: var(--n-display);
+  font-size: clamp(2.75rem, 2rem + 2vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .related {

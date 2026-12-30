@@ -1,23 +1,24 @@
 .page {
-  max-inline-size: calc(46rem + 2 * var(--n-gutter));
+  max-inline-size: calc(48rem + 2 * var(--n-gutter));
   padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--n-section);
 }
 
 :global(.site) .title {
-  margin-block-end: 2rem;
+  margin-block-end: 2.5rem;
+  font-size: var(--n-h1-inner);
 }
 
 .section {
   display: grid;
   gap: 0.875rem;
   padding-block: 1.5rem;
-  border-block-start: 1px solid var(--n-line);
-  color: var(--n-ink-2);
+  border-block-start: 2px solid var(--line);
+  color: var(--fg-soft);
 }
 
 :global(.site) .heading {
-  font-family: var(--n-sans);
-  font-weight: 600;
-  font-size: 1.1875rem;
-  color: var(--n-ink);
+  font-size: var(--n-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--fg);
 }

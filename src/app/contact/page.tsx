@@ -1,5 +1,5 @@
 import { ContactForm } from '@/components/pages/ContactForm';
-import { ArrowLink, BookCall } from '@/components/site/Button';
+import { TextLink, BookCall } from '@/components/site/Button';
 import { PageIntro, TickList } from '@/components/site/blocks';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { BUSINESS } from '@/config/business';
@@ -18,12 +18,11 @@ export default function ContactPage() {
     <SiteFrame>
       <PageIntro
         crumbs={[{ name: 'Contact', path: ROUTES.contact }]}
-        label={hero.label}
         title={hero.title}
         lede={<p>{hero.description}</p>}
-        actions={<ArrowLink href="#book">Or book a 20-minute call</ArrowLink>}
+        actions={<TextLink href="#book">Or book a 20-minute call</TextLink>}
       />
-      <div className="band">
+      <div className="band tone-white">
         <div className={`wrap ${styles.grid}`}>
           <section aria-labelledby="form-title" className={styles.formCol}>
             <h2 id="form-title" className={styles.title}>
@@ -40,7 +39,11 @@ export default function ContactPage() {
             />
           </section>
           <aside className={styles.side} aria-label="Other ways to reach us">
-            <section id="book" className={styles.booking} aria-labelledby="booking-title">
+            <section
+              id="book"
+              className={`tone-mint ${styles.booking}`}
+              aria-labelledby="booking-title"
+            >
               <h2 id="booking-title" className={styles.title}>
                 {booking.title}
               </h2>
@@ -49,17 +52,13 @@ export default function ContactPage() {
               <BookCall note={false} />
             </section>
             <section aria-labelledby="email-title" className={styles.block}>
-              <h2 id="email-title" className="label">
-                Email
-              </h2>
+              <h2 id="email-title">Email</h2>
               <a href={`mailto:${BUSINESS.email}`} className={styles.email}>
                 {BUSINESS.email}
               </a>
             </section>
             <section aria-labelledby="next-title" className={styles.block}>
-              <h2 id="next-title" className="label">
-                {next.title}
-              </h2>
+              <h2 id="next-title">{next.title}</h2>
               <ol className={styles.next}>
                 {next.items.map((item) => (
                   <li key={item}>{item}</li>

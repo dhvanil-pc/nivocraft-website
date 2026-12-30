@@ -3,18 +3,12 @@ import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { SolutionPreview } from '@/components/sections/SolutionPreview';
-import { ArrowLink } from '@/components/site/Button';
-import {
-  CtaBand,
-  Facts,
-  NumberedRows,
-  PageIntro,
-  Section,
-  TickList,
-} from '@/components/site/blocks';
+import { WebsiteArt } from '@/components/site/art';
+import { TextLink } from '@/components/site/Button';
+import { CtaBand, Facts, OfferRows, PageIntro, Section, TickList } from '@/components/site/blocks';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { LumenPreview } from '@/components/visuals/LumenPreview';
+import { LumenLog } from '@/components/site/LumenLog';
 import { ROUTES } from '@/config/routes';
 import { getCaseStudy, getPublishedCaseStudies } from '@/content/case-studies';
 import { CASE_STUDIES_HUB } from '@/content/site/case-studies';
@@ -47,6 +41,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   if (!study) notFound();
 
   const path = ROUTES.caseStudy(study.slug);
+  const drawn = 'illustration' in study.featured;
   const [name] = study.title.split(': ');
   const services = study.relatedServices.flatMap(({ service, offeringIds }) =>
     getOfferings(service, offeringIds).map((offering) => ({
@@ -70,7 +65,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           { name: 'Case Studies', path: ROUTES.caseStudies },
           { name: name ?? study.title, path },
         ]}
-        label={study.label}
         title={study.title}
         lede={<p>{study.summary}</p>}
         actions={
@@ -78,17 +72,20 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <strong>{study.label}.</strong> {study.disclosure}
           </p>
         }
+        tone={drawn ? 'mint' : 'blue'}
         aside={
-          'illustration' in study.featured ? (
+          drawn ? (
             <figure className={styles.figure}>
-              <LumenPreview />
-              <figcaption>Drawn preview of the fictional clinic’s website.</figcaption>
+              <LumenLog />
+              <figcaption>Drawn preview of the demonstration’s activity log.</figcaption>
             </figure>
-          ) : undefined
+          ) : (
+            <WebsiteArt />
+          )
         }
       />
 
-      <Section id="overview" label="Overview" title="Why this project exists" split>
+      <Section id="overview" title="Why this project exists" split>
         <div className="prose">
           {study.overview.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -106,12 +103,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </div>
       </Section>
 
-      <Section id="challenges" label="The problem" title="What had to be solved" tone="white" split>
+      <Section id="challenges" title="What had to be solved" tone="mist" split>
         <TickList items={study.challenges} />
       </Section>
 
-      <Section id="solution" label="What we built" title="The parts of the system">
-        <NumberedRows
+      <Section id="solution" title="The parts of the system">
+        <OfferRows
           items={study.solution.map((item) => ({ title: item.title, text: item.description }))}
         />
       </Section>
@@ -119,10 +116,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       {study.previews.length > 0 && (
         <Section
           id="screens"
-          label="Example screens"
           title="How it looks in use"
           intro="Example screens with fictional people and dates."
-          tone="alt"
+          tone="ink"
         >
           <ul className={styles.previews}>
             {study.previews.map((preview) => (
@@ -138,7 +134,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       )}
 
       {study.screenshots.length > 0 && (
-        <Section id="screenshots" label="Screenshots" title="Inside the site" tone="alt">
+        <Section id="screenshots" title="Inside the site" tone="ink">
           <ul className={styles.screenshots}>
             {study.screenshots.map(({ caption, ...image }) => (
               <li key={image.src}>
@@ -155,8 +151,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </Section>
       )}
 
-      <Section id="implementation" label="How it was done" title="The steps we took" split>
-        <NumberedRows
+      <Section id="implementation" title="The steps we took" split>
+        <OfferRows
           compact
           items={study.implementation.map((item) => ({
             title: item.title,
@@ -166,13 +162,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </Section>
 
       {study.outcomes.length > 0 && (
-        <Section
-          id="outcomes"
-          label="What we measured"
-          title="Measured results"
-          intro={study.outcomesNote}
-          tone="white"
-        >
+        <Section id="outcomes" title="Measured results" intro={study.outcomesNote} tone="sky">
           <dl className={styles.outcomes}>
             {study.outcomes.map((outcome) => (
               <div key={outcome.label}>
@@ -184,11 +174,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </Section>
       )}
 
-      <Section id="related" label="Services used" title="Services behind this project" split>
+      <Section id="related" title="Services behind this project" split>
         <ul className={styles.related}>
           {services.map((service) => (
             <li key={service.href}>
-              <ArrowLink href={service.href}>{service.label}</ArrowLink>
+              <TextLink href={service.href}>{service.label}</TextLink>
             </li>
           ))}
         </ul>

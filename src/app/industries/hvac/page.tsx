@@ -1,7 +1,7 @@
 import {
   CtaBand,
   FaqList,
-  NumberedRows,
+  OfferRows,
   PageIntro,
   ProblemList,
   Section,
@@ -37,25 +37,19 @@ export default function HvacPage() {
           { name: 'HVAC Companies', path },
         ]}
         {...intro}
+        tone="sky"
         aside={<WorkflowExample {...workflow} />}
       />
-      <Section id="gaps" label={problems.label} title={problems.title} tone="white" split>
+      <Section id="gaps" title={problems.title} split>
         <ProblemList items={problems.items} />
       </Section>
-      <Section id="what-we-set-up" label={services.label} title={services.title}>
-        <NumberedRows items={services.items} />
+      <Section id="what-we-set-up" title={services.title} tone="mist">
+        <OfferRows items={services.items} />
       </Section>
-      <Section
-        id="safety"
-        label={safety.label}
-        title={safety.title}
-        intro={safety.intro}
-        tone="alt"
-        split
-      >
+      <Section id="safety" title={safety.title} intro={safety.intro} tone="coral" split>
         <ProblemList items={safety.items} />
       </Section>
-      <Section id="faq" label="Questions" title="Questions from HVAC owners" split>
+      <Section id="faq" title="Questions from HVAC owners" split>
         <FaqList items={faq} />
       </Section>
       <CtaBand title={cta.title} text={cta.text} />

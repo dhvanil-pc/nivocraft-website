@@ -61,7 +61,7 @@ export function MobileMenu({ items, cta }: { items: SiteNavItem[]; cta: CtaConte
         <span className={styles.bars} aria-hidden="true" data-open={open || undefined} />
         <span className={styles.toggleText}>Menu</span>
       </button>
-      <div id="mobile-menu" className={styles.panel} hidden={!open}>
+      <div id="mobile-menu" className={`tone-ink ${styles.panel}`} hidden={!open}>
         <nav aria-label="Mobile">
           <ul className={styles.list}>
             {items.map((item) => (
