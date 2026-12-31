@@ -6,7 +6,7 @@ import { type CaseStudy } from '@/types/content';
  */
 export const NIVOCRAFT_WEBSITE: CaseStudy = {
   slug: 'nivocraft-website',
-  status: 'published',
+  status: 'draft',
   title: 'NivoCraft: From One Landing Page to a Full Agency Website',
   industry: 'Web and automation agency',
   category: 'website-development',

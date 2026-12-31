@@ -3,7 +3,7 @@ import { type CaseStudy } from '@/types/content';
 /** Demonstration project: a fictional clinic with fictional patients. Never present it as a client. */
 export const LUMEN_AESTHETICS: CaseStudy = {
   slug: 'lumen-aesthetics',
-  status: 'published',
+  status: 'draft',
   title: 'Lumen Aesthetics: AI Receptionist and Appointment Automation',
   industry: 'Med spa',
   category: 'ai-automation',

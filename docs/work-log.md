@@ -137,3 +137,10 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - New shared sections: `Problems`, `ServiceLanes` for three services, `Checklist`, `CompareTable` (stacks on phones), `RelatedPages`, `TextSection`, and the AI Consulting parts.
 - Med Spas page: header, main and footer HTML and every style rule it uses are the same as before.
 - Not measured: Lighthouse and a real browser view. Playwright's browser tests are updated but only the request-based ones were run.
+
+## 2026-12-31: One client case study and work-first copy (branch `V2`, not deployed)
+
+- Shubh Global Trade published as the only case study, with 8 screenshots: 3 of the live site and 5 of the admin panel taken from a local copy on sample data (no real customers, panel address never shown). Lumen Aesthetics and NivoCraft website set to draft; their URLs redirect (308) to the new study.
+- Copy on home, About, Contact, Services overview and the case studies page now leads with what we build and what it does for the business, not with the founder.
+- Med Spas page: its case study section no longer shows, because Lumen was its only study. Nothing else on it changed.
+- Checks: `npm run test`, `npm run build`, `npm run test:e2e` (161 passed, 35 mobile duplicates skipped). Not measured: Lighthouse on shubhglobaltrade.com, because this environment blocks that host.

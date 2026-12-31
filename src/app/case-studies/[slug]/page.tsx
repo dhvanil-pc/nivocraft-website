@@ -52,9 +52,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <JsonLd
         data={caseStudyJsonLd({
           name: study.title,
-          description: study.disclosure,
+          description: study.summary,
           path,
           about: study.industry,
+          image: 'image' in study.featured ? study.featured.image.src : undefined,
         })}
       />
       <PageHero

@@ -24,7 +24,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
     description:
       'We plan, write, design and build fast websites that explain what you do in plain words and make it easy to call, book or ask for a quote. You own the site, the domain and the code.',
     primaryCta: DISCOVERY_CTA,
-    secondaryCta: { label: 'See How We Build', href: ROUTES.caseStudy('nivocraft-website') },
+    secondaryCta: { label: 'See a Client Project', href: ROUTES.caseStudy('shubh-global-trade') },
     assurances: ['Designed for phones first', 'You own the finished site'],
   },
   offerings: {
@@ -294,11 +294,11 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
     ],
   },
   caseStudies: {
-    eyebrow: 'Our own site',
-    headline: [{ text: 'See ' }, { text: 'how we build', accent: true }],
+    eyebrow: 'Client work',
+    headline: [{ text: 'A website that ' }, { text: 'brings in quote requests', accent: true }],
     description:
-      'Our own website is built the way we build for clients. Read how it was planned and tested, then click around it yourself.',
-    slugs: ['nivocraft-website'],
+      'A product website and private admin panel for a water treatment company: pages that rank locally, quote requests with the right details and an inbox the owner runs alone.',
+    slugs: ['shubh-global-trade'],
     link: {
       label: 'Need the site to book and follow up too? See AI automation',
       href: ROUTES.service('ai-automation'),

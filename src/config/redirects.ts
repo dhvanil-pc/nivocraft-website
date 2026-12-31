@@ -13,4 +13,15 @@ export interface RedirectRule {
 export const REDIRECTS: readonly RedirectRule[] = [
   { source: '/privacy-policy', destination: ROUTES.privacyPolicy, permanent: true },
   { source: '/terms-of-service', destination: ROUTES.termsAndConditions, permanent: true },
+  // Case studies taken down in favor of the Shubh Global Trade client project.
+  {
+    source: '/case-studies/lumen-aesthetics',
+    destination: ROUTES.caseStudy('shubh-global-trade'),
+    permanent: true,
+  },
+  {
+    source: '/case-studies/nivocraft-website',
+    destination: ROUTES.caseStudy('shubh-global-trade'),
+    permanent: true,
+  },
 ];

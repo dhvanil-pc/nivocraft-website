@@ -2,27 +2,27 @@ import { type AboutPageContent } from '@/types/sections';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from './cta';
 
-/** Verified facts only: founded 2026, one-person studio, no office, awards or client counts. */
+/** Verified facts only: founded 2026, run by Dhvanil Patel; no office, awards or client counts. */
 export const ABOUT: AboutPageContent = {
   seo: {
-    title: 'About NivoCraft: Founder-Led AI & Web Studio',
+    title: 'About NivoCraft: AI Automation & Website Studio',
     description:
-      'NivoCraft is a founder-led studio, started in 2026, building AI automation and websites and giving AI advice to U.S. service businesses. Meet Dhvanil Patel.',
+      'NivoCraft builds websites, admin panels and AI automation that bring in enquiries and cut admin for service businesses. See how we work and who leads it.',
   },
   hero: {
     headline: [
-      { text: 'A small studio where you talk to ' },
-      { text: 'the person doing the work', accent: true },
+      { text: 'We build the systems that ' },
+      { text: 'bring in work and keep it moving', accent: true },
     ],
     description:
-      'NivoCraft builds AI automation and websites, and gives practical AI advice, for service businesses in the United States. It was started in 2026 by Dhvanil Patel and is a one-person studio: the founder plans, builds and supports every project.',
+      'NivoCraft builds websites, custom admin panels and AI automation for service businesses: pages that turn searches into enquiries, and workflows that answer, book and follow up so fewer customers slip away.',
     primaryCta: DISCOVERY_CTA,
   },
   facts: [
     { term: 'Founded', value: '2026' },
-    { term: 'Team', value: 'One person: Dhvanil Patel, founder' },
-    { term: 'Serves', value: 'U.S. service businesses' },
-    { term: 'Services', value: 'AI automation, websites, AI consulting' },
+    { term: 'Builds', value: 'Websites, admin panels, AI automation' },
+    { term: 'For', value: 'Service businesses, U.S. first' },
+    { term: 'Led by', value: 'Dhvanil Patel' },
   ],
   story: {
     eyebrow: 'Why NivoCraft exists',
@@ -33,7 +33,7 @@ export const ABOUT: AboutPageContent = {
     paragraphs: [
       'Larger companies have staff whose whole job is answering inquiries quickly, following up and keeping records clean. A med spa with two people at the front desk, or an HVAC company where the owner still answers the phone, usually doesn’t.',
       'Good automation and a clear website close much of that gap, but only if they’re built around how the business really works. That’s the job NivoCraft takes on: start with the problem, build the smallest useful thing, and hand it over in a form the owner controls.',
-      'We’re a young company, so we’d rather show our work than inflate it. Every case study says plainly whether it’s a demonstration, our own site or client work.',
+      'You can see it in our client work: for Shubh Global Trade we built a product website that brings in quote requests and an admin panel where the owner answers every enquiry and updates the site without a developer.',
     ],
   },
   principles: {
@@ -72,11 +72,11 @@ export const ABOUT: AboutPageContent = {
     ],
   },
   founder: {
-    eyebrow: 'The founder',
-    headline: [{ text: 'Meet ' }, { text: 'Dhvanil', accent: true }],
+    eyebrow: 'Who leads your project',
+    headline: [{ text: 'One contact, ' }, { text: 'start to finish', accent: true }],
     paragraphs: [
-      'I started NivoCraft to build the kind of systems I wish every small business had: websites that explain clearly what you do, and automations that make sure no inquiry gets forgotten.',
-      'When you work with NivoCraft, you work with me from the first call to handover. I explain each decision in plain English and tell you when something isn’t worth doing.',
+      'Dhvanil Patel leads every NivoCraft project, from the first call to handover. You always know who is building your system and whom to ask.',
+      'Each decision is explained in plain English, and if something isn’t worth the money, you hear that before you pay for it.',
     ],
   },
   finalCta: {

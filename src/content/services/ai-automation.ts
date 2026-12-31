@@ -36,7 +36,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
     description:
       'We build systems that answer new inquiries in minutes, offer open times, remind people of appointments, follow up with leads who go quiet and keep your records current. Your team handles the conversations that need a person.',
     primaryCta: DISCOVERY_CTA,
-    secondaryCta: { label: 'See a Demonstration', href: ROUTES.caseStudy('lumen-aesthetics') },
+    secondaryCta: { label: 'See What We Automate', href: '#offerings' },
     assurances: ['You approve every message', 'Works with your current tools where supported'],
   },
   offerings: {
@@ -282,8 +282,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   journey: {
     eyebrow: 'One inquiry, start to finish',
     headline: [{ text: 'A consultation inquiry ' }, { text: 'after closing', accent: true }],
-    description:
-      'An illustration based on our Lumen Aesthetics demonstration, which uses a fictional clinic and fictional patients.',
+    description: 'An illustration with a fictional clinic and fictional patients.',
     disclosure: 'Example with fictional details',
     steps: [
       {
@@ -334,11 +333,11 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
     note: 'Availability depends on your plan, your provider’s rules and what your software allows. Not sure about yours? Bring the name to the call.',
   },
   caseStudies: {
-    eyebrow: 'See it working',
-    headline: [{ text: 'A demonstration ' }, { text: 'you can open', accent: true }],
+    eyebrow: 'Client work',
+    headline: [{ text: 'Every enquiry tracked ' }, { text: 'to a reply', accent: true }],
     description:
-      'Lumen Aesthetics is a fictional med spa we built to show a complete AI front desk, step by step.',
-    slugs: ['lumen-aesthetics'],
+      'For Shubh Global Trade, each quote request reaches the owner by email and lands in one inbox with a status and a follow-up date, so no lead is forgotten.',
+    slugs: ['shubh-global-trade'],
   },
   limits: {
     eyebrow: 'Clear limits',

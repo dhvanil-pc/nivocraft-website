@@ -11,7 +11,6 @@ test.describe('med spa page sections', () => {
       'Where med spas lose bookings',
       'How our AI receptionist helps your med spa book more consultations',
       'Your clinic. Your control',
-      'See it in a demonstration clinic',
       'Med spa website development that',
       'Ready to see it working',
       'From strategy call to',

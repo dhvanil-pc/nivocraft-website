@@ -5,8 +5,8 @@ import { DISCOVERY_CTA, DISCOVERY_NOTE } from './cta';
 import { FOUNDER } from './founder';
 
 /**
- * Home page copy. Verified facts only: NivoCraft was founded in 2026, is a one-person studio and has
- * no published client results yet, so trust comes from process, scope and inspectable work.
+ * Home page copy. Lead with the work and what it does for the business. Verified facts only:
+ * NivoCraft was founded in 2026, and its one published client project is Shubh Global Trade.
  */
 export const HOME: HomePageContent = {
   seo: {
@@ -26,7 +26,7 @@ export const HOME: HomePageContent = {
       { text: 'answer, book and follow up for you.', accent: true },
     ],
     description:
-      'NivoCraft is a founder-led studio. We build the website your customers find, the automations that reply and book when your team is busy, and we give straight advice on where AI is worth paying for.',
+      'We build websites that turn visitors into calls and quote requests, and automations that reply, book and follow up while your team is busy. You get more booked work without more admin.',
     primaryCta: DISCOVERY_CTA,
     secondaryCta: { label: 'See What We Do', href: '#services' },
     assurances: ['Free 20-minute video call', 'Med spas and HVAC companies first'],
@@ -241,11 +241,14 @@ export const HOME: HomePageContent = {
     ],
   },
   caseStudies: {
-    eyebrow: 'Work you can inspect',
-    headline: [{ text: 'Projects, each ' }, { text: 'labeled for what it is', accent: true }],
+    eyebrow: 'Client work',
+    headline: [
+      { text: 'A website and admin panel ' },
+      { text: 'that run a business', accent: true },
+    ],
     description:
-      'NivoCraft started in 2026, so we don’t have client results to quote yet. Instead, every project says plainly what it is, and you can open each one.',
-    slugs: ['lumen-aesthetics', 'nivocraft-website'],
+      'Shubh Global Trade sells and services RO plants and water softeners. We built the site that brings in their quote requests and the panel where the owner answers each one.',
+    slugs: ['shubh-global-trade'],
     link: { label: 'All case studies', href: ROUTES.caseStudies },
   },
   howItWorks: {
@@ -279,9 +282,9 @@ export const HOME: HomePageContent = {
     ],
   },
   about: {
-    eyebrow: 'Who you work with',
-    headline: [{ text: 'You talk to the person ' }, { text: 'doing the work', accent: true }],
-    body: 'I’m Dhvanil, and I started NivoCraft in 2026. When you book a call, you speak with me. When you have a question halfway through a project, you ask me. I’d rather show you what I’ve built than make claims about it.',
+    eyebrow: 'Why NivoCraft',
+    headline: [{ text: 'Built around ' }, { text: 'how your business runs', accent: true }],
+    body: 'We start with where you lose time or customers, then build the smallest system that fixes it: a site that brings in enquiries, an inbox that tracks every reply, or a workflow that books and reminds on its own. One accountable contact from the first call to handover.',
     founder: FOUNDER,
     differencesTitle: [{ text: 'What you can ' }, { text: 'count on', accent: true }],
     differences: [
@@ -293,7 +296,7 @@ export const HOME: HomePageContent = {
       {
         icon: 'MessageCircle',
         title: 'Plain explanations',
-        description: 'Each decision explained in everyday English while I build.',
+        description: 'Each decision explained in everyday English as we build.',
       },
       {
         icon: 'UserCheck',
@@ -339,9 +342,9 @@ export const HOME: HomePageContent = {
           'You do. Accounts, domains and software subscriptions are set up in your name wherever possible, and you get the logins and documentation at handover.',
       },
       {
-        question: 'Can you show results from past clients?',
+        question: 'Can I see work you’ve done for a client?',
         answer:
-          'Not yet. NivoCraft was founded in 2026. Our case studies are a labeled demonstration and our own website, and we’ll add client projects only with real, measured results and the client’s permission.',
+          'Yes. Our case study for Shubh Global Trade shows the website and admin panel we built, with screenshots. We publish client work only with permission, and quote numbers only when they have been measured.',
       },
     ],
   },

@@ -166,10 +166,11 @@ export interface ArticleJsonLdInput {
   description: string;
   path: string;
   about: string;
+  image?: string;
 }
 
 /** A case study page. It is described as NivoCraft's own work, never as a client endorsement. */
-export function caseStudyJsonLd({ name, description, path, about }: ArticleJsonLdInput) {
+export function caseStudyJsonLd({ name, description, path, about, image }: ArticleJsonLdInput) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -177,6 +178,7 @@ export function caseStudyJsonLd({ name, description, path, about }: ArticleJsonL
     description,
     about,
     url: absoluteUrl(path),
+    ...(image && { image: absoluteUrl(image) }),
     creator: { '@id': ORGANIZATION_ID },
   } satisfies JsonLdObject;
 }

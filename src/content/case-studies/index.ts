@@ -6,9 +6,9 @@ import { SHUBH_GLOBAL_TRADE } from './shubh-global-trade';
 
 /** Case study registry. Drafts stay out of every page, menu, sitemap and build output. */
 const CASE_STUDIES: readonly CaseStudy[] = [
+  SHUBH_GLOBAL_TRADE,
   LUMEN_AESTHETICS,
   NIVOCRAFT_WEBSITE,
-  SHUBH_GLOBAL_TRADE,
 ];
 
 export function getPublishedCaseStudies(): readonly CaseStudy[] {

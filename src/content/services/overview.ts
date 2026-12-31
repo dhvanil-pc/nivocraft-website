@@ -109,8 +109,9 @@ export const SERVICES_PAGE: ServicesPageContent = {
       },
       {
         icon: 'UserCheck',
-        title: 'One person accountable',
-        description: 'Whatever the mix, you deal with the founder from the first call to handover.',
+        title: 'One contact accountable',
+        description:
+          'Whatever the mix, one person owns your project from the first call to handover.',
       },
     ],
   },

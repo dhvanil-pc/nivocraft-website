@@ -5,12 +5,12 @@ export const CONTACT = {
   seo: {
     title: 'Contact NivoCraft or Book a Discovery Call',
     description:
-      'Contact NivoCraft about AI automation, a website or AI consulting, or book a free 20-minute discovery call. You’ll hear back from the founder directly.',
+      'Contact NivoCraft about AI automation, a website or AI consulting, or book a free 20-minute discovery call. Get a clear first step for your business.',
   } satisfies SeoMeta,
   hero: {
     headline: [{ text: 'Tell us ' }, { text: 'what you’re working on', accent: true }],
     description:
-      'Write to us or pick a time to talk. Either way, you’ll hear from Dhvanil, the founder.',
+      'Tell us where you lose time or customers. Write to us or pick a time to talk, and we’ll suggest the first thing worth fixing.',
   },
   form: {
     title: 'Send a message',

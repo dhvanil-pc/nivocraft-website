@@ -9,8 +9,7 @@ export const PAGES = [
   '/industries/med-spas/',
   '/industries/hvac/',
   '/case-studies/',
-  '/case-studies/lumen-aesthetics/',
-  '/case-studies/nivocraft-website/',
+  '/case-studies/shubh-global-trade/',
   '/about/',
   '/contact/',
 ] as const;

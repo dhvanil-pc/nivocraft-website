@@ -107,7 +107,7 @@ test.describe('every page', () => {
 test('unknown addresses and unpublished case studies return the custom 404 page', async ({
   page,
 }) => {
-  for (const path of ['/this-page-does-not-exist/', '/case-studies/shubh-global-trade/']) {
+  for (const path of ['/this-page-does-not-exist/', '/case-studies/no-such-project/']) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('find that page');
@@ -115,9 +115,21 @@ test('unknown addresses and unpublished case studies return the custom 404 page'
   }
 });
 
-test('the unpublished project is not mentioned anywhere', async ({ request }) => {
+test('the retired case studies redirect and are not mentioned anywhere', async ({ request }) => {
+  for (const slug of ['lumen-aesthetics', 'nivocraft-website']) {
+    const response = await request.get(`/case-studies/${slug}/`, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()['location']).toContain('/case-studies/shubh-global-trade/');
+  }
   for (const path of [...PAGES, '/sitemap.xml']) {
-    expect(await (await request.get(path)).text(), path).not.toMatch(/shubh/i);
+    const html = await (await request.get(path)).text();
+    expect(html, path).not.toMatch(/case-studies\/(lumen-aesthetics|nivocraft-website)/);
+  }
+});
+
+test('the admin panel address of the client project is never published', async ({ request }) => {
+  for (const path of [...PAGES, '/sitemap.xml']) {
+    expect(await (await request.get(path)).text(), path).not.toMatch(/sgtadmin/i);
   }
 });
 
@@ -176,7 +188,7 @@ test.describe('seo infrastructure', () => {
       '/services/ai-consulting/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/industries/med-spas/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/industries/hvac/': ['Service', 'BreadcrumbList', 'FAQPage'],
-      '/case-studies/lumen-aesthetics/': ['CreativeWork', 'BreadcrumbList'],
+      '/case-studies/shubh-global-trade/': ['CreativeWork', 'BreadcrumbList'],
       '/about/': ['Person', 'BreadcrumbList'],
     };
     for (const [path, types] of Object.entries(expected)) {

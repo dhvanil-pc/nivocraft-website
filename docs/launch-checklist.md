@@ -34,6 +34,7 @@ message yourself and confirm that it arrives.
   add the routes to `PUBLISHED_STATIC_ROUTES` and link them as live.
 - Demo video: add `demo.video.src` in `src/content/industries/med-spas.ts` and
   turn the section back on in `src/app/industries/med-spas/page.tsx`. It is hidden until then.
-- Case studies: Shubh Global Trade stays a draft (`src/content/case-studies/shubh-global-trade.ts`) until
-  the client approves publication and the details are checked.
+- Case studies: Shubh Global Trade is the only published study (owner approved, 31 Dec 2026). Lumen
+  Aesthetics and the NivoCraft website are drafts and their old URLs redirect to it. Add measured
+  results to its `outcomes` only after a Lighthouse run on shubhglobaltrade.com.
 - Optional: LinkedIn/Instagram URLs, analytics, a Lighthouse run on the production build.
