@@ -308,12 +308,6 @@
   /* Pinned, the heading moves into the left column so heading, options and preview all fit in
      the window below the navbar. Unpinned, it spans the top, which keeps the height steady
      while the selected description changes. */
-  .pinned .layout {
-    grid-template-areas:
-      'heading stage'
-      'tabs stage';
-    row-gap: var(--space-8);
-  }
 
   .pinned .stage {
     align-self: center;

@@ -15,9 +15,9 @@
   --brand-light-border: #dce5e3;
 
   /* Surfaces and text (design system: backgrounds, surfaces, text) */
-  --color-bg: var(--brand-white);
-  --color-bg-subtle: #f7fafc;
-  --color-surface-tint: #f0f8f6;
+  --color-bg: #fbfaf7;
+  --color-bg-subtle: #f3f2ed;
+  --color-surface-tint: #eef2ee;
   --color-bg-muted: #eef3f8;
   --color-bg-inverse: var(--brand-midnight-navy);
   --color-surface: var(--brand-white);
@@ -34,7 +34,7 @@
   --color-mint: var(--brand-electric-mint);
   --color-mint-hover: #99f6e4;
   --color-mint-pressed: #2dd4bf;
-  --color-border: var(--brand-light-border);
+  --color-border: #e2e0d8;
   --color-border-strong: #9fb1b8;
   --color-border-dark: #355764;
   --color-line-dark: #1c3a48;
@@ -46,7 +46,9 @@
   /* Typography: Manrope for headings, Inter for body (loaded via next/font in layout.tsx) */
   --font-sans:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-display: var(--font-manrope), var(--font-sans);
+  --font-display: var(--font-sans);
+  /* Editorial display face for page and section headlines (h1, h2). */
+  --font-serif: var(--font-instrument), 'Iowan Old Style', Georgia, serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
 
   --font-size-xs: 0.75rem;
@@ -55,8 +57,8 @@
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
   --font-size-2xl: 1.5rem;
-  --font-size-3xl: clamp(2.125rem, 1.45rem + 1.9vw, 3.125rem);
-  --font-size-4xl: clamp(2.5rem, 1.6rem + 3.5vw, 4rem);
+  --font-size-3xl: clamp(2.375rem, 1.55rem + 2.4vw, 3.5rem);
+  --font-size-4xl: clamp(2.75rem, 1.6rem + 4vw, 4.75rem);
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -114,7 +116,7 @@
   --shadow-md: 0 8px 24px rgb(11 31 42 / 0.08);
   --shadow-lg: 0 16px 40px rgb(11 31 42 / 0.12);
   --shadow-nav: 0 8px 32px rgb(11 31 42 / 0.14);
-  --shadow-hover: 0 12px 32px rgb(11 31 42 / 0.1);
+  --shadow-hover: 0 10px 28px rgb(11 31 42 / 0.08);
   --shadow-dark: 0 8px 24px rgb(0 0 0 / 0.18);
   --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-focus-ring);
 
@@ -142,7 +144,7 @@
 
   /* Component surfaces and text from the design handoff (named by role) */
   --color-text-meta: #4a5f68;
-  --color-border-soft: #e3ebe9;
+  --color-border-soft: #e6e4dc;
   --color-text-inverse-muted: #b8c6ca;
   --color-accent-dashed: #7fc8ba;
   --color-surface-soft: #f6f9f8;
@@ -152,12 +154,12 @@
   --color-text-inverse-dim: #c6d4d6;
   --color-mint-border: #9fe3d6;
   --color-text-body: #2b414b;
-  --color-bg-hero: #f5faf8;
+  --color-bg-hero: #fbfaf7;
   --color-surface-icon: #f1f6f5;
   --color-bubble-in: #f0f3f4;
   --color-pipeline: #eef3f5;
   --color-bubble-in-alt: #eef2f1;
-  --color-border-header: #e6eeec;
+  --color-border-header: #e6e4dc;
   --color-placeholder: #e3ebe8;
   --color-text-days: #cfe0e2;
   --color-border-item: #cfdbe0;
@@ -184,11 +186,7 @@
   --color-cta-glow-2: color-mix(in srgb, var(--color-cta-glow-1) 70%, var(--color-bg-inverse));
   --color-cta-glow-3: color-mix(in srgb, var(--color-cta-glow-1) 38%, var(--color-bg-inverse));
   /* The soft teal glow rising from the bottom edge, shared by every dark section. */
-  --glow-section-bottom: radial-gradient(
-    ellipse 60% 55% at 50% 100%,
-    color-mix(in srgb, var(--color-accent) 30%, transparent),
-    transparent 72%
-  );
+  --glow-section-bottom: linear-gradient(transparent, transparent);
   --color-cta-glow-4: color-mix(in srgb, var(--color-cta-glow-1) 14%, var(--color-bg-inverse));
   --color-footer-start: #123341;
   --color-footer-middle: #0d3443;
@@ -234,7 +232,7 @@
   --button-height: 3.25rem;
   --button-height-sm: 2.75rem;
   --button-padding-inline: var(--space-7);
-  --button-radius: var(--radius-pill);
+  --button-radius: var(--radius-sm);
   --button-font-weight: var(--font-weight-semibold);
   --button-primary-bg: var(--brand-deep-teal);
   --button-primary-bg-hover: var(--color-accent-strong);

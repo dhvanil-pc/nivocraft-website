@@ -1,4 +1,4 @@
-import { Inter, Manrope } from 'next/font/google';
+import { Instrument_Serif, Inter } from 'next/font/google';
 import { type Metadata, type Viewport } from 'next';
 import { type ReactNode } from 'react';
 
@@ -12,16 +12,16 @@ import '@/styles/globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-inter',
 });
 
-const manrope = Manrope({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
+  weight: '400',
+  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-manrope',
+  variable: '--font-instrument',
 });
 
 export const metadata: Metadata = rootMetadata;
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang={SITE.language} className={`${inter.variable} ${manrope.variable}`}>
+    <html lang={SITE.language} className={`${inter.variable} ${instrumentSerif.variable}`}>
       <body id="top">
         <a href="#main" className="skip-link">
           Skip to content

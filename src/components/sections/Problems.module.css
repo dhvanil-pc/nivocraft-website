@@ -1,24 +1,23 @@
 .section {
-  background: var(--color-bg-challenges);
+  background: var(--color-bg-subtle);
 }
 
+/* A ruled ledger: each row reads problem, why it costs you, what we do. No cards. */
 .list {
   display: grid;
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
+  border-block-end: var(--border-width) solid var(--color-border-strong);
+  counter-reset: problem;
 }
 
 .item {
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid color-mix(in srgb, var(--color-border-item) 70%, transparent);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  padding-block: var(--space-7);
+  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 .icon {
@@ -27,20 +26,26 @@
   place-items: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-challenge-icon-bg);
-  color: var(--color-challenge-icon);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
 }
 
 .problem {
+  margin: 0;
   font-size: 1.25rem;
-  font-weight: var(--font-weight-heavy);
-  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.015em;
   line-height: 1.3;
 }
 
 .detail {
-  margin-block-start: var(--space-1);
+  margin: 0;
   color: var(--color-text-body);
 }
 
@@ -48,15 +53,26 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-2);
-  margin-block-start: var(--space-3);
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--color-border-soft);
+  margin: 0;
   color: var(--color-accent-strong);
   font-weight: var(--font-weight-medium);
 }
 
 .fix svg {
   margin-block-start: 0.25rem;
+}
+
+@media (min-width: 1024px) {
+  .item {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+    column-gap: var(--space-10);
+    align-items: start;
+  }
 }
 
 @media (max-width: 479px) {

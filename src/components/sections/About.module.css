@@ -176,7 +176,7 @@
 }
 
 .differencesTitle .accent {
-  color: var(--color-mint);
+  font-style: italic;
 }
 
 .differencesTitle::after {

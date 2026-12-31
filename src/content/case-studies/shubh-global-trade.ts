@@ -107,6 +107,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'A product page: capacity in the headline and three ways to ask.',
+      illustrates: 0,
     },
     {
       src: `${IMAGES}/website-quote-request-form.webp`,
@@ -114,6 +115,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'The quote form, with help for choosing the right size.',
+      illustrates: 1,
     },
     {
       src: `${IMAGES}/admin-dashboard-enquiries.webp`,
@@ -121,6 +123,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'The admin Dashboard: today’s enquiries first (sample data).',
+      illustrates: 2,
     },
     {
       src: `${IMAGES}/admin-enquiry-inbox.webp`,
@@ -128,6 +131,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'Every enquiry in one list, by status (sample data).',
+      illustrates: 2,
     },
     {
       src: `${IMAGES}/admin-enquiry-details.webp`,
@@ -135,6 +139,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'One enquiry: call back, set the status, plan a follow-up (sample data).',
+      illustrates: 2,
     },
     {
       src: `${IMAGES}/admin-product-editor-live-preview.webp`,
@@ -142,6 +147,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'Editing a product with a live preview of the card.',
+      illustrates: 3,
     },
     {
       src: `${IMAGES}/admin-seo-settings.webp`,
@@ -149,6 +155,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
       width: 1440,
       height: 900,
       caption: 'Search settings: how each page appears in Google.',
+      illustrates: 4,
     },
   ],
   previews: [],

@@ -1,24 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { type Metadata } from 'next';
+import { type ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 
 import { PageFrame } from '@/components/layout/PageFrame';
 import { CaseStudyVisual } from '@/components/sections/CaseStudyCards';
-import { Checklist } from '@/components/sections/Checklist';
-import { DefinitionList } from '@/components/sections/DefinitionList';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { PageHero } from '@/components/sections/PageHero';
 import { SolutionPreview } from '@/components/sections/SolutionPreview';
+import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { Headline } from '@/components/ui/Headline';
 import { Icon } from '@/components/ui/Icon';
-import { Section } from '@/components/ui/Section';
 import { ROUTES } from '@/config/routes';
 import { getCaseStudy, getPublishedCaseStudies } from '@/content/case-studies';
 import { CASE_STUDIES_PAGE } from '@/content/case-studies/overview';
 import { getOfferings, getService } from '@/content/services';
 import { caseStudyJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
+import { type CaseStudy } from '@/types/content';
+import { type HeadlineSegment } from '@/types/sections';
 
 import styles from './page.module.css';
 
@@ -39,13 +40,77 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   return createMetadata({ ...study.seo, path: ROUTES.caseStudy(study.slug) });
 }
 
-/** Reusable case study template. Sections without content are left out. */
+type Screenshot = CaseStudy['screenshots'][number];
+
+/** A chapter of the story: a numbered rule, an h2 and its body in one reading column. */
+function Chapter({
+  id,
+  number,
+  eyebrow,
+  headline,
+  tone,
+  children,
+}: {
+  id: string;
+  number: string;
+  eyebrow: string;
+  headline: HeadlineSegment[];
+  tone?: 'paper' | 'navy';
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`${styles.chapter} ${tone === 'navy' ? styles.navy : ''}`}
+    >
+      <div className={styles.column}>
+        <p className={styles.chapterLabel}>
+          <span aria-hidden="true">{number}</span> {eyebrow}
+        </p>
+        <h2 id={`${id}-title`} className={styles.chapterTitle}>
+          <Headline segments={headline} accentClassName={styles.accent} />
+        </h2>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** A screenshot set wider than the text, so interface details stay readable. */
+function Figure({ shot, priority }: { shot: Screenshot; priority?: boolean }) {
+  return (
+    <figure className={styles.figure}>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        priority={priority}
+        sizes="(min-width: 1200px) 1100px, 100vw"
+        className={styles.shot}
+      />
+      <figcaption className={styles.caption}>{shot.caption}</figcaption>
+    </figure>
+  );
+}
+
+/** Reusable case study template, laid out as an article. Sections without content are left out. */
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const study = getCaseStudy((await params).slug);
   if (!study) notFound();
 
   const path = ROUTES.caseStudy(study.slug);
   const [name, subtitle] = study.title.split(': ');
+  const gallery = study.screenshots.filter((shot) => shot.illustrates === undefined);
+  const facts = [
+    { term: 'Client', value: name ?? study.title },
+    { term: 'Industry', value: study.industry },
+    { term: 'Service', value: getService(study.category).name },
+    { term: 'Tools', value: study.tools.join(', ') },
+  ];
+  let chapter = 0;
+  const next = () => String(++chapter).padStart(2, '0');
 
   return (
     <PageFrame>
@@ -58,185 +123,206 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           image: 'image' in study.featured ? study.featured.image.src : undefined,
         })}
       />
-      <PageHero
-        content={{
-          headline: [{ text: `${name}: ` }, { text: subtitle ?? '', accent: true }],
-          description: study.summary,
-        }}
-        breadcrumbs={[
-          { name: 'Case Studies', path: ROUTES.caseStudies },
-          { name: name ?? study.title, path },
-        ]}
-        visual={<CaseStudyVisual study={study} priority />}
-      >
-        <p className={styles.disclosure}>
-          <strong>{study.label}.</strong> {study.disclosure}
-        </p>
-      </PageHero>
 
-      <Section
-        id="overview"
-        intro={{
-          eyebrow: 'Overview',
-          headline: [{ text: 'Why this ' }, { text: 'project exists', accent: true }],
-        }}
-        layout="split"
-      >
-        <div className={styles.prose}>
-          {study.overview.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        <dl className={styles.facts}>
-          <div>
-            <dt>Type</dt>
-            <dd>{study.label}</dd>
+      <article>
+        <header className={styles.hero}>
+          <div className={styles.column}>
+            <Breadcrumbs
+              items={[
+                { name: 'Case Studies', path: ROUTES.caseStudies },
+                { name: name ?? study.title, path },
+              ]}
+            />
+            <p className={styles.kicker}>{study.label}</p>
+            <h1 className={styles.title}>
+              {name}
+              {subtitle && (
+                <>
+                  : <span className={styles.accent}>{subtitle}</span>
+                </>
+              )}
+            </h1>
+            <p className={styles.lead}>{study.summary}</p>
           </div>
-          <div>
-            <dt>Industry</dt>
-            <dd>{study.industry}</dd>
+          <div className={styles.heroVisual}>
+            <CaseStudyVisual study={study} priority />
           </div>
-          <div>
-            <dt>Service</dt>
-            <dd>{getService(study.category).name}</dd>
-          </div>
-          <div>
-            <dt>Tools</dt>
-            <dd>{study.tools.join(', ')}</dd>
-          </div>
-        </dl>
-      </Section>
-
-      <Checklist
-        id="challenges"
-        issues
-        content={{
-          eyebrow: 'The problem',
-          headline: [{ text: 'What had ' }, { text: 'to be solved', accent: true }],
-          items: study.challenges,
-        }}
-      />
-
-      <DefinitionList
-        id="solution"
-        content={{
-          eyebrow: 'What we built',
-          headline: [{ text: 'The parts ' }, { text: 'of the system', accent: true }],
-          items: study.solution,
-        }}
-      />
-
-      {study.previews.length > 0 && (
-        <Section
-          id="screens"
-          intro={{
-            eyebrow: 'Example screens',
-            headline: [{ text: 'How it looks ' }, { text: 'in use', accent: true }],
-            description: 'Example screens with fictional people and dates.',
-          }}
-          tone="tint"
-        >
-          <ul className={styles.previews}>
-            {study.previews.map((preview) => (
-              <li key={preview.caption}>
-                <div className={styles.preview}>
-                  <SolutionPreview panel={preview.panel} />
-                </div>
-                <p className={styles.caption}>{preview.caption}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {study.screenshots.length > 0 && (
-        <Section
-          id="screenshots"
-          intro={{
-            eyebrow: 'Screenshots',
-            headline: [{ text: 'Inside ' }, { text: 'the site', accent: true }],
-          }}
-          tone="tint"
-        >
-          <ul className={styles.screenshots}>
-            {study.screenshots.map(({ caption, ...image }) => (
-              <li key={image.src}>
-                <Image
-                  {...image}
-                  alt={image.alt}
-                  sizes="(min-width: 900px) 580px, 100vw"
-                  className={styles.screenshot}
-                />
-                <p className={styles.caption}>{caption}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      <Section
-        id="implementation"
-        intro={{
-          eyebrow: 'How it was done',
-          headline: [{ text: 'The steps ' }, { text: 'we took', accent: true }],
-        }}
-        tone="navy"
-        layout="split"
-      >
-        <ol className={styles.steps}>
-          {study.implementation.map((step) => (
-            <li key={step.title}>
-              <h3 className={styles.stepTitle}>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {study.outcomes.length > 0 && (
-        <Section
-          id="outcomes"
-          intro={{
-            eyebrow: 'What we measured',
-            headline: [{ text: 'Measured ' }, { text: 'results', accent: true }],
-            description: study.outcomesNote,
-          }}
-        >
-          <dl className={styles.outcomes}>
-            {study.outcomes.map((outcome) => (
-              <div key={outcome.label}>
-                <dt>{outcome.label}</dt>
-                <dd>{outcome.value}</dd>
+          <dl className={styles.facts}>
+            {facts.map((fact) => (
+              <div key={fact.term}>
+                <dt>{fact.term}</dt>
+                <dd>{fact.value}</dd>
               </div>
             ))}
           </dl>
-        </Section>
-      )}
+          <p className={`${styles.column} ${styles.disclosure}`}>
+            <strong>{study.label}.</strong> {study.disclosure}
+          </p>
+        </header>
 
-      <Section
-        id="related-services"
-        intro={{
-          eyebrow: 'Services used',
-          headline: [{ text: 'Services behind ' }, { text: 'this project', accent: true }],
-        }}
-        tone="tint"
-      >
-        <ul className={styles.related}>
-          {study.relatedServices.flatMap(({ service, offeringIds }) =>
-            getOfferings(service, offeringIds).map((offering) => (
-              <li key={offering.id}>
-                <Link href={ROUTES.service(service, offering.id)}>
-                  <Icon name={offering.icon} size={22} />
-                  <span>
-                    <b>{offering.name}</b>
-                    <span>{offering.summary}</span>
-                  </span>
-                </Link>
+        <Chapter
+          id="overview"
+          number={next()}
+          eyebrow="Overview"
+          headline={[{ text: 'Why this ' }, { text: 'project exists', accent: true }]}
+        >
+          <div className={`${styles.column} ${styles.prose}`}>
+            {study.overview.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </Chapter>
+
+        <Chapter
+          id="challenges"
+          number={next()}
+          eyebrow="The problem"
+          headline={[{ text: 'What had ' }, { text: 'to be solved', accent: true }]}
+          tone="paper"
+        >
+          <ol className={`${styles.column} ${styles.problems}`}>
+            {study.challenges.map((challenge) => (
+              <li key={challenge}>{challenge}</li>
+            ))}
+          </ol>
+        </Chapter>
+
+        <Chapter
+          id="solution"
+          number={next()}
+          eyebrow="What we built"
+          headline={[{ text: 'The parts ' }, { text: 'of the system', accent: true }]}
+        >
+          <div className={styles.parts}>
+            {study.solution.map((part, index) => {
+              const shots = study.screenshots.filter((shot) => shot.illustrates === index);
+              return (
+                <div key={part.title} className={styles.part}>
+                  <div className={styles.column}>
+                    <h3 className={styles.partTitle}>
+                      <span className={styles.partNumber} aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {part.title}
+                    </h3>
+                    <p className={styles.partText}>{part.description}</p>
+                  </div>
+                  {shots.length > 0 && (
+                    <div className={shots.length > 1 ? styles.figureSet : undefined}>
+                      {shots.map((shot) => (
+                        <Figure key={shot.src} shot={shot} />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Chapter>
+
+        {study.previews.length > 0 && (
+          <Chapter
+            id="screens"
+            number={next()}
+            eyebrow="Example screens"
+            headline={[{ text: 'How it looks ' }, { text: 'in use', accent: true }]}
+          >
+            <p className={`${styles.column} ${styles.note}`}>
+              Example screens with fictional people and dates.
+            </p>
+            <ul className={styles.previews}>
+              {study.previews.map((preview) => (
+                <li key={preview.caption}>
+                  <div className={styles.preview}>
+                    <SolutionPreview panel={preview.panel} />
+                  </div>
+                  <p className={styles.caption}>{preview.caption}</p>
+                </li>
+              ))}
+            </ul>
+          </Chapter>
+        )}
+
+        {gallery.length > 0 && (
+          <Chapter
+            id="screenshots"
+            number={next()}
+            eyebrow="Screenshots"
+            headline={[{ text: 'Inside ' }, { text: 'the site', accent: true }]}
+          >
+            <div className={styles.parts}>
+              {gallery.map((shot) => (
+                <Figure key={shot.src} shot={shot} />
+              ))}
+            </div>
+          </Chapter>
+        )}
+
+        <Chapter
+          id="implementation"
+          number={next()}
+          eyebrow="How it was done"
+          headline={[{ text: 'The steps ' }, { text: 'we took', accent: true }]}
+          tone="navy"
+        >
+          <ol className={`${styles.column} ${styles.steps}`}>
+            {study.implementation.map((step) => (
+              <li key={step.title}>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p>{step.description}</p>
               </li>
-            )),
-          )}
-        </ul>
-      </Section>
+            ))}
+          </ol>
+        </Chapter>
+
+        {study.outcomes.length > 0 && (
+          <Chapter
+            id="outcomes"
+            number={next()}
+            eyebrow="What we measured"
+            headline={[{ text: 'Measured ' }, { text: 'results', accent: true }]}
+          >
+            {study.outcomesNote && (
+              <p className={`${styles.column} ${styles.note}`}>{study.outcomesNote}</p>
+            )}
+            <dl className={`${styles.column} ${styles.outcomes}`}>
+              {study.outcomes.map((outcome) => (
+                <div key={outcome.label}>
+                  <dt>{outcome.label}</dt>
+                  <dd>{outcome.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Chapter>
+        )}
+
+        <Chapter
+          id="related-services"
+          number={next()}
+          eyebrow="Services used"
+          headline={[{ text: 'Services behind ' }, { text: 'this project', accent: true }]}
+          tone="paper"
+        >
+          <ul className={`${styles.column} ${styles.related}`}>
+            {study.relatedServices.flatMap(({ service, offeringIds }) =>
+              getOfferings(service, offeringIds).map((offering) => (
+                <li key={offering.id}>
+                  <Link href={ROUTES.service(service, offering.id)}>
+                    <Icon name={offering.icon} size={22} />
+                    <span>
+                      <b>{offering.name}</b>
+                      <span>{offering.summary}</span>
+                    </span>
+                    <span className={styles.relatedArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              )),
+            )}
+          </ul>
+        </Chapter>
+      </article>
       <FinalCta content={CASE_STUDIES_PAGE.finalCta} />
     </PageFrame>
   );

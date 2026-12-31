@@ -91,7 +91,11 @@ export interface CaseStudy {
   solution: { title: string; description: string }[];
   implementation: { title: string; description: string }[];
   tools: string[];
-  screenshots: (ImageAsset & { caption: string })[];
+  /**
+   * `illustrates` is the index of the `solution` item a screenshot shows: the page places it
+   * right under that part of the story. Screenshots without it close the story as a gallery.
+   */
+  screenshots: (ImageAsset & { caption: string; illustrates?: number })[];
   /** Example screens drawn from the project's own sample data, when there are no screenshots. */
   previews: { caption: string; panel: SolutionPanel }[];
   /** Verified results only, each with how it was measured. Empty hides the section. */

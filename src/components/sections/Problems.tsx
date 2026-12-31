@@ -17,7 +17,7 @@ export function Problems({ content }: { content: ProblemsContent }) {
             <span className={styles.icon}>
               <Icon name={item.icon} size={22} />
             </span>
-            <div>
+            <div className={styles.body}>
               <h3 className={styles.problem}>{item.problem}</h3>
               <p className={styles.detail}>{item.detail}</p>
               <p className={styles.fix}>

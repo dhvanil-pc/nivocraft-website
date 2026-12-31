@@ -126,52 +126,32 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 80px;
-  }
-
-  /* Heading and call to action stay in view while the answers scroll. */
-  .aside {
-    position: sticky;
-    inset-block-start: 112px;
-    display: grid;
-    gap: var(--space-5);
-  }
+/* One reading column at every size: heading, answers, then the call to action. */
+.aside {
+  display: contents;
 }
 
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .grid {
-    column-gap: 56px;
-  }
+.heading {
+  order: 1;
+}
+
+.list {
+  order: 2;
+  max-inline-size: 52rem;
+}
+
+.cta {
+  order: 3;
+}
+
+.grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
 }
 
 @media (max-width: 1023px) {
   .section {
     padding-block: var(--section-padding-block);
-  }
-
-  /* Keeps the reading order heading, answers, call to action. */
-  .aside {
-    display: contents;
-  }
-
-  .heading {
-    order: 1;
-  }
-
-  .list {
-    order: 2;
-  }
-
-  .cta {
-    order: 3;
-  }
-
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-10);
   }
 }
 

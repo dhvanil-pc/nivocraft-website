@@ -17,25 +17,26 @@
   inline-size: 100%;
   block-size: auto;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .label {
-  display: inline-block;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-mint);
-  color: var(--color-accent-strong);
-  font-size: 0.875rem;
+  margin: 0;
+  color: var(--color-text-meta);
+  font-size: 0.8125rem;
   font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .title {
   margin-block-start: var(--space-4);
-  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 .meta {
@@ -55,10 +56,13 @@
   margin-block-start: var(--space-10);
 }
 
+/* Picture first at full width, the story under it in one reading column. */
+.copy {
+  max-inline-size: 46rem;
+}
+
 @media (min-width: 900px) {
   .card {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 }

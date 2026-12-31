@@ -9,7 +9,10 @@
 }
 
 .page h1 {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-4xl);
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.012em;
 }
 
 .page p {
