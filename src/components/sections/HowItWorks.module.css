@@ -415,3 +415,50 @@
     transform: translateY(-50%);
   }
 }
+
+/* V3: open columns under a rule instead of boxed cards. */
+.card,
+.final {
+  padding: var(--space-5) 0 0;
+  border: 0;
+  border-block-start: 2px solid var(--color-text);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.final {
+  border-block-start-color: var(--color-accent);
+}
+
+.iconBox,
+.final .iconBox {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-color: var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.number {
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  color: var(--color-accent);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: none;
+    border-color: var(--color-accent);
+    box-shadow: none;
+  }
+
+  .card:hover .iconBox {
+    background: var(--color-bg-subtle);
+  }
+}

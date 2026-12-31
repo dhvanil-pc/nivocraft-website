@@ -15,13 +15,13 @@ with every photo the site needs, which comes back to Claude to put on the site.
 | Shubh Global Trade case study screenshots | Real screenshots of real client work.                   |
 | Chat, booking, inbox and checklist cards  | They show how the product works. A photo cannot.        |
 | Social sharing cards (`/og/…`)            | Text cards drawn by the site, with no image to replace. |
-| Med Spas page (`/industries/med-spas/`)   | Frozen. Its 3 images are listed as optional only.       |
+| Med Spas page (`/industries/med-spas/`)   | Freeze lifted in V3. Its 3 images stay optional.        |
 
 **21 images in total:**
 
 - 9 page heroes, one at the top of each page.
 - 9 section photos.
-- 3 optional images for the frozen Med Spas page.
+- 3 optional images for the Med Spas page.
 
 | #   | Page                | Where                                   | File                                                |
 | --- | ------------------- | --------------------------------------- | --------------------------------------------------- |

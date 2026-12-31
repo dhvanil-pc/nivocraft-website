@@ -20,14 +20,14 @@ src/types       content and SEO types
 
 ## Pages
 
-Every page uses one shell, `PageFrame` (`src/components/layout/`): header, main landmark and footer. Its `cta` prop sets the booking label, `DISCOVERY_CTA` by default. The Med Spas page passes `PRIMARY_CTA` ("Book a Free Strategy Call") and is frozen: its content and styling must not change, so compare it before and after editing a component it uses.
+Every page uses one shell, `PageFrame` (`src/components/layout/`): header, main landmark and footer. Its `cta` prop sets the booking label, `DISCOVERY_CTA` by default. The Med Spas page passes `PRIMARY_CTA` ("Book a Free Strategy Call"). Its words stay as approved; its styling follows the shared design system.
 
 | Route                                                                                | Composed in                     | Content                                         |
 | ------------------------------------------------------------------------------------ | ------------------------------- | ----------------------------------------------- |
 | `/`                                                                                  | `src/app/page.tsx`              | `src/content/home.ts`                           |
 | `/services/`, `/services/ai-automation/`, `/website-development/`, `/ai-consulting/` | a folder each                   | `src/content/services/*.ts`                     |
 | `/industries/`, `/industries/hvac/`                                                  | a folder each                   | `src/content/industries/overview.ts`, `hvac.ts` |
-| `/industries/med-spas/` (frozen)                                                     | `src/app/industries/med-spas`   | `src/content/industries/med-spas.ts`            |
+| `/industries/med-spas/`                                                              | `src/app/industries/med-spas`   | `src/content/industries/med-spas.ts`            |
 | `/case-studies/`, `/case-studies/[slug]/`                                            | listing and one shared template | `src/content/case-studies/*.ts`                 |
 | `/about/`, `/contact/`                                                               | a folder each                   | `about.ts`, `contact.ts`                        |
 | `/privacy/`, `/terms/`, `/cookie-policy/`                                            | `src/app/(legal)`               | `legal.ts`                                      |

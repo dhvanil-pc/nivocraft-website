@@ -19,12 +19,8 @@
   align-items: center;
   gap: 24px 32px;
   padding: 40px 48px;
-  border-radius: var(--radius-2xl);
-  background: linear-gradient(
-    120deg,
-    var(--color-bg-inverse) 0%,
-    color-mix(in srgb, var(--brand-deep-teal) 60%, var(--color-bg-inverse)) 100%
-  );
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-inverse);
   box-shadow: inset 0 0 0 1px var(--color-line-dark);
 }
 

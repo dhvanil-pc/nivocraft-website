@@ -1,15 +1,11 @@
 .footer {
-  background: linear-gradient(
-    115deg,
-    var(--color-footer-start),
-    var(--color-footer-middle) 55%,
-    var(--color-footer-end)
-  );
+  border-block-start: var(--border-width) solid var(--color-line-dark);
+  background: var(--color-bg-inverse);
   color: var(--color-text-inverse-secondary);
 }
 
 .curve {
-  display: block;
+  display: none;
   inline-size: 100%;
   block-size: clamp(1rem, 1.7vw, 2.75rem);
   /* Hides the hairline some browsers draw between the two sections. */

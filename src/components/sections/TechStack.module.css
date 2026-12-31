@@ -12,13 +12,19 @@
 .panel {
   display: grid;
   gap: var(--space-8);
-  padding: clamp(var(--space-6), 4vw, var(--space-10));
-  border-radius: var(--radius-2xl);
-  background: var(--color-surface-tint);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-width) solid var(--color-border-strong);
 }
 
 .title {
-  font-size: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.01em;
+}
+
+.text {
+  max-inline-size: 44rem;
 }
 
 .text {
@@ -33,6 +39,8 @@
 }
 
 .list dt {
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width) solid var(--color-border);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -49,8 +57,7 @@
 }
 
 @media (min-width: 1024px) {
-  .panel {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-14);
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

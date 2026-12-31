@@ -1,14 +1,7 @@
 .section {
   padding-block: 112px 120px;
   /* Centered on the bottom edge and 50% wide: the footer curve repeats these colors to join it. */
-  background: radial-gradient(
-    ellipse 50% 88% at 50% 100%,
-    var(--color-cta-glow-1),
-    var(--color-cta-glow-2) 25%,
-    var(--color-cta-glow-3) 50%,
-    var(--color-cta-glow-4) 75%,
-    var(--color-bg-inverse)
-  );
+  background: var(--color-bg-inverse);
   color: var(--color-text-inverse);
 }
 
@@ -186,4 +179,34 @@
 
 .centered .eyebrow::before {
   content: none;
+}
+
+/* V3: never a side column. Copy centered on top, the tool diagram (when there is one) under it. */
+.grid,
+.grid.centered {
+  grid-template-columns: minmax(0, 46rem);
+  justify-content: center;
+  gap: var(--space-14);
+}
+
+.copy {
+  text-align: center;
+}
+
+.description {
+  margin-inline: auto;
+}
+
+.eyebrow,
+.actions,
+.reassurance {
+  justify-content: center;
+}
+
+.eyebrow::before {
+  content: none;
+}
+
+.visual {
+  justify-items: center;
 }

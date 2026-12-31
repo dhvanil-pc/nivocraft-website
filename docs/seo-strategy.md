@@ -12,7 +12,7 @@ No paid SEO tool was used: there are no search volumes or difficulty scores. Cho
 | `/services/website-development/` | website development for small business            | small business website design, website redesign, landing pages, speed optimization          | Commercial     |
 | `/services/ai-consulting/`       | AI consulting for small business                  | AI strategy, AI readiness / opportunity review, AI tool selection, AI roadmap               | Commercial     |
 | `/industries/`                   | AI automation and websites for med spas and HVAC  | industries served                                                                           | Explore        |
-| `/industries/med-spas/` (frozen) | AI receptionist for med spas                      | med spa automation, med spa websites                                                        | Commercial     |
+| `/industries/med-spas/`          | AI receptionist for med spas                      | med spa automation, med spa websites                                                        | Commercial     |
 | `/industries/hvac/`              | AI automation and websites for HVAC companies     | HVAC missed call text back, HVAC website design, estimate follow-up                         | Commercial     |
 | `/case-studies/`                 | AI automation and website case studies            | demonstration, own website                                                                  | Proof          |
 | `/about/`, `/contact/`           | NivoCraft (brand), book a discovery call          | founder-led studio                                                                          | Navigational   |

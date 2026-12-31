@@ -144,3 +144,12 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Copy on home, About, Contact, Services overview and the case studies page now leads with what we build and what it does for the business, not with the founder.
 - Med Spas page: its case study section no longer shows, because Lumen was its only study. Nothing else on it changed.
 - Checks: `npm run test`, `npm run build`, `npm run test:e2e` (161 passed, 35 mobile duplicates skipped). Not measured: Lighthouse on shubhglobaltrade.com, because this environment blocks that host.
+
+## 2027-01-01: V3 editorial redesign (branch `V3`, from V2; not deployed)
+
+- New design system: Instrument Serif headlines with italic emphasis instead of two-tone color accents, Inter for text, warm paper background, 6px buttons, flat navy dark sections without glows, no footer wave.
+- No title-left, content-right sections anywhere: `Section layout="split"` now puts a ruled heading above full-width content; FAQ, Security, Tech stack, the pinned Solutions heading, the case study card and the closing call to action follow the same rule.
+- Case study template rebuilt as an article: full-width main screenshot, facts at a glance, numbered chapters in a 42rem reading column, and each screenshot (`illustrates` index) placed under the part it shows.
+- Med Spas page freeze lifted by the owner for this redesign; its words and "Book a Free Strategy Call" button are unchanged. CLAUDE.md, architecture, SEO strategy, design system and brand rule updated.
+- Checks: `npm run test`, `npm run build`, `npm run test:e2e` (161 passed, 35 mobile duplicates skipped); no horizontal overflow and one h1 on 14 pages at 9 widths (320 to 1920px). Lighthouse mobile on home, case study and Med Spas: 97 to 100 performance for both V2 and V3, 100 accessibility, best practices and SEO.
+- Not done: TechAvidus could not be studied (host blocked for the shell and web fetch, Firecrawl out of credits).
