@@ -1,0 +1,74 @@
+.section {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.label {
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-mint);
+}
+
+.title {
+  color: var(--color-text-inverse);
+}
+
+.lead {
+  color: var(--color-text-inverse-secondary);
+}
+
+.facts {
+  display: grid;
+  margin: var(--space-8) 0 0;
+  border-block-start: 1px solid rgb(255 255 255 / 0.3);
+}
+
+.facts div {
+  padding-block: var(--space-3);
+  border-block-end: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.facts dt {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.screens {
+  display: grid;
+  gap: var(--space-8);
+  margin-block: var(--space-10) var(--space-6);
+}
+
+.figure {
+  margin: 0;
+}
+
+.heading {
+  margin-block-end: var(--space-3);
+  color: var(--color-text-inverse);
+}
+
+.caption {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text-inverse-secondary);
+}
+
+@media (min-width: 768px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+
+  /* Column widths follow the two crops' proportions, so the screens end level. */
+  .screens {
+    grid-template-columns: minmax(0, 145fr) minmax(0, 100fr);
+    align-items: start;
+  }
+}

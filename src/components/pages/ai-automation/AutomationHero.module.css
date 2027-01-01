@@ -1,0 +1,114 @@
+.hero {
+  padding-block: calc(var(--nav-height-mobile) + var(--space-8)) var(--space-12);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.hero a:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.title {
+  max-inline-size: 18ch;
+  color: var(--color-text-inverse);
+}
+
+.lead {
+  max-inline-size: 38rem;
+  margin-block-start: var(--space-6);
+  font-size: var(--font-size-lead);
+  line-height: 1.55;
+  color: var(--color-text-inverse-secondary);
+}
+
+.actions {
+  margin-block-start: var(--space-8);
+}
+
+.log {
+  margin-block-start: var(--space-12);
+}
+
+.logHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-text-inverse-muted);
+}
+
+.logTitle {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-inverse);
+}
+
+.disclosure {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-border-dark);
+}
+
+.time,
+.channel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-inverse-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.asked,
+.outcome {
+  grid-column: 1 / -1;
+}
+
+.outcome {
+  color: var(--color-mint);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Phones show the first three: a booking, a handover and a follow-up. */
+@media (max-width: 767px) {
+  .entry:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: calc(var(--nav-height-desktop) + var(--space-12)) var(--space-18);
+  }
+
+  .entry {
+    grid-template-columns: 6rem 8rem minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .asked,
+  .outcome {
+    grid-column: auto;
+  }
+}

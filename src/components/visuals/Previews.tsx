@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { Check } from 'lucide-react';
 
 import { SolutionPreview } from '@/components/sections/SolutionPreview';
@@ -143,62 +142,6 @@ function RedesignPreview({ before, after }: { before: string[]; after: string[] 
           <i />
         </span>
       </div>
-    </div>
-  );
-}
-
-const INBOX = [
-  {
-    icon: '/icons/instagram.svg',
-    name: 'Alex M.',
-    text: 'Do you have anything Friday?',
-    status: 'Booked, Fri 2:00 PM',
-    state: 'done',
-  },
-  {
-    icon: '/icons/web-form.svg',
-    name: 'Sam K.',
-    text: 'Quote for two units',
-    status: 'Replied, waiting on photos',
-    state: 'later',
-  },
-  {
-    icon: '/icons/sms.svg',
-    name: 'Jamie L.',
-    text: 'Need to move my 9 AM',
-    status: 'Moved to Thu 11:00 AM',
-    state: 'done',
-  },
-  {
-    icon: '/icons/integrations/whatsapp.svg',
-    name: 'Robin P.',
-    text: 'Can I talk to someone?',
-    status: 'With your team',
-    state: 'now',
-  },
-] as const;
-
-/** Every channel in one list, each inquiry with an outcome. */
-export function InboxPreview() {
-  return (
-    <div className={cx(styles.card, styles.inbox)}>
-      <p className={styles.cardHead}>
-        <b className={styles.cardTitle}>Last night’s inquiries</b>
-        <span className={styles.detail}>Example</span>
-      </p>
-      <ul className={styles.rows}>
-        {INBOX.map((item) => (
-          <li key={item.name} className={styles.inboxRow}>
-            <Image src={item.icon} alt="" width={28} height={28} />
-            <span>
-              <b>{item.name}</b>
-              <span className={styles.detail}>{item.text}</span>
-            </span>
-            <span className={cx(styles.tag, styles[item.state])}>{item.status}</span>
-          </li>
-        ))}
-      </ul>
-      <p className={styles.inboxFoot}>All four had a reply within a minute. One needs you.</p>
     </div>
   );
 }

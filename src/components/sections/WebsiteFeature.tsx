@@ -12,14 +12,16 @@ export interface WebsiteFeatureProps {
   tone?: SectionTone;
 }
 
-/** What a website for this industry needs, beside an example on desktop and phone. */
+/** What a website for this industry needs, beside a labelled example. */
 export function WebsiteFeature({ content, id, tone }: WebsiteFeatureProps) {
   return (
     <Section id={id} intro={content} tone={tone}>
       <div className={styles.grid}>
-        <Reveal variant="fade" className={styles.visual}>
-          <SitePreview site={content.site} />
-          <SitePreview site={content.site} device="phone" className={styles.phone} />
+        <Reveal variant="fade">
+          <figure className={styles.visual}>
+            <SitePreview site={content.site} />
+            <figcaption className={styles.caption}>Sample, fictional business</figcaption>
+          </figure>
         </Reveal>
         <div>
           <ul className={styles.items}>

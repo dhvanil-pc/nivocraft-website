@@ -1,0 +1,115 @@
+.rows {
+  margin-block-start: var(--space-8);
+  padding: 0;
+  border-block-end: 1px solid var(--color-rule);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.row:first-child {
+  border-block-start-color: var(--color-rule-strong);
+}
+
+.name {
+  font-size: var(--font-size-2xl);
+}
+
+.start {
+  font-size: var(--font-size-lead);
+  line-height: 1.5;
+}
+
+.receiveLabel {
+  margin-block-start: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.receive {
+  margin-block: var(--space-2) var(--space-2);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+}
+
+.receive li {
+  padding-block: var(--space-1);
+}
+
+.artifact {
+  align-self: start;
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-rule);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.artifactLabel {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.message {
+  font-size: var(--font-size-body);
+}
+
+.time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.address {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  margin-block-start: var(--space-2);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.documentTitle {
+  margin-block-end: var(--space-2);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--color-rule-strong);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    column-gap: var(--space-8);
+    padding-block: var(--space-10);
+  }
+
+  .name {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  }
+
+  .name {
+    grid-column: auto;
+  }
+}

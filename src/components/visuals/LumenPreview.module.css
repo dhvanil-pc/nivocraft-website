@@ -1,11 +1,7 @@
 .frame {
   padding: clamp(var(--space-5), 4vw, var(--space-10));
   border-radius: var(--radius-xl);
-  background: linear-gradient(
-    150deg,
-    var(--color-bg-inverse) 30%,
-    color-mix(in srgb, var(--brand-deep-teal) 55%, var(--color-bg-inverse))
-  );
+  background: var(--color-bg-inverse);
   color: var(--color-text-inverse);
 }
 

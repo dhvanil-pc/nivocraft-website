@@ -1,0 +1,128 @@
+.section,
+.stone {
+  padding-block: var(--section-padding-block);
+}
+
+.stone {
+  background: var(--color-bg-subtle);
+}
+
+.tight {
+  padding-block-end: var(--section-padding-tight);
+}
+
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.title {
+  max-inline-size: 24ch;
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-10);
+  margin-block-start: var(--space-10);
+}
+
+.columnTitle {
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-rule-strong);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.note {
+  max-inline-size: var(--measure);
+  margin-block-start: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.label {
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-meta);
+}
+
+.lead {
+  max-inline-size: 38rem;
+  margin-block-start: var(--space-5);
+  font-size: var(--font-size-lead);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.figure {
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+.screen {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-screen);
+}
+
+.screen img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.figure figcaption {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.ruled {
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.smallTitle {
+  font-size: var(--font-size-2xl);
+}
+
+.sentence {
+  max-inline-size: var(--measure);
+  margin-block-start: var(--space-4);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-8);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones crop to the customer and requirement columns so the text stays readable. */
+@media (max-width: 639px) {
+  .screen {
+    aspect-ratio: 4 / 5;
+  }
+
+  .screen img {
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 36% 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

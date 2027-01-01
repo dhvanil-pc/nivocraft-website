@@ -6,20 +6,18 @@ No paid SEO tool was used: there are no search volumes or difficulty scores. Cho
 
 | Page                             | Primary keyword                                   | Secondary / long-tail                                                                       | Intent         |
 | -------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------- |
-| `/`                              | AI automation and websites for service businesses | NivoCraft, AI automation agency, med spa and HVAC automation                                | Brand, explore |
+| `/`                              | AI automation and websites for service businesses | NivoCraft, AI automation agency, med spa automation                                         | Brand, explore |
 | `/services/`                     | AI automation, website and AI consulting services | which service, compare services                                                             | Commercial     |
 | `/services/ai-automation/`       | AI automation services for small business         | missed-call text back, AI receptionist, appointment automation, CRM and workflow automation | Commercial     |
 | `/services/website-development/` | website development for small business            | small business website design, website redesign, landing pages, speed optimization          | Commercial     |
 | `/services/ai-consulting/`       | AI consulting for small business                  | AI strategy, AI readiness / opportunity review, AI tool selection, AI roadmap               | Commercial     |
-| `/industries/`                   | AI automation and websites for med spas and HVAC  | industries served                                                                           | Explore        |
 | `/industries/med-spas/`          | AI receptionist for med spas                      | med spa automation, med spa websites                                                        | Commercial     |
-| `/industries/hvac/`              | AI automation and websites for HVAC companies     | HVAC missed call text back, HVAC website design, estimate follow-up                         | Commercial     |
 | `/case-studies/`                 | AI automation and website case studies            | demonstration, own website                                                                  | Proof          |
 | `/about/`, `/contact/`           | NivoCraft (brand), book a discovery call          | founder-led studio                                                                          | Navigational   |
 
 Cannibalization rules: "consulting" never appears in the AI Automation title or H1, and "automation services" never in the AI Consulting title or H1. The home page targets the broad brand-plus-category phrase; the services hub targets the comparison. Each page links to the owner of a topic instead of repeating it.
 
-"HVAC automation" mostly returns building controls, so the HVAC page leads with websites and answering. One page owns each topic: other pages mention it briefly and link to the owner. Individual services are anchors on the parent page to avoid thin pages.
+HVAC was dropped in January 2027: `/industries/hvac/` redirects to AI Automation and `/industries/` to Med Spas (308). One page owns each topic: other pages mention it briefly and link to the owner. Individual services are anchors on the parent page to avoid thin pages.
 
 All paths come from `ROUTES` in `src/config/routes.ts` and end with a slash. Drafts are not routed or listed.
 

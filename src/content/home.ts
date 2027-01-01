@@ -1,8 +1,11 @@
+import { FOUNDER_EMAIL } from '@/config/business';
 import { ROUTES } from '@/config/routes';
-import { type HomePageContent } from '@/types/sections';
+import { type HomePageContent } from '@/types/pages/home';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from './cta';
 import { FOUNDER } from './founder';
+
+const IMAGES = '/images/case-studies/shubh-global-trade';
 
 /**
  * Home page copy. Lead with the work and what it does for the business. Verified facts only:
@@ -20,317 +23,214 @@ export const HOME: HomePageContent = {
     },
   },
   hero: {
-    eyebrow: 'For U.S. service businesses',
-    headline: [
-      { text: 'Websites that win trust. ' },
-      { text: 'AI automation that cuts busywork.', accent: true },
-    ],
+    headline: 'Websites and AI automation for service businesses',
     description:
       'Get a fast website that helps people choose and contact you. Or automate routine work like booking, reminders, data entry and reports. Hire us for one or both.',
     primaryCta: DISCOVERY_CTA,
-    secondaryCta: { label: 'Compare Our Services', href: '#services' },
-    assurances: ['Free 20-minute video call', 'Med spas and HVAC companies first'],
-  },
-  problems: {
-    eyebrow: 'Problems we solve',
-    headline: [
-      { text: 'Where small service businesses ' },
-      { text: 'lose time and customers', accent: true },
-    ],
-    description: 'If two or three of these sound familiar, a 20-minute call is worth it.',
-    items: [
-      {
-        icon: 'Smartphone',
-        problem: 'A website that undersells good work',
-        detail: 'It looks dated, loads slowly on a phone and hides the phone number.',
-        fix: 'A clear, fast website that makes calling or asking for a quote easy.',
-      },
-      {
-        icon: 'Search',
-        problem: 'Hard to find on Google',
-        detail: 'Your services and service areas aren’t clearly explained on your site.',
-        fix: 'Clear service pages, set up properly for search.',
-      },
-      {
-        icon: 'MessageCircle',
-        problem: 'Replies and follow-ups slip',
-        detail: 'Your team is busy, so messages wait and open quotes go quiet.',
-        fix: 'Automatic replies and follow-ups, using wording you approve.',
-      },
-      {
-        icon: 'CalendarClock',
-        problem: 'No-shows and reminder calls',
-        detail: 'Someone has to confirm every visit by hand, or it gets skipped.',
-        fix: 'Automated reminders that let customers confirm or reschedule.',
-      },
-      {
-        icon: 'Repeat',
-        problem: 'Admin work that eats your evenings',
-        detail: 'Typing the same details into several tools, then building reports by hand.',
-        fix: 'Workflows that move the data once and prepare simple reports.',
-      },
-      {
-        icon: 'Sparkles',
-        problem: 'Not sure which AI tools are worth it',
-        detail: 'Every software vendor now sells AI, and the quotes are hard to compare.',
-        fix: 'A written review of where AI fits, with tools and costs compared.',
-      },
-    ],
+    secondaryLink: { label: 'See our work', href: '#work' },
+    facts: ['Free 20-minute video call', 'Founder-led by Dhvanil Patel'],
+    email: FOUNDER_EMAIL,
+    screenshot: {
+      src: `${IMAGES}/admin-dashboard-enquiries.webp`,
+      alt: 'Admin dashboard with new and monthly inquiry counts, a list of pending inquiries with call and WhatsApp buttons, and a 30-day chart',
+      width: 1440,
+      height: 900,
+      caption: 'Admin panel we built for a client. Sample data.',
+      // Phones show the pending inquiry list at a readable size.
+      crop: { x: 284, y: 250, width: 436, height: 350 },
+    },
   },
   services: {
-    eyebrow: 'Services',
-    headline: [{ text: 'Three services. ' }, { text: 'Hire what you need.', accent: true }],
-    description:
-      'Each service stands on its own. Hire us for a website, for AI automation, for advice, or for any mix of them.',
-    lanes: [
+    headline: 'Choose the help you need',
+    description: 'Each service stands on its own. Hire one, or any mix of them.',
+    startLabel: 'Start here if',
+    receiveLabel: 'You receive',
+    artifactLabel: 'Example',
+    items: [
       {
         slug: 'ai-automation',
-        title: 'AI Automation',
-        description:
-          'Software that handles routine work across your business, from booking and reminders to data entry and reports. Your team handles anything that needs judgment.',
-        points: [
-          'Replies, booking and reminders',
-          'Follow-up and past customers',
-          'CRM updates and data entry',
-          'Internal workflows and reports',
+        name: 'AI Automation',
+        startIf: 'replies, reminders or data entry take too much of your team’s day.',
+        receive: [
+          'Replies, booking and reminders in wording you approve',
+          'Follow-up and CRM updates',
+          'A handoff to your staff for anything that needs judgment',
         ],
         linkLabel: 'AI automation services',
-        visual: {
-          type: 'checklist',
-          title: 'Routine work',
-          meta: 'Example day',
-          rows: [
-            {
-              label: 'Appointment reminders',
-              detail: 'Sent for tomorrow’s visits',
-              state: 'done',
-              tag: 'Done',
-            },
-            {
-              label: 'New customer details',
-              detail: 'Copied from form to CRM',
-              state: 'done',
-              tag: 'Done',
-            },
-            {
-              label: 'Weekly report',
-              detail: 'Being prepared for the owner',
-              state: 'now',
-              tag: 'In progress',
-            },
-            {
-              label: 'Past customer check-in',
-              detail: 'Waiting for your approval',
-              state: 'later',
-              tag: 'Your turn',
-            },
-          ],
+        artifact: {
+          type: 'message',
+          time: '9:47 PM',
+          text: 'Do you have any openings this Saturday?',
         },
       },
       {
         slug: 'website-development',
-        title: 'Website Development',
-        description:
-          'A fast, custom website that explains what you do and makes it easy to call, book or ask for a quote. We also build custom web apps and admin panels.',
-        points: [
-          'New websites and redesigns',
-          'Landing pages and admin panels',
-          'Speed and SEO fixes',
-          'Care after launch',
+        name: 'Website Development',
+        startIf: 'your website is dated, slow or hard to find.',
+        receive: [
+          'A new site or redesign that makes it easy to call, book or ask for a quote',
+          'Landing pages, admin panels, and speed or SEO fixes',
+          'Care after launch, if you want it',
         ],
         linkLabel: 'Website development services',
-        visual: {
-          type: 'site',
-          site: {
-            domain: 'yourbusiness.example',
-            brand: 'Your Business',
-            nav: ['Services', 'Areas', 'About'],
-            title: 'Reliable service, booked in minutes',
-            text: 'Tell us what you need and pick a time that suits you.',
-            button: 'Request a quote',
-            art: 'storefront',
-            tiles: ['Services', 'Reviews', 'Areas we cover'],
-          },
-        },
+        artifact: { type: 'address', url: 'yourbusiness.example', action: 'Request a quote' },
       },
       {
         slug: 'ai-consulting',
-        title: 'AI Consulting',
-        description:
-          'Practical advice before you spend: where AI can save time, which tools are worth it, what to skip and what to try first. You get it in writing.',
-        points: [
-          'AI opportunity review',
-          'Roadmap and tool selection',
-          'Second opinion on a quote',
-          'Team working session',
+        name: 'AI Consulting',
+        startIf: 'you’re not sure which AI tools are worth paying for.',
+        receive: [
+          'A written review of where AI fits',
+          'Tools and costs compared',
+          'What to try first and what to skip',
         ],
         linkLabel: 'AI consulting services',
-        visual: {
-          type: 'checklist',
-          title: 'Ranked opportunities',
-          meta: 'Example review',
-          rows: [
-            {
-              label: 'Reply to after-hours inquiries',
-              detail: 'High value, small effort',
-              state: 'done',
-              tag: 'Do first',
-            },
-            {
-              label: 'Follow up on open quotes',
-              detail: 'High value, needs a clean list',
-              state: 'now',
-              tag: 'Next',
-            },
-            {
-              label: 'Summaries of long email threads',
-              detail: 'Some value, easy to test',
-              state: 'later',
-              tag: 'Later',
-            },
-            {
-              label: 'AI phone agent',
-              detail: 'Running cost is higher than the time saved',
-              state: 'later',
-              tag: 'Leave alone',
-            },
-          ],
+        artifact: {
+          type: 'document',
+          title: 'Opportunity review',
+          lines: ['Try first: after-hours replies', 'Skip for now: AI phone agent'],
         },
       },
     ],
   },
-  journey: {
-    eyebrow: 'One automation example',
-    headline: [{ text: 'An approved estimate ' }, { text: 'at an HVAC company', accent: true }],
-    description: 'An illustration of the kind of workflow we build, not a client record.',
-    disclosure: 'Example',
+  demo: {
+    headline: 'What happens to a message sent after closing',
+    description:
+      'A fictional med spa and patient. Available channels depend on your accounts and software.',
+    disclosure: 'Example with sample data',
+    stepsLabel: 'Steps in the example',
     steps: [
       {
-        time: '2:15 PM',
-        icon: 'FileText',
-        title: 'Estimate approved',
-        description: 'The customer accepts the estimate online.',
+        time: '9:47 PM',
+        title: 'New inquiry arrives',
+        description: 'A patient asks about Saturday through your website chat.',
+        sample: 'Maya: “Do you have any openings this Saturday?”',
       },
       {
-        time: '2:15 PM',
-        icon: 'ClipboardList',
-        title: 'Job created',
-        description: 'Details are copied across once, with no retyping.',
+        time: '9:47 PM',
+        title: 'Automatic reply goes out',
+        description: 'The reply uses wording your clinic has approved.',
+        sample: 'Reply: “Thanks, Maya. I can check Saturday for a consultation.”',
       },
       {
-        time: '2:16 PM',
-        icon: 'CalendarPlus',
-        title: 'Calendar updated',
-        description: 'The agreed visit is added for the crew.',
+        time: '9:48 PM',
+        title: 'Open times are offered',
+        description: 'The system reads your calendar and offers times that are free.',
+        sample: 'Saturday: 10:00 AM or 2:00 PM',
       },
       {
-        time: '2:16 PM',
-        icon: 'BellRing',
-        title: 'Everyone notified',
-        description: 'The crew lead and customer both get a message.',
+        time: '9:49 PM',
+        title: 'Booked or handed over',
+        description:
+          'A chosen time is booked, while clinical or unusual questions go to your staff.',
+        sample: 'Booked: Saturday, 10:00 AM, consultation',
+      },
+      {
+        time: 'Fri 9:00 AM',
+        title: 'Reminder sent',
+        description: 'The patient can confirm or ask to reschedule.',
+        sample: '“See you tomorrow at 10:00. Reply C to confirm or R to reschedule.”',
       },
     ],
   },
-  industries: {
-    eyebrow: 'Industries',
-    headline: [{ text: 'Built around ' }, { text: 'how your industry works', accent: true }],
+  project: {
+    label: 'Client project',
+    headline: 'A client website and admin panel',
     description:
-      'We start with two industries so the examples, wording and integrations fit. Other service businesses are welcome on a call.',
-    panels: [
+      'Shubh Global Trade is an India-based supplier of RO plants and water softeners. We built its public website and a custom admin panel where the owner handles quote requests and updates the site.',
+    facts: [
+      { term: 'Client', value: 'Shubh Global Trade' },
+      { term: 'Industry', value: 'Water treatment: RO plants and water softeners' },
+      { term: 'Built', value: 'Public website and custom admin panel' },
+    ],
+    screenshots: [
       {
-        slug: 'med-spas',
-        title: 'Med spas and aesthetic clinics',
-        description:
-          'After-hours inquiries, consultation booking, rebooking and a website that builds trust.',
-        points: [
-          'Consultation booking and reminders',
-          'Rebooking past patients',
-          'Clinical questions always go to your staff',
-        ],
-        linkLabel: 'See med spa solutions',
+        heading: 'What the customer sends',
+        src: `${IMAGES}/website-quote-request-form.webp`,
+        alt: 'Request a quote form asking what you need, size, location, name and phone',
+        width: 1440,
+        height: 900,
+        caption: 'The quote form, with help for choosing the right size.',
+        crop: { x: 56, y: 190, width: 744, height: 660 },
+      },
+      {
+        heading: 'What the owner sees',
+        src: `${IMAGES}/admin-enquiry-details.webp`,
+        alt: 'One inquiry opened in the admin panel, with call, WhatsApp and email buttons, the product and capacity asked for, and its status',
+        width: 1440,
+        height: 900,
+        caption:
+          'Inquiries sit in one list with a status and follow-up date. Shown with sample data.',
+        crop: { x: 944, y: 0, width: 496, height: 638 },
       },
     ],
+    link: { label: 'Read the case study', href: ROUTES.caseStudy('shubh-global-trade') },
   },
-  caseStudies: {
-    eyebrow: 'Client work',
-    headline: [
-      { text: 'A website and admin panel ' },
-      { text: 'that run a business', accent: true },
-    ],
+  medSpa: {
+    headline: 'Help for a busy med spa front desk',
     description:
-      'Shubh Global Trade sells and services RO plants and water softeners. We built the site that brings in their quote requests and the panel where the owner answers each one.',
-    slugs: ['shubh-global-trade'],
-    link: { label: 'All case studies', href: ROUTES.caseStudies },
-  },
-  howItWorks: {
-    eyebrow: 'How a project runs',
-    headline: [{ text: 'From first call ' }, { text: 'to handover', accent: true }],
-    steps: [
+      'Messages arrive while your team is with patients or after you close. We set up replies, booking and follow-up for the routine ones, and your staff keep the rest.',
+    situations: [
       {
-        icon: 'CalendarCheck',
-        title: 'Discovery call',
-        description:
-          'In 20 minutes you tell us what’s slowing you down. We ask about your tools and tell you plainly whether we can help.',
+        situation: 'Someone asks for a Saturday time at 9:47 PM.',
+        answer: 'They get an approved reply with open consultation times.',
       },
       {
-        icon: 'FileText',
-        title: 'Written scope',
-        description:
-          'What we’ll build, what it connects to, the timeline and every cost, including third-party tools, in one document.',
+        situation: 'A lead asks about price and goes quiet.',
+        answer: 'A short follow-up goes out, and stops if they book or opt out.',
       },
       {
-        icon: 'Layers',
-        title: 'Build and test',
-        description:
-          'We build in small steps, show you working pieces and test with made-up customers before anything goes live.',
-      },
-      {
-        icon: 'KeyRound',
-        title: 'Launch and handover',
-        description:
-          'Accounts in your name, a short guide for your team and the support we agreed on.',
+        situation: 'A patient asks whether swelling is normal.',
+        answer: 'The question goes to your licensed staff, and the AI does not answer it.',
       },
     ],
+    link: { label: 'See med spa solutions', href: ROUTES.industry('med-spas') },
   },
-  about: {
-    eyebrow: 'Why NivoCraft',
-    headline: [{ text: 'Built around ' }, { text: 'how your business runs', accent: true }],
-    body: 'We start with the problem you want solved. It might be a website that doesn’t show your work well, or routine tasks that fill your team’s day. Then we build the smallest thing that fixes it: a website, an admin panel or an automated workflow. One accountable contact from the first call to handover.',
+  founder: {
+    headline: 'We start with the problem',
+    // First-person note, pending the founder's approval.
+    letter: [
+      'I’m Dhvanil Patel. I started NivoCraft in 2026 to build websites and AI automation, and to give practical AI advice, for U.S. service businesses.',
+      'You work with me from the first call to handover. I ask how your business runs before I suggest any software. Then I explain each decision in plain English and put the scope and costs in writing.',
+      'If something isn’t worth the money, I’ll tell you before you pay for it. Clinical and sensitive questions stay with your team, not with software.',
+    ],
     founder: FOUNDER,
-    differencesTitle: [{ text: 'What you can ' }, { text: 'count on', accent: true }],
-    differences: [
+  },
+  process: {
+    headline: 'From first call to handover',
+    receiveLabel: 'You receive',
+    steps: [
       {
-        icon: 'FileText',
-        title: 'A written scope first',
-        description: 'Scope, timeline and every cost agreed in writing before work starts.',
+        title: 'Discovery call',
+        description: 'You tell us what’s slowing you down in 20 minutes.',
+        receive: 'A straight answer on whether we can help.',
       },
       {
-        icon: 'MessageCircle',
-        title: 'Plain explanations',
-        description: 'Each decision explained in everyday English as we build.',
+        title: 'Written scope',
+        description: 'We set out the work before it starts.',
+        receive: 'A document with deliverables, connections, timeline and costs.',
       },
       {
-        icon: 'UserCheck',
-        title: 'People stay in charge',
-        description: 'Anything clinical, sensitive or unusual goes to your team.',
+        title: 'Build and review',
+        description: 'We build in small steps and test with made-up customers.',
+        receive: 'Working pieces you can review before launch.',
       },
       {
-        icon: 'KeyRound',
-        title: 'Everything in your name',
-        description: 'Accounts, documentation and a guide handed over at the end.',
+        title: 'Launch and handover',
+        description: 'We launch after your approval.',
+        receive: 'Your logins, a short guide and the support we agreed on.',
       },
     ],
   },
   faq: {
-    eyebrow: 'Questions',
-    headline: [{ text: 'Common ' }, { text: 'questions', accent: true }],
+    headline: [{ text: 'Common questions' }],
     ctaPrompt: 'Have a question about your own setup?',
     ctaLabel: DISCOVERY_CTA.label,
     items: [
       {
         question: 'What kinds of businesses do you work with?',
         answer:
-          'U.S. service businesses. Our websites help customers find and choose you, and our AI automation handles routine work across your business. We focus on med spas and HVAC companies first, and we’re happy to talk with similar businesses such as clinics, home services and local professional firms.',
+          'U.S. service businesses. Med spas are our featured industry. We also talk with other businesses that depend on inquiries and appointments, such as clinics and local professional firms.',
       },
       {
         question: 'Which service should I start with?',
@@ -341,11 +241,6 @@ export const HOME: HomePageContent = {
         question: 'How much does a project cost?',
         answer:
           'It depends on the number of pages or workflows and what needs to connect. After the discovery call you get a written proposal that separates one-time, monthly and third-party costs, so you can decide with the full picture.',
-      },
-      {
-        question: 'Do I need technical knowledge?',
-        answer:
-          'No. We explain decisions in plain English, and you approve what customers will see before launch. At handover you get a short guide written for your team, not for developers.',
       },
       {
         question: 'Who owns the website and automations?',
@@ -361,21 +256,10 @@ export const HOME: HomePageContent = {
   },
   finalCta: {
     eyebrow: 'Discovery call',
-    headline: [{ text: 'Tell us what you ' }, { text: 'want to fix', accent: true }],
+    headline: [{ text: 'Tell us what you want to fix' }],
     description:
-      'In 20 minutes, ask about your website, your busywork or AI. You’ll leave with a clear next step, whether or not you work with us.',
+      'Bring your website, a task your team repeats or an AI quote you’re unsure about to a 20-minute call.',
     cta: DISCOVERY_CTA,
     reassurance: DISCOVERY_NOTE,
-    hub: {
-      label: 'Your tools',
-      description:
-        'NivoCraft automation can connect your website form, calendar, SMS and CRM where supported.',
-      tools: [
-        { name: 'Website', detail: 'Receive form requests', icon: '/icons/web-form.svg' },
-        { name: 'Calendar', detail: 'Book appointments', icon: '/icons/google-calendar.svg' },
-        { name: 'SMS', detail: 'Reminders and follow-ups', icon: '/icons/sms.svg' },
-        { name: 'Your existing CRM', detail: 'Update client records', icon: '/icons/crm.svg' },
-      ],
-    },
   },
 };

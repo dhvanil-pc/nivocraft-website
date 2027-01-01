@@ -20,35 +20,32 @@ export function Faq({ content }: FaqProps) {
     <section id="faq" className={styles.section} aria-labelledby="faq-title">
       <JsonLd data={faqJsonLd(content.items)} />
       <div className={styles.container}>
-        <div className={styles.grid}>
-          <Reveal className={styles.aside}>
-            <SectionHeading
-              id="faq-title"
-              eyebrow={content.eyebrow}
-              headline={content.headline}
-              className={styles.heading}
-            />
-            <div className={styles.cta}>
-              <p className={styles.ctaPrompt}>{content.ctaPrompt}</p>
-              <Button href={PRIMARY_CTA.href} size="sm" arrow>
-                {content.ctaLabel}
-              </Button>
-            </div>
-          </Reveal>
+        <Reveal>
+          <SectionHeading
+            id="faq-title"
+            eyebrow={content.eyebrow}
+            headline={content.headline}
+            className={styles.heading}
+          />
+        </Reveal>
 
-          <Reveal delay={100} className={styles.list}>
-            {content.items.map((item, index) => (
-              <details key={item.question} className={styles.item} open={index === 0}>
-                <summary className={styles.summary}>
-                  {item.question}
-                  <span className={styles.toggle} aria-hidden="true">
-                    <Plus width={18} height={18} />
-                  </span>
-                </summary>
-                <p className={styles.answer}>{item.answer}</p>
-              </details>
-            ))}
-          </Reveal>
+        <Reveal delay={100} className={styles.list}>
+          {content.items.map((item, index) => (
+            <details key={item.question} className={styles.item} open={index === 0}>
+              <summary className={styles.summary}>
+                {item.question}
+                <Plus className={styles.toggle} aria-hidden="true" width={24} height={24} />
+              </summary>
+              <p className={styles.answer}>{item.answer}</p>
+            </details>
+          ))}
+        </Reveal>
+
+        <div className={styles.cta}>
+          <p className={styles.ctaPrompt}>{content.ctaPrompt}</p>
+          <Button href={PRIMARY_CTA.href} variant="outline" size="sm" arrow>
+            {content.ctaLabel}
+          </Button>
         </div>
       </div>
     </section>

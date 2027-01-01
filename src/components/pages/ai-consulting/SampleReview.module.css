@@ -1,0 +1,56 @@
+.sheet {
+  min-inline-size: 0;
+  margin-block-start: var(--space-10);
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-screen);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-meta);
+}
+
+.title {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-2xl);
+}
+
+.business {
+  margin-block: var(--space-2) var(--space-6);
+  color: var(--color-text-secondary);
+}
+
+.section {
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.heading {
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-base);
+}
+
+.section ul {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    padding: var(--space-10);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    margin-block-start: 0;
+  }
+}

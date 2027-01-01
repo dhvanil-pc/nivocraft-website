@@ -7,7 +7,7 @@ import { type ImageAsset } from '@/types/content';
 export const OG_CARDS = {
   default: {
     label: 'Websites, AI automation and AI consulting',
-    title: 'Websites that win trust. AI automation that cuts busywork.',
+    title: 'Websites and AI automation for service businesses.',
   },
   'ai-automation': {
     label: 'AI Automation',
@@ -15,7 +15,7 @@ export const OG_CARDS = {
   },
   'website-development': {
     label: 'Website Development',
-    title: 'Fast, clear websites that bring in calls and bookings.',
+    title: 'Fast, clear websites that make it easy to get in touch.',
   },
   'ai-consulting': {
     label: 'AI Consulting',

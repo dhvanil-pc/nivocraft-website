@@ -48,7 +48,7 @@ export default function MedSpasPage() {
       {/* Demo section hidden for now. <Demo content={MED_SPAS.demo} /> */}
       <BeforeAfter content={MED_SPAS.beforeAfter} />
       <Security content={MED_SPAS.security} />
-      <CaseStudies content={MED_SPAS.caseStudies} tone="tint" />
+      <CaseStudies content={MED_SPAS.caseStudies} />
       <WebsiteFeature content={MED_SPAS.websites} id="med-spa-website" />
       <MidCta content={MED_SPAS.midCta} />
       <HowItWorks content={MED_SPAS.howItWorks} />

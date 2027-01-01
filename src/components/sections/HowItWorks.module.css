@@ -1,5 +1,5 @@
 .section {
-  padding-block: 88px 80px;
+  padding-block: var(--section-padding-block);
   background: var(--color-bg);
 }
 
@@ -11,254 +11,60 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The li only handles the entrance; hover lives on .card so it never inherits the stagger delay. */
+/* Phones read the steps down a vertical rule. */
 .step {
-  position: relative;
-  display: flex;
+  padding: 0 0 var(--space-8) var(--space-6);
+  border-inline-start: var(--border-width) solid var(--color-rule-strong);
 }
 
-.card {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: var(--space-4);
-  border: 1px solid var(--color-mint-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform var(--duration-base) var(--ease-standard),
-    box-shadow var(--duration-base) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-}
-
-/* Final step: a soft mint tint to show the automation is live. */
-.final {
-  border-color: color-mix(in srgb, var(--color-mint-pressed) 45%, var(--color-border));
-  background: var(--color-surface-mint);
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.count {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-  line-height: 1;
-}
-
-.countLabel {
-  margin-inline-end: -0.12em;
-  font-size: 0.75rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
+.step:last-child {
+  padding-block-end: 0;
 }
 
 .number {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--brand-soft-teal);
-}
-
-.iconBox {
-  display: grid;
-  place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  border: 1px solid var(--color-mint-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-mint);
+  line-height: 1.2;
   color: var(--color-accent);
-  transition: background-color var(--duration-base) var(--ease-standard);
-}
-
-.final .iconBox {
-  background: var(--color-mint-pressed-soft);
-}
-
-@media (hover: hover) {
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-mint-pressed);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-accent) 14%, transparent);
-  }
-
-  .card:hover .iconBox {
-    background: var(--color-mint-pressed-soft);
-  }
-
-  .step:hover .arrow svg {
-    transform: translateX(2px);
-  }
 }
 
 .title {
   margin: var(--space-3) 0 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: var(--font-weight-heavy);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--color-text);
   text-wrap: balance;
 }
 
 .text {
   margin: var(--space-2) 0 0;
-  font-size: 0.9375rem;
+  font-size: var(--font-size-body);
   line-height: 1.55;
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
 
-.arrow {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: calc(var(--space-8) / -2 - 1rem);
-  z-index: 1;
-  display: none;
-  place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-mint-pressed);
-  transform: translateY(-50%);
-  transition:
-    background-color var(--duration-base) var(--ease-standard),
-    border-color var(--duration-base) var(--ease-standard),
-    color var(--duration-base) var(--ease-standard);
-}
-
-.arrow svg {
-  transition: transform var(--duration-fast) var(--ease-standard);
-}
-
-/* Each arrow lands just after its own card, reading left to right as progression. */
-.step[data-state='pending'] .arrow {
-  opacity: 0;
-  transform: translate(-6px, -50%);
-}
-
-.step[data-state='shown'] .arrow {
-  opacity: 1;
-  transform: translateY(-50%);
-  transition:
-    opacity 350ms var(--ease-standard) calc(var(--reveal-delay, 0ms) + 300ms),
-    transform 350ms var(--ease-standard) calc(var(--reveal-delay, 0ms) + 300ms),
-    background-color var(--duration-base) var(--ease-standard),
-    border-color var(--duration-base) var(--ease-standard),
-    color var(--duration-base) var(--ease-standard);
-}
-
-/* Pointing at a step fills every arrow that leads to it. */
-@media (hover: hover) {
-  .steps:not([data-playing]) .step:has(~ .step:hover) .arrow {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
-  }
-}
-
-/* One pass through the process each time it scrolls into view: card, arrow, next card. */
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .steps {
-    --beat: 1000ms;
-  }
-
-  .step:nth-child(1) {
-    --turn: 0;
-  }
-
-  .step:nth-child(2) {
-    --turn: 1;
-  }
-
-  .step:nth-child(3) {
-    --turn: 2;
-  }
-
-  .step:nth-child(4) {
-    --turn: 3;
-  }
-
-  .steps[data-playing] .card {
-    animation: card-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
-  }
-
-  .steps[data-playing] .iconBox {
-    animation: icon-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
-  }
-
-  .steps[data-playing] .arrow {
-    animation: arrow-turn 900ms var(--ease-standard) calc(1500ms + var(--turn) * var(--beat));
-  }
-
-  .steps[data-playing] .arrow svg {
-    animation: arrow-nudge 900ms var(--ease-standard) calc(1500ms + var(--turn) * var(--beat));
-  }
-}
-
-@keyframes card-turn {
-  30%,
-  65% {
-    border-color: var(--color-accent);
-  }
-}
-
-@keyframes icon-turn {
-  30%,
-  65% {
-    background: var(--color-mint-pressed-soft);
-  }
-}
-
-@keyframes arrow-turn {
-  30%,
-  65% {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
-    scale: 1.1;
-  }
-}
-
-@keyframes arrow-nudge {
-  30%,
-  65% {
-    translate: 3px;
-  }
-}
-
 .tools {
   margin-block-start: var(--space-12);
-  text-align: center;
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-width) solid var(--color-rule);
 }
 
 .toolsLabel {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.01em;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.35;
   color: var(--color-text);
 }
@@ -266,9 +72,8 @@
 .toolList {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-  margin: var(--space-5) 0 0;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -277,236 +82,44 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: 0.9375rem;
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
   line-height: 1.4;
   color: var(--color-text);
 }
 
 .toolsNote {
-  margin: var(--space-1) 0 0;
-  font-size: 0.875rem;
+  max-inline-size: var(--measure);
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--color-text-secondary);
-  text-wrap: balance;
 }
 
 .cta {
-  display: flex;
-  justify-content: center;
   margin-block-start: var(--space-8);
 }
 
-.cta a {
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 12%, transparent);
-  transition:
-    transform var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-@media (hover: hover) {
-  .cta a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--color-accent) 16%, transparent);
-  }
-}
-
-.cta a:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-accent) 12%, transparent);
-}
-
-@media (min-width: 1200px) {
-  .arrow {
-    display: grid;
-  }
-
-  /* Titles stay on one line here, so descriptions start level without reserved space. */
-  .title {
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 1023px) {
-  .section {
-    padding-block: var(--section-padding-block);
-  }
-}
-
-@media (max-width: 1199px) {
+@media (min-width: 768px) {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8) var(--space-6);
+    gap: var(--space-8) 0;
+  }
+
+  .step {
+    padding: var(--space-5) var(--space-6) 0 0;
+    border-inline-start: 0;
+    border-block-start: var(--border-width) solid var(--color-rule-strong);
+  }
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 767px) {
-  .section {
-    padding-block: 64px;
-  }
-
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-
-  .card {
-    padding: var(--space-4);
-  }
-
-  .cta {
-    margin-block-start: var(--space-8);
-  }
-
   .cta > * {
     inline-size: 100%;
-    max-inline-size: 22rem;
-  }
-
-  /* Stacked cards enter one at a time, so no stagger delay is needed. */
-  .steps .step[data-state='shown'] {
-    transition-delay: 0ms;
-  }
-
-  /* Between stacked cards the arrow points down, and fills once the next step is reached. */
-  .arrow {
-    inset-block-start: calc(100% + var(--space-8) / 2);
-    inset-inline: calc(50% - 1rem) auto;
-    display: grid;
-  }
-
-  .arrow svg {
-    rotate: 90deg;
-  }
-
-  .step:has(+ .step[data-state='shown']) .arrow {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .number,
-  .iconBox,
-  .arrow,
-  .arrow svg,
-  .cta a {
-    transition: none;
-  }
-
-  .card:hover,
-  .cta a:hover,
-  .cta a:active,
-  .step:hover .arrow svg {
-    transform: none;
-  }
-
-  .step[data-state='pending'] .arrow {
-    opacity: 1;
-    transform: translateY(-50%);
-  }
-}
-
-/* V3: open columns under a rule instead of boxed cards. */
-.card,
-.final {
-  padding: var(--space-5) 0 0;
-  border: 0;
-  border-block-start: 2px solid var(--color-text);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.final {
-  border-block-start-color: var(--color-accent);
-}
-
-.iconBox,
-.final .iconBox {
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border-color: var(--color-border);
-  border-radius: 50%;
-  background: transparent;
-}
-
-.number {
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.01em;
-  color: var(--color-accent);
-}
-
-.title {
-  font-weight: var(--font-weight-semibold);
-}
-
-@media (hover: hover) {
-  .card:hover {
-    transform: none;
-    border-color: var(--color-accent);
-    box-shadow: none;
-  }
-
-  .card:hover .iconBox {
-    background: var(--color-bg-subtle);
-  }
-}
-
-/* V3 cards: each step is a white card with the shared shadow; the icon is a plain teal mark. */
-.card,
-.final {
-  padding: var(--space-6);
-  border: var(--border-width) solid var(--card-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--card-shadow);
-  transition:
-    translate var(--card-ease),
-    box-shadow var(--card-ease),
-    border-color var(--card-ease);
-}
-
-.final {
-  border-color: var(--card-border-hover);
-}
-
-.iconBox,
-.final .iconBox {
-  inline-size: auto;
-  block-size: auto;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--color-accent);
-}
-
-@media (hover: hover) {
-  .card:hover {
-    translate: 0 -4px;
-    border-color: var(--card-border-hover);
-    box-shadow: var(--card-shadow-hover);
-  }
-
-  .card:hover .iconBox {
-    background: transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .final {
-    transition: none;
-    translate: none;
   }
 }

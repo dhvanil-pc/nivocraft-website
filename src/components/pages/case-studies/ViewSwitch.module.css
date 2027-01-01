@@ -1,0 +1,33 @@
+.tabs {
+  display: flex;
+  gap: var(--space-6);
+  margin-block-end: var(--space-5);
+  border-block-end: var(--border-width) solid var(--color-rule);
+}
+
+.tab {
+  min-block-size: 44px;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-block-end-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.tab:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.panel + .panel:not([hidden]) {
+  margin-block-start: var(--space-8);
+}

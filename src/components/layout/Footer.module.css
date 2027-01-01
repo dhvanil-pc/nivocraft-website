@@ -4,44 +4,14 @@
   color: var(--color-text-inverse-secondary);
 }
 
-.curve {
-  display: none;
-  inline-size: 100%;
-  block-size: clamp(1rem, 1.7vw, 2.75rem);
-  /* Hides the hairline some browsers draw between the two sections. */
-  margin-block-start: -1px;
-  overflow: visible;
-  fill: var(--color-bg-inverse);
-}
-
-/* A fine edge keeps the glow above apart from the footer. */
-.curveLine {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-mint) 45%, transparent);
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-}
-
-.curveLight {
-  fill: var(--color-bg);
-}
-
 .inner {
   max-inline-size: var(--container-xl);
   margin-inline: auto;
   padding-inline: var(--container-padding-inline);
 }
 
-.main {
-  display: grid;
-  gap: var(--space-6);
-  padding-block: var(--space-8) var(--space-5);
-}
-
-/* Phones: the brand sits above the links, set apart by a fine line. */
-.main > div:first-child {
-  padding-block-end: var(--space-6);
-  border-block-end: 1px solid color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
+.signoff {
+  padding-block: var(--space-14) var(--space-10);
 }
 
 .brand {
@@ -50,106 +20,71 @@
 }
 
 .logo {
-  block-size: var(--logo-height-footer);
-  inline-size: auto;
+  inline-size: min(16.3125rem, 100%);
+  block-size: auto;
 }
 
 .description {
-  max-inline-size: 21rem;
-  margin: var(--space-4) 0 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.iconLinks {
-  display: flex;
-  gap: var(--space-2);
+  max-inline-size: 30rem;
   margin: var(--space-5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.iconLink {
-  display: grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border: 1px solid color-mix(in srgb, var(--color-text-inverse) 18%, transparent);
-  border-radius: var(--radius-md);
-  color: var(--color-text-inverse-dim);
-  transition: var(--transition-colors);
 }
 
 .email {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   min-block-size: 2.75rem;
-  margin-block-start: var(--space-3);
-  color: var(--color-text-inverse-dim);
-  font-size: 0.9375rem;
-  text-decoration: none;
-  transition: var(--transition-colors);
-}
-
-.email svg {
-  flex: none;
-  color: var(--color-mint);
+  margin-block-start: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-inverse);
+  overflow-wrap: anywhere;
 }
 
 .email:hover {
   color: var(--color-mint);
 }
 
-.email:focus-visible {
-  outline: 3px solid var(--color-mint);
-  outline-offset: 3px;
-  border-radius: var(--radius-xs);
-}
-
-.iconLink:hover {
-  border-color: var(--color-mint);
-  color: var(--color-mint);
-}
-
-/* Phones: two short columns. */
-.nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-5);
-}
-
-.groupTitle {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  color: var(--color-text-inverse);
-}
-
+.contacts,
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-8);
+  padding-block: var(--space-10);
+  border-block-start: 1px solid var(--color-line-dark);
+}
+
+.groupTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--color-text-inverse);
+}
+
 .link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  /* 36px rows: still comfortable to tap, without stretching the phone layout. */
-  min-block-size: 2.25rem;
-  /* Keeps links that wrap to two lines apart from their neighbors. */
-  padding-block: var(--space-1);
-  border-radius: var(--radius-xs);
-  font-size: 0.9375rem;
+  min-block-size: 2.75rem;
+  font-size: var(--font-size-base);
   line-height: 1.35;
   color: var(--color-text-inverse-dim);
   text-decoration: none;
-  transition: var(--transition-colors);
 }
 
 .link:hover {
@@ -157,9 +92,10 @@
 }
 
 .link:focus-visible,
-.iconLink:focus-visible {
+.email:focus-visible {
   outline: 3px solid var(--color-mint);
   outline-offset: 3px;
+  box-shadow: none;
 }
 
 .bottom {
@@ -168,110 +104,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-6);
-  padding-block: var(--space-5) var(--space-6);
-  border-block-start: 1px solid color-mix(in srgb, var(--color-text-inverse) 18%, transparent);
+  padding-block: var(--space-4) var(--space-6);
+  border-block-start: 1px solid var(--color-line-dark);
 }
 
 .copyright {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--font-size-sm);
   color: var(--color-text-inverse-soft);
 }
 
-/* Phones: copyright, then back to top. */
-.bottom {
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  text-align: center;
-}
-
-.copyright {
-  order: 2;
-}
-
-.toTop {
-  order: 3;
-}
-
 @media (min-width: 768px) {
-  .nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .main > div:first-child {
-    padding-block-end: 0;
-    border-block-end: 0;
-  }
-
-  /* Tablet and up: copyright left, back to top at the end. */
-  .bottom {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding-block: var(--space-4);
-    text-align: start;
-  }
-
-  .copyright {
-    order: 0;
-  }
-
-  .toTop {
-    order: 0;
+  .logo {
+    inline-size: 21.75rem;
   }
 }
 
-/* Larger screens: roomier rows, matching the wider layout. */
-@media (min-width: 768px) {
-  .main {
-    gap: var(--space-8);
-    padding-block: var(--space-10) var(--space-6);
-  }
-
-  .nav {
-    gap: var(--space-8);
-  }
-
-  .link {
-    min-block-size: 2.75rem;
-  }
-}
-
-/* Tighter rows for a mouse. */
-@media (min-width: 768px) and (pointer: fine) {
-  .nav .link {
-    min-block-size: 2.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .main {
-    grid-template-columns: 1.7fr 1fr 0.7fr 1.15fr 0.9fr;
-    column-gap: var(--space-8);
-    padding-block: var(--space-10);
-  }
-
-  /* The four link groups sit on the same columns as the brand. */
-  .nav {
-    grid-column: span 4;
-    grid-template-columns: subgrid;
-    /* Centers the group titles on the wordmark. */
-    padding-block-start: var(--space-1);
-  }
-}
-
-/* Desktop: two zones, with a gutter at the far end so nothing crowds a floating widget. */
+/* Keeps clear of a floating widget in the corner. */
 @media (min-width: 1024px) {
   .bottom {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: var(--space-6);
     padding-inline-end: var(--space-16);
-  }
-
-  .toTop {
-    justify-self: end;
   }
 }

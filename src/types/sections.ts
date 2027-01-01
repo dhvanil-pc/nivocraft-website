@@ -269,7 +269,7 @@ export interface SitePreviewContent {
   title: string;
   text: string;
   button: string;
-  art: 'med-spa' | 'house' | 'garden' | 'plumbing' | 'ac-unit' | 'storefront';
+  art: 'med-spa';
   form?: { title: string; fields: string[]; button: string };
   tiles?: string[];
 }

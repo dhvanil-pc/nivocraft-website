@@ -29,12 +29,7 @@ export function FinalCta({ content }: FinalCtaProps) {
             </p>
           </div>
           <p className={styles.reassurance}>{content.reassurance}</p>
-          {content.hub && (
-            <p className={styles.tools}>
-              <span>{content.hub.label}:</span>{' '}
-              {content.hub.tools.map((tool) => tool.name).join(', ')}
-            </p>
-          )}
+          {content.hub && <p className={styles.tools}>{content.hub.description}</p>}
         </Reveal>
       </div>
     </section>

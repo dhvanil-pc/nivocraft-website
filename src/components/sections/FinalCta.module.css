@@ -58,24 +58,13 @@
   color: var(--color-mint);
 }
 
-.reassurance,
-.tools {
+.reassurance {
   margin: var(--space-8) 0 0;
   padding-block-start: var(--space-5);
   border-block-start: 1px solid rgb(255 255 255 / 0.16);
   font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--color-text-inverse-secondary);
-}
-
-.tools {
-  margin-block-start: 0;
-  padding-block-start: var(--space-3);
-  border: 0;
-}
-
-.tools span {
-  color: var(--color-text-inverse);
 }
 
 @media (max-width: 767px) {
@@ -87,4 +76,11 @@
   .actions > a {
     inline-size: 100%;
   }
+}
+
+.tools {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text-inverse-secondary);
 }

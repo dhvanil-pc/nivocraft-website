@@ -1,9 +1,0 @@
-.text {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-5);
-  color: var(--color-text-body);
-  max-inline-size: 44rem;
-  font-size: var(--font-size-lg);
-  line-height: 1.7;
-}

@@ -1,0 +1,96 @@
+import { type ImageAsset, type LinkItem, type SeoMeta } from '@/types/content';
+import {
+  type FaqContent,
+  type FinalCtaContent,
+  type OfferingVisualContent,
+  type PageHeroContent,
+} from '@/types/sections';
+
+/** One offering on a service page. Its id is the anchor the menus link to. */
+export interface LedgerOffering {
+  id: string;
+  headline: string;
+  description: string;
+  example: string;
+  includes: string[];
+}
+
+/** An offering that may carry the one example panel of its group. */
+export interface ExplorerOffering extends LedgerOffering {
+  visual?: OfferingVisualContent;
+}
+
+export interface OfferingGroup<Item extends LedgerOffering = LedgerOffering> {
+  /** Anchor of the group itself. Must not clash with an offering id. */
+  id: string;
+  name: string;
+  intro: string;
+  items: Item[];
+}
+
+interface ServicePage {
+  seo: SeoMeta;
+  /** Name and type used in the page's Service structured data. */
+  service: { name: string; type: string };
+  hero: PageHeroContent;
+  faq: FaqContent;
+  finalCta: FinalCtaContent;
+}
+
+export interface AutomationLogContent {
+  title: string;
+  /** Marks the log as made up. */
+  disclosure: string;
+  entries: { time: string; channel: string; asked: string; outcome: string }[];
+}
+
+export interface HumanLineContent {
+  headline: string;
+  columns: { title: string; items: string[] }[];
+  note: string;
+}
+
+export interface ProofContent {
+  label: string;
+  headline: string;
+  description: string;
+  image: ImageAsset;
+  caption: string;
+  link: LinkItem;
+}
+
+export interface AutomationPage extends ServicePage {
+  log: AutomationLogContent;
+  offerings: {
+    headline: string;
+    description: string;
+    /** Accessible name of the group jump bar. */
+    navLabel: string;
+    exampleNote: string;
+    groups: OfferingGroup<ExplorerOffering>[];
+  };
+  humanLine: HumanLineContent;
+  proof: ProofContent;
+  tools: { headline: string; sentence: string; links: LinkItem[] };
+}
+
+export interface SiteView {
+  id: string;
+  tab: string;
+  image: ImageAsset;
+  caption: string;
+}
+
+export interface WebsitePage extends ServicePage {
+  views: { label: string; items: SiteView[] };
+  project: { label: string; headline: string; description: string; link: LinkItem };
+  offerings: {
+    headline: string;
+    description: string;
+    groups: OfferingGroup[];
+    /** Offerings shown with their example and full list; the rest stay compact. */
+    featured: string[];
+  };
+  included: { headline: string; description: string; items: string[] };
+  review: { headline: string; items: string[]; stack: string; link: LinkItem };
+}

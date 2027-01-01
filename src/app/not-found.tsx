@@ -14,19 +14,15 @@ export default function NotFound() {
   return (
     <PageFrame endsOn="light">
       <MessagePage title="We couldn’t find that page">
-        <p>The link may be old or mistyped. One of these might be what you were after:</p>
         <ul>
           <li>
             <TextLink href={ROUTES.home}>Home</TextLink>
           </li>
           <li>
-            <TextLink href={ROUTES.services}>All services</TextLink>
+            <TextLink href={ROUTES.services}>Services</TextLink>
           </li>
           <li>
-            <TextLink href={ROUTES.caseStudies}>Case studies</TextLink>
-          </li>
-          <li>
-            <TextLink href={ROUTES.contact}>Contact us</TextLink>
+            <TextLink href={ROUTES.contact}>Contact Us</TextLink>
           </li>
         </ul>
       </MessagePage>

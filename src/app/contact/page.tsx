@@ -1,8 +1,8 @@
-import { Check, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 import { PageFrame } from '@/components/layout/PageFrame';
 import { ContactForm } from '@/components/pages/ContactForm';
-import { PageHero } from '@/components/sections/PageHero';
+import { PageIntro } from '@/components/pages/services/PageIntro';
 import { Button } from '@/components/ui/Button';
 import { TextLink } from '@/components/ui/TextLink';
 import { BUSINESS } from '@/config/business';
@@ -19,11 +19,13 @@ export default function ContactPage() {
   const { hero, form, booking, next } = CONTACT;
   return (
     <PageFrame endsOn="light">
-      <PageHero content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}>
-        <p className={styles.jump}>
-          <TextLink href="#book">Or book a 20-minute call</TextLink>
-        </p>
-      </PageHero>
+      <div className={styles.intro}>
+        <PageIntro content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}>
+          <p className={styles.jump}>
+            <TextLink href="#book">Or book a 20-minute call</TextLink>
+          </p>
+        </PageIntro>
+      </div>
       <div className={styles.section}>
         <div className={styles.grid}>
           <section aria-labelledby="form-title">
@@ -48,13 +50,10 @@ export default function ContactPage() {
               <p className={styles.bookingText}>{booking.description}</p>
               <ul className={styles.points}>
                 {booking.points.map((point) => (
-                  <li key={point}>
-                    <Check aria-hidden="true" width={18} height={18} strokeWidth={2.25} />
-                    {point}
-                  </li>
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
-              <Button href={DISCOVERY_CTA.href} tone="dark" arrow>
+              <Button href={DISCOVERY_CTA.href} variant="outline" arrow>
                 {DISCOVERY_CTA.label}
               </Button>
             </section>

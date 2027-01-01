@@ -20,47 +20,29 @@
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-5);
-  font-size: 0.8125rem;
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.16em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.eyebrow::before {
-  content: '';
-  flex: none;
-  inline-size: 32px;
-  block-size: 2px;
-  border-radius: var(--radius-xs);
-  background: var(--brand-deep-teal);
+  line-height: 1.3;
+  color: var(--color-text-meta);
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2.25rem, 1.3rem + 3vw, 3.5rem);
   font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.06;
+  letter-spacing: var(--letter-spacing-display);
   color: var(--color-text);
   text-wrap: balance;
-}
-
-.accent {
-  color: var(--color-accent);
 }
 
 .lead {
   max-inline-size: 31em;
   margin: var(--space-6) 0 0;
-  font-size: 1.1875rem;
-  line-height: 1.6;
+  font-size: var(--font-size-lead);
+  line-height: 1.55;
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
@@ -68,39 +50,23 @@
 .ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
   margin-block-start: var(--space-10);
 }
 
-/* A touch smaller than the default buttons, so the headline stays the focus. */
-.ctas > a {
-  min-block-size: 3rem;
-  padding-inline: var(--space-6);
-  font-size: 0.9375rem;
-}
-
+/* The reassurance sits under a hairline, as a plain line of text. */
 .assurances {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin: var(--space-6) 0 0;
-  padding: 0;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) 0 0;
+  border-block-start: var(--border-width) solid var(--color-rule);
   list-style: none;
-  font-size: 0.9375rem;
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
   line-height: 1.4;
   color: var(--color-text-secondary);
-}
-
-.assurances li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.assurances svg {
-  flex: none;
-  color: var(--color-accent);
 }
 
 .visual {
@@ -114,7 +80,7 @@
   aspect-ratio: 10 / 11;
   object-fit: cover;
   object-position: 70% 22%;
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   background: var(--color-placeholder);
 }
 
@@ -140,6 +106,11 @@
 
   .copy {
     grid-column: 1 / span 6;
+  }
+
+  /* Two columns: a smaller display size keeps the headline to four lines or fewer. */
+  .title {
+    font-size: clamp(2.75rem, 4.2vw, 3.75rem);
   }
 
   .visual {
@@ -168,41 +139,35 @@
 
 @media (max-width: 767px) {
   .hero {
-    padding-block: calc(var(--nav-height-mobile) + var(--space-12)) var(--space-12);
+    padding-block: calc(var(--nav-height-mobile) + var(--space-8)) var(--space-12);
   }
 
   .grid {
     row-gap: var(--space-8);
   }
 
-  .eyebrow {
-    margin-block-end: var(--space-4);
-    font-size: 0.75rem;
-  }
-
-  /* Tracks the narrow column so the headline holds three lines from 360px up. */
+  /* Tracks the narrow column so long words never overflow at 320px. */
   .title {
     font-size: clamp(2rem, 9vw, 2.375rem);
   }
 
   .lead {
     margin-block-start: var(--space-4);
-    font-size: 1.0625rem;
   }
 
   .ctas {
+    flex-direction: column;
+    align-items: stretch;
     margin-block-start: var(--space-7);
     gap: var(--space-3);
   }
 
-  .ctas > * {
-    inline-size: 100%;
+  .ctas > a:last-child {
+    align-self: center;
   }
 
   .assurances {
     margin-block-start: var(--space-5);
-    gap: var(--space-2) var(--space-4);
-    font-size: 0.875rem;
   }
 
   .photo {

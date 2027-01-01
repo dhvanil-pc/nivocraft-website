@@ -1,41 +1,55 @@
 import Link from 'next/link';
 
-import { Icon } from '@/components/ui/Icon';
-import { Reveal } from '@/components/ui/Reveal';
-import { Section } from '@/components/ui/Section';
 import { TextLink } from '@/components/ui/TextLink';
 import { ROUTES } from '@/config/routes';
 import { getService } from '@/content/services';
-import { type ServiceCatalogContent } from '@/types/sections';
+import { type ServicesIndexContent } from '@/types/pages/lane-c';
 
 import styles from './ServiceCatalog.module.css';
 
-/** Every service with every offering, as a directory. */
-export function ServiceCatalog({ content }: { content: ServiceCatalogContent }) {
+const FACTS = [
+  ['startIf', 'Start here if'],
+  ['receive', 'You receive'],
+  ['yourTime', 'Your time'],
+  ['afterwards', 'Afterwards'],
+] as const;
+
+/** Every service as a full-width ruled row: when to choose it and every offering in it. */
+export function ServiceCatalog({ content }: { content: ServicesIndexContent['catalog'] }) {
   return (
-    <Section id="service-list" intro={content}>
-      <div className={styles.lanes}>
-        {content.lanes.map((lane, index) => (
-          <Reveal key={lane.slug} delay={index * 90} className={styles.lane}>
-            <h3 className={styles.title}>{lane.title}</h3>
-            <p className={styles.benefit}>{lane.benefit}</p>
-            <p className={styles.text}>{lane.description}</p>
-            <ul className={styles.list}>
-              {getService(lane.slug).offerings.map((offering) => (
+    <div id="service-list" className={styles.catalog}>
+      <div className={styles.container}>
+        {content.rows.map((row) => (
+          <section
+            key={row.slug}
+            id={row.slug}
+            className={styles.row}
+            aria-labelledby={`${row.slug}-title`}
+          >
+            <h2 id={`${row.slug}-title`} className={styles.title}>
+              {row.title}
+            </h2>
+            <p className={styles.text}>{row.description}</p>
+            <dl className={styles.facts}>
+              {FACTS.map(([key, term]) => (
+                <div key={key}>
+                  <dt>{term}</dt>
+                  <dd>{row[key]}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className={styles.offerings}>
+              {getService(row.slug).offerings.map((offering) => (
                 <li key={offering.id}>
-                  <Link href={ROUTES.service(lane.slug, offering.id)} className={styles.link}>
-                    <Icon name={offering.icon} size={20} className={styles.icon} />
-                    {offering.name}
-                  </Link>
+                  <Link href={ROUTES.service(row.slug, offering.id)}>{offering.name}</Link>
                 </li>
               ))}
             </ul>
-            <TextLink href={ROUTES.service(lane.slug)} className={styles.more}>
-              {`${lane.title} in detail`}
-            </TextLink>
-          </Reveal>
+            <TextLink href={ROUTES.service(row.slug)}>{`${row.title} in detail`}</TextLink>
+          </section>
         ))}
+        <p className={styles.combine}>{content.combine}</p>
       </div>
-    </Section>
+    </div>
   );
 }

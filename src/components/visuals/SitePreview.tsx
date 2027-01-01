@@ -1,9 +1,6 @@
-import Image from 'next/image';
-
 import { cx } from '@/lib/utils/cx';
 import { type SitePreviewContent } from '@/types/sections';
 
-import { PreviewScene } from './Scenes';
 import styles from './SitePreview.module.css';
 
 export interface SitePreviewProps {
@@ -12,9 +9,6 @@ export interface SitePreviewProps {
   device?: 'desktop' | 'phone';
   className?: string;
 }
-
-/** Art used by the med spa example. It is the site's own approved photo. */
-const MED_SPA_PHOTO = '/images/home/hero-front-desk-consultation.webp';
 
 /** Example website, drawn in code. One image to assistive technology, never real links. */
 export function SitePreview({ site, device = 'desktop', className }: SitePreviewProps) {
@@ -51,14 +45,13 @@ export function SitePreview({ site, device = 'desktop', className }: SitePreview
             ))
           )}
         </div>
-        <div className={cx(styles.hero, site.form && !phone && styles.withForm)}>
-          <div className={styles.art}>
-            {site.art === 'med-spa' ? (
-              <Image src={MED_SPA_PHOTO} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" />
-            ) : (
-              <PreviewScene art={site.art} />
-            )}
-          </div>
+        <div
+          className={cx(
+            styles.hero,
+            site.art === 'med-spa' && styles.flat,
+            site.form && !phone && styles.withForm,
+          )}
+        >
           <div className={styles.copy}>
             <b className={styles.title}>{site.title}</b>
             <span className={styles.text}>{site.text}</span>

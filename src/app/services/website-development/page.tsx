@@ -1,14 +1,11 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { CaseStudies } from '@/components/sections/CaseStudyCards';
-import { Checklist } from '@/components/sections/Checklist';
+import { BuildLedger } from '@/components/pages/website-development/BuildLedger';
+import { IncludedList } from '@/components/pages/website-development/IncludedList';
+import { ReviewPoints } from '@/components/pages/website-development/ReviewPoints';
+import { WebsiteHero } from '@/components/pages/website-development/WebsiteHero';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { HowItWorks } from '@/components/sections/HowItWorks';
-import { Offerings } from '@/components/sections/Offerings';
-import { PageHero } from '@/components/sections/PageHero';
-import { TechStack } from '@/components/sections/TechStack';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { WebsiteHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
 import { WEBSITE_DEVELOPMENT as PAGE } from '@/content/services/website-development';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
@@ -27,25 +24,26 @@ export default function WebsiteDevelopmentPage() {
           description: PAGE.seo.description,
           path,
           serviceType: PAGE.service.type,
-          offerings: PAGE.offerings.items.map(({ id, headline }) => ({
-            name: headline,
-            path: ROUTES.service('website-development', id),
-          })),
+          offerings: PAGE.offerings.groups
+            .flatMap(({ items }) => items)
+            .map(({ id, headline }) => ({
+              name: headline,
+              path: ROUTES.service('website-development', id),
+            })),
         })}
       />
-      <PageHero
+      <WebsiteHero
         content={PAGE.hero}
+        views={PAGE.views}
+        project={PAGE.project}
         breadcrumbs={[
           { name: 'Services', path: ROUTES.services },
           { name: 'Website Development', path },
         ]}
-        visual={<WebsiteHeroVisual />}
       />
-      <Checklist content={PAGE.included} id="included" tone="navy" />
-      <Offerings service="website-development" content={PAGE.offerings} />
-      <CaseStudies content={PAGE.caseStudies} tone="tint" />
-      <HowItWorks content={PAGE.howItWorks} />
-      <TechStack content={PAGE.stack} />
+      <BuildLedger content={PAGE.offerings} />
+      <IncludedList content={PAGE.included} />
+      <ReviewPoints content={PAGE.review} />
       <Faq content={PAGE.faq} />
       <FinalCta content={PAGE.finalCta} />
     </PageFrame>

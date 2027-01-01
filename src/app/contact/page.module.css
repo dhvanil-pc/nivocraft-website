@@ -1,5 +1,10 @@
+/* A compact opening, so the form starts within the first desktop screen. */
+.intro > section {
+  padding-block-end: var(--space-8);
+}
+
 .section {
-  padding-block: var(--section-padding-block);
+  padding-block-end: var(--section-padding-block);
 }
 
 .grid {
@@ -15,54 +20,47 @@
 }
 
 .title {
-  font-size: 1.625rem;
-  letter-spacing: -0.025em;
+  font-size: var(--font-size-2xl);
 }
 
 .note {
-  margin-block: var(--space-2) var(--space-7);
+  margin-block: var(--space-2) var(--space-6);
   color: var(--color-text-secondary);
 }
 
 .side {
   display: grid;
   align-content: start;
-  gap: var(--space-10);
+  gap: var(--space-8);
 }
 
-.booking {
-  padding: var(--space-7);
-  border-radius: var(--radius-2xl);
-  background: var(--glow-section-bottom), var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+.side > section {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.side > .booking {
+  border-block-start-color: var(--color-rule-strong);
 }
 
 .bookingText {
   margin-block-start: var(--space-3);
-  color: var(--color-text-inverse-secondary);
+  color: var(--color-text-secondary);
 }
 
 .points {
-  display: grid;
-  gap: var(--space-3);
-  margin: var(--space-5) 0 var(--space-7);
+  margin: var(--space-5) 0 var(--space-6);
   padding: 0;
   list-style: none;
 }
 
 .points li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-3);
-}
-
-.points svg {
-  margin-block-start: 0.25rem;
-  color: var(--color-mint);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-rule);
 }
 
 .small {
-  font-size: 1.1875rem;
+  font-size: var(--font-size-xl);
 }
 
 .email {
@@ -72,6 +70,7 @@
   min-block-size: 2.75rem;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
 }
 
 .next {
@@ -82,12 +81,7 @@
   color: var(--color-text-secondary);
 }
 
-.next li::marker {
-  color: var(--color-accent);
-  font-weight: var(--font-weight-bold);
-}
-
-/* On large screens the booking box is already beside the form. */
+/* On large screens the booking block is already beside the form. */
 @media (min-width: 1024px) {
   .jump {
     display: none;

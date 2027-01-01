@@ -118,13 +118,18 @@ test.describe('challenges section', () => {
     test.skip(isMobile, 'The photo is sticky on desktop only.');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto(`${PAGE}#challenges`);
+    await page.goto(PAGE);
     const card = page.getByRole('group', { name: /inquiry left unanswered/ });
-    await expect(card).toBeInViewport({ ratio: 1 });
-
     const rows = page.locator('#challenges ul > li');
     await expect(rows).toHaveCount(6);
-    for (const row of await rows.all()) {
+
+    // The heading sits above both columns, so the photo pins once the list has reached the top.
+    await page
+      .locator('#challenges ul')
+      .evaluate((element) => element.scrollIntoView({ block: 'start' }));
+    await expect(card).toBeInViewport({ ratio: 1 });
+
+    for (const row of (await rows.all()).slice(2)) {
       await row.evaluate((element) => element.scrollIntoView({ block: 'center' }));
       await expect(card).toBeInViewport({ ratio: 1 });
       const navBottom = await page
@@ -134,14 +139,20 @@ test.describe('challenges section', () => {
     }
   });
 
-  test('the photo block starts level with the heading on desktop', async ({ page, isMobile }) => {
+  test('the heading sits above the photo and list, which start level', async ({
+    page,
+    isMobile,
+  }) => {
     test.skip(isMobile, 'Alignment is for the two-column layout.');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 1400 });
     await page.goto(`${PAGE}#challenges`);
-    const figure = await page.locator('#challenges figure').boundingBox();
-    const eyebrow = await page.locator('#challenges h2').locator('xpath=..').boundingBox();
-    expect(Math.abs(figure!.y - eyebrow!.y)).toBeLessThanOrEqual(24);
+    const heading = (await page.locator('#challenges h2').boundingBox())!;
+    const figure = (await page.locator('#challenges figure').boundingBox())!;
+    const list = (await page.locator('#challenges ul').boundingBox())!;
+    expect(heading.y + heading.height).toBeLessThan(Math.min(figure.y, list.y));
+    expect(Math.abs(heading.x - figure.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(figure.y - list.y)).toBeLessThanOrEqual(24);
   });
 
   test('reads as heading, photo, then list on mobile without sticking', async ({
@@ -333,35 +344,25 @@ test('buttons keep their text color on hover', async ({ page }) => {
   }
 });
 
-test('pointing at a step fills the arrows that lead to it', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'Phones fill each arrow on scroll instead.');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('how it works lists four numbered steps in order', async ({ page }) => {
   await page.goto(PAGE);
-
-  const steps = page.locator('#how-it-works li');
-  const arrowColors = () =>
-    page
-      .locator('#how-it-works li [class*="__arrow"]')
-      .evaluateAll((arrows) => arrows.map((arrow) => getComputedStyle(arrow).backgroundColor));
-  const white = 'rgb(255, 255, 255)';
-  const teal = 'rgb(0, 111, 99)';
-
-  await steps.nth(0).hover();
-  await expect.poll(arrowColors).toEqual([white, white, white]);
-  await steps.nth(2).hover();
-  await expect.poll(arrowColors).toEqual([teal, teal, white]);
-  await steps.nth(3).hover();
-  await expect.poll(arrowColors).toEqual([teal, teal, teal]);
+  const steps = page.locator('#how-it-works ol > li');
+  await expect(steps).toHaveCount(4);
+  await expect(steps.locator('h3')).toHaveText([
+    'Step 1: Book a strategy call',
+    'Step 2: Map your workflow',
+    'Step 3: Build your automation',
+    'Step 4: Test and launch',
+  ]);
 });
 
-test('the steps play in order when they scroll into view', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'Phones fill each arrow on scroll instead.');
+test('the example website is labelled and the front-desk photo appears once', async ({ page }) => {
   await page.goto(PAGE);
-
-  const list = page.locator('#how-it-works ol');
-  await expect(list).not.toHaveAttribute('data-playing');
-  await list.evaluate((element) => element.scrollIntoView({ block: 'center' }));
-  await expect(list).toHaveAttribute('data-playing', 'true');
+  await expect(page.locator('#med-spa-website figcaption')).toHaveText(
+    'Sample, fictional business',
+  );
+  await expect(page.locator('main img[src*="hero-front-desk-consultation"]')).toHaveCount(1);
+  await expect(page.locator('main img[src*="challenges-patient-waiting"]')).toHaveCount(1);
 });
 
 test.describe('discovery call booking', () => {

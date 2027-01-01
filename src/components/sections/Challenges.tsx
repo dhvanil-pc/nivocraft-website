@@ -17,17 +17,16 @@ export function Challenges({ content }: ChallengesProps) {
   return (
     <section id="challenges" className={styles.section} aria-labelledby="challenges-title">
       <div className={styles.container}>
-        <div className={styles.grid}>
-          <Reveal className={styles.heading}>
-            <SectionHeading
-              id="challenges-title"
-              eyebrow={content.eyebrow}
-              headline={content.headline}
-              description={content.subtitle}
-              className={styles.headingInner}
-            />
-          </Reveal>
+        <Reveal>
+          <SectionHeading
+            id="challenges-title"
+            eyebrow={content.eyebrow}
+            headline={content.headline}
+            description={content.subtitle}
+          />
+        </Reveal>
 
+        <div className={styles.grid}>
           <figure className={styles.shot}>
             <Reveal variant="fade">
               <Image

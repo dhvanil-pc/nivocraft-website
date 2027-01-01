@@ -1,5 +1,3 @@
-import { Check, X } from 'lucide-react';
-
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { type BeforeAfterColumn, type BeforeAfterContent } from '@/types/sections';
@@ -11,19 +9,17 @@ export interface BeforeAfterProps {
   content: BeforeAfterContent;
 }
 
-interface CompareCardProps {
+interface CompareColumnProps {
   column: BeforeAfterColumn;
   tone: 'before' | 'after';
   id: string;
 }
 
-function CompareCard({ column, tone, id }: CompareCardProps) {
-  const Icon = tone === 'before' ? X : Check;
-
+function CompareColumn({ column, tone, id }: CompareColumnProps) {
   return (
-    <article className={cx(styles.card, styles[tone])} aria-labelledby={id}>
+    <article className={cx(styles.column, styles[tone])} aria-labelledby={id}>
       <div className={styles.head}>
-        <p className={styles.pill}>{column.label}</p>
+        <p className={styles.label}>{column.label}</p>
         <h3 id={id} className={styles.title}>
           {column.title}
         </h3>
@@ -31,10 +27,7 @@ function CompareCard({ column, tone, id }: CompareCardProps) {
       <ul className={styles.rows} role="list">
         {column.rows.map((row) => (
           <li key={row} className={styles.row}>
-            <span className={styles.chip} aria-hidden="true">
-              <Icon width={16} height={16} strokeWidth={3} />
-            </span>
-            <span>{row}</span>
+            {row}
           </li>
         ))}
       </ul>
@@ -42,7 +35,7 @@ function CompareCard({ column, tone, id }: CompareCardProps) {
   );
 }
 
-/** Two equal cards comparing the same front-desk moments without and with NivoCraft. */
+/** Two ruled columns comparing the same front-desk moments without and with NivoCraft. */
 export function BeforeAfter({ content }: BeforeAfterProps) {
   return (
     <section id="before-after" className={styles.section} aria-labelledby="before-after-title">
@@ -56,17 +49,10 @@ export function BeforeAfter({ content }: BeforeAfterProps) {
           />
         </Reveal>
 
-        <div className={styles.compare}>
-          <Reveal className={styles.slot}>
-            <CompareCard column={content.before} tone="before" id="before-after-before" />
-          </Reveal>
-          <Reveal variant="fade" delay={200} className={styles.vs}>
-            <span aria-hidden="true">VS</span>
-          </Reveal>
-          <Reveal delay={100} className={styles.slot}>
-            <CompareCard column={content.after} tone="after" id="before-after-after" />
-          </Reveal>
-        </div>
+        <Reveal className={styles.compare}>
+          <CompareColumn column={content.before} tone="before" id="before-after-before" />
+          <CompareColumn column={content.after} tone="after" id="before-after-after" />
+        </Reveal>
       </div>
     </section>
   );

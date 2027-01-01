@@ -1,28 +1,25 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { CompareTable } from '@/components/sections/CompareTable';
+import { PageIntro } from '@/components/pages/services/PageIntro';
+import { ServiceAnchors } from '@/components/pages/services/ServiceAnchors';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { PageHero } from '@/components/sections/PageHero';
-import { Security } from '@/components/sections/Security';
 import { ServiceCatalog } from '@/components/sections/ServiceCatalog';
 import { ROUTES } from '@/config/routes';
-import { SERVICES_PAGE } from '@/content/services/overview';
+import { SERVICES_PAGE as PAGE } from '@/content/services/overview';
 import { createMetadata } from '@/lib/seo/metadata';
 
-export const metadata = createMetadata({ ...SERVICES_PAGE.seo, path: ROUTES.services });
+export const metadata = createMetadata({ ...PAGE.seo, path: ROUTES.services });
 
+/** All Services: an index of the three services. */
 export default function ServicesPage() {
   return (
     <PageFrame>
-      <PageHero
-        content={SERVICES_PAGE.hero}
-        breadcrumbs={[{ name: 'Services', path: ROUTES.services }]}
-      />
-      <ServiceCatalog content={SERVICES_PAGE.catalog} />
-      <CompareTable content={SERVICES_PAGE.compare} tone="tint" />
-      <Security content={SERVICES_PAGE.together} id="together" />
-      <Faq content={SERVICES_PAGE.faq} />
-      <FinalCta content={SERVICES_PAGE.finalCta} />
+      <PageIntro content={PAGE.hero} breadcrumbs={[{ name: 'Services', path: ROUTES.services }]}>
+        <ServiceAnchors label={PAGE.catalog.label} rows={PAGE.catalog.rows} />
+      </PageIntro>
+      <ServiceCatalog content={PAGE.catalog} />
+      <Faq content={PAGE.faq} />
+      <FinalCta content={PAGE.finalCta} />
     </PageFrame>
   );
 }

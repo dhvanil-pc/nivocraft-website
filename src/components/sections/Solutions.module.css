@@ -1,14 +1,13 @@
 .section {
   /* The frame adds its own block padding, so the total stays 88px. */
   padding-block: calc(88px - var(--space-6));
-  background: var(--glow-section-bottom), var(--color-bg-inverse);
+  background: var(--color-bg-inverse);
   color: var(--color-text-inverse);
 }
 
 /* The pinned frame carries the glow instead, so it stays in view for the whole scroll. */
 .sectionPinned {
   padding-block: 0;
-  background: var(--color-bg-inverse);
 }
 
 .container {
@@ -34,7 +33,6 @@
   display: grid;
   align-content: center;
   block-size: calc(100svh - var(--nav-height-desktop));
-  background: var(--glow-section-bottom);
 }
 
 .layout {
@@ -51,17 +49,16 @@
   grid-area: tabs;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-line-dark);
 }
 
 .tab {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
   inline-size: 100%;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-line-dark);
+  border-inline-start: 2px solid transparent;
   background: none;
   color: var(--color-text-inverse-dim);
   text-align: start;
@@ -69,10 +66,9 @@
   transition: var(--transition-colors);
 }
 
-/* Hover only brightens the text and draws a faint outline; the filled state is reserved for the selected tab. */
 .tab:not(.tabSelected):hover {
   color: var(--color-text-inverse);
-  border-color: var(--color-border-dark);
+  background: color-mix(in srgb, var(--color-mint) 5%, transparent);
 }
 
 .tab:focus-visible,
@@ -84,27 +80,14 @@
 
 .tabSelected {
   color: var(--color-text-inverse);
-  border-color: var(--color-mint);
-  background: color-mix(in srgb, var(--color-mint) 10%, transparent);
-}
-
-/* Nudged to line up with the first line of the title. */
-.tabIcon {
-  display: grid;
-  flex: none;
-  margin-block-start: 2px;
-  transition: var(--transition-colors);
-}
-
-.tabSelected .tabIcon {
-  color: var(--color-mint);
+  border-inline-start-color: var(--color-mint);
 }
 
 .tabTitle {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: 1.1875rem;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
@@ -170,7 +153,7 @@
   block-size: 2.75rem;
   padding: 0;
   border: 1px solid var(--color-border-dark);
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--color-text-inverse);
   cursor: pointer;
@@ -265,27 +248,18 @@
   list-style: none;
 }
 
-/* Compact pills: a faint teal fill, a thin mint edge and no underline. */
 .solvesLink {
   display: inline-block;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid color-mix(in srgb, var(--color-mint) 35%, transparent);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  padding-block: var(--space-1);
+  padding-inline-end: var(--space-2);
   color: var(--color-mint);
-  font-size: 0.8125rem;
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
   line-height: 1.4;
-  text-decoration: none;
-  transition:
-    background-color 200ms var(--ease-standard),
-    border-color 200ms var(--ease-standard),
-    color 200ms var(--ease-standard);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .solvesLink:hover {
-  border-color: var(--color-mint);
-  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
   color: var(--color-mint-hover);
 }
 
@@ -334,12 +308,13 @@
     gap: var(--space-5);
   }
 
-  /* One row of pills that scrolls sideways, edge to edge; the fade at the end hints at more. */
+  /* One row of options that scrolls sideways, edge to edge; the fade at the end hints at more. */
   .tabs {
     flex-direction: row;
     gap: var(--space-2);
     margin-inline: calc(var(--container-padding-inline) * -1);
     padding: 2px var(--container-padding-inline);
+    border: 0;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scroll-padding-inline: var(--container-padding-inline);
@@ -356,40 +331,36 @@
     align-items: center;
     inline-size: auto;
     min-block-size: 2.75rem;
-    padding: var(--space-2) var(--space-4);
-    border-color: var(--color-border-dark);
-    border-radius: var(--radius-pill);
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-block-end: 2px solid var(--color-border-dark);
     white-space: nowrap;
     scroll-snap-align: start;
   }
 
   .tabSelected {
-    border-color: var(--color-mint);
+    border-block-end-color: var(--color-mint);
   }
 
-  .tabIcon,
   .tabDescription {
     display: none;
   }
 
   .tabTitle {
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
+    font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     letter-spacing: 0;
   }
 
-  /* The selected automation's summary sits in its own soft panel, apart from the intro and the pills. */
+  /* The selected automation's summary sits between two hairlines, apart from the intro. */
   .description {
     display: block;
     margin-block-end: var(--space-5);
-    padding: var(--space-4);
+    padding-block: var(--space-4);
     padding-inline-end: calc(2.75rem + var(--space-5));
-    border: 1px solid color-mix(in srgb, var(--color-mint) 28%, transparent);
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--color-mint) 7%, transparent);
-    font-size: 1rem;
-    font-weight: var(--font-weight-medium);
+    border-block-end: var(--border-width) solid var(--color-line-dark);
+    font-size: var(--font-size-body);
     line-height: 1.5;
     color: var(--color-text-inverse);
   }
@@ -409,7 +380,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tab,
-  .tabIcon,
   .tabDescription,
   .tabSelected .tabDescription,
   .control,

@@ -1,23 +1,28 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { Deliverable, Engagements, Fit, QuestionCard } from '@/components/pages/ConsultingSections';
-import { CompareTable } from '@/components/sections/CompareTable';
+import { BuildNote } from '@/components/pages/ai-consulting/BuildNote';
+import { EngagementList } from '@/components/pages/ai-consulting/EngagementList';
+import { FitColumns } from '@/components/pages/ai-consulting/FitColumns';
+import { SampleReview } from '@/components/pages/ai-consulting/SampleReview';
+import { PageIntro } from '@/components/pages/services/PageIntro';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { HowItWorks } from '@/components/sections/HowItWorks';
-import { PageHero } from '@/components/sections/PageHero';
-import { Problems } from '@/components/sections/Problems';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { Button } from '@/components/ui/Button';
+import { TextLink } from '@/components/ui/TextLink';
 import { ROUTES } from '@/config/routes';
 import { AI_CONSULTING as PAGE } from '@/content/services/ai-consulting';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
+import styles from './page.module.css';
+
 const path = ROUTES.service('ai-consulting');
 
 export const metadata = createMetadata({ ...PAGE.seo, path, card: 'ai-consulting' });
 
-/** AI Consulting: questions first, then the four offers and the written document they lead to. */
+/** AI Consulting: the written document first, then the four engagements that lead to it. */
 export default function AiConsultingPage() {
+  const { primaryCta, secondaryCta } = PAGE.hero;
   return (
     <PageFrame>
       <JsonLd
@@ -33,20 +38,24 @@ export default function AiConsultingPage() {
           })),
         })}
       />
-      <PageHero
+      <PageIntro
         content={PAGE.hero}
         breadcrumbs={[
           { name: 'Services', path: ROUTES.services },
           { name: 'AI Consulting', path },
         ]}
-        visual={<QuestionCard content={PAGE.questions} />}
-      />
-      <Engagements content={PAGE.engagements} />
-      <Problems content={PAGE.problems} />
-      <Deliverable content={PAGE.deliverable} />
-      <HowItWorks content={PAGE.howItWorks} />
-      <CompareTable content={PAGE.compare} tone="tint" />
-      <Fit content={PAGE.fit} />
+        aside={<SampleReview content={PAGE.sample} />}
+      >
+        <div className={styles.actions}>
+          <Button href={primaryCta.href} arrow>
+            {primaryCta.label}
+          </Button>
+          <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
+        </div>
+      </PageIntro>
+      <EngagementList content={PAGE.engagements} />
+      <FitColumns content={PAGE.fit} />
+      <BuildNote content={PAGE.build} />
       <Faq content={PAGE.faq} />
       <FinalCta content={PAGE.finalCta} />
     </PageFrame>

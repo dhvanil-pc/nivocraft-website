@@ -3,29 +3,33 @@
   justify-items: start;
   gap: var(--space-5);
   max-inline-size: var(--container-xl);
+  min-block-size: 60svh;
+  align-content: start;
   margin-inline: auto;
+  /* The header floats over the page, so its height is added to the space above the title. */
   padding: calc(var(--nav-height-desktop) + var(--space-18)) var(--container-padding-inline)
     var(--space-24);
-}
-
-.page h1 {
-  font-size: var(--font-size-4xl);
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.02em;
 }
 
 .page p {
   max-inline-size: 38rem;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-lead);
 }
 
 .page ul {
   display: grid;
-  margin: 0;
+  inline-size: 100%;
+  max-inline-size: 38rem;
+  margin: var(--space-4) 0 0;
   padding: 0;
+  border-block-end: 1px solid var(--color-rule);
   list-style: none;
+}
+
+.page li {
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-rule);
 }
 
 .page button {

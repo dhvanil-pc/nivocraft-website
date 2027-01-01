@@ -1,14 +1,5 @@
 'use client';
 
-import {
-  CalendarClock,
-  CalendarX,
-  Headset,
-  Hourglass,
-  MessageCircleOff,
-  Moon,
-  type LucideIcon,
-} from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 
 import { Reveal } from '@/components/ui/Reveal';
@@ -19,19 +10,10 @@ import { type ChallengesContent } from '@/types/sections';
 
 import styles from './Challenges.module.css';
 
-const ICONS: Record<string, LucideIcon> = {
-  Moon,
-  Hourglass,
-  MessageCircleOff,
-  CalendarX,
-  CalendarClock,
-  Headset,
-};
-
 /** Items shown before the mobile toggle; desktop always shows every item. */
 const MOBILE_VISIBLE_COUNT = 4;
 
-/** Anchor id for a challenge card; Solutions links to these ids. */
+/** Anchor id for a challenge row; Solutions links to these ids. */
 export function challengeId(title: string): string {
   return `challenge-${slugify(title)}`;
 }
@@ -55,7 +37,7 @@ export function ChallengeList({ items, toggle }: ChallengeListProps) {
       const hash = window.location.hash.slice(1);
       if (items.slice(MOBILE_VISIBLE_COUNT).some((item) => challengeId(item.title) === hash)) {
         setExpanded(true);
-        // Expanding changes the layout after the browser scrolled, so scroll to the card again.
+        // Expanding changes the layout after the browser scrolled, so scroll to the row again.
         requestAnimationFrame(() => {
           document.getElementById(hash)?.scrollIntoView({ block: 'start' });
         });
@@ -70,7 +52,6 @@ export function ChallengeList({ items, toggle }: ChallengeListProps) {
     <>
       <ul id={listId} className={cx(styles.list, expanded && styles.expanded)}>
         {items.map((item, index) => {
-          const Icon = ICONS[item.icon];
           return (
             <Reveal
               as="li"
@@ -79,13 +60,8 @@ export function ChallengeList({ items, toggle }: ChallengeListProps) {
               delay={staggerDelay(index)}
               className={cx(styles.item, index >= MOBILE_VISIBLE_COUNT && styles.extra)}
             >
-              <span className={styles.iconWrap} aria-hidden="true">
-                {Icon && <Icon width={24} height={24} />}
-              </span>
-              <div>
-                <h3 className={styles.itemTitle}>{item.title}</h3>
-                <p className={styles.itemText}>{item.description}</p>
-              </div>
+              <h3 className={styles.itemTitle}>{item.title}</h3>
+              <p className={styles.itemText}>{item.description}</p>
             </Reveal>
           );
         })}

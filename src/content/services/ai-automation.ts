@@ -1,22 +1,10 @@
 import { ROUTES } from '@/config/routes';
-import { type AiAutomationPageContent } from '@/types/sections';
+import { type AutomationPage } from '@/types/pages/services';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from '../cta';
 
-/** Tools the build can connect to where supported. Add one only once it is genuinely deliverable. */
-const SUPPORTED_TOOLS = [
-  { name: 'Website chat and forms', icon: '/icons/web-form.svg' },
-  { name: 'Instagram DMs', icon: '/icons/instagram.svg' },
-  { name: 'WhatsApp', icon: '/icons/integrations/whatsapp.svg' },
-  { name: 'SMS', icon: '/icons/sms.svg' },
-  { name: 'Email', icon: '/icons/email.svg' },
-  { name: 'Google Calendar', icon: '/icons/google-calendar.svg' },
-  { name: 'Airtable', icon: '/icons/integrations/airtable.svg' },
-  { name: 'Your existing CRM', icon: '/icons/crm.svg' },
-];
-
 /** Offering ids are anchors that the menus link to, so keep them stable. */
-export const AI_AUTOMATION: AiAutomationPageContent = {
+export const AI_AUTOMATION: AutomationPage = {
   seo: {
     title: 'AI Automation Services for Small Businesses',
     description:
@@ -32,359 +20,316 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
     type: 'AI automation and business process automation',
   },
   hero: {
-    headline: [{ text: 'AI automation services ' }, { text: 'for small businesses', accent: true }],
+    headline: [{ text: 'AI automation services for small businesses' }],
     description:
       'We build systems that take routine work off your team: booking, reminders, follow-up, CRM updates, data moving between tools and simple reports. People handle what needs judgment.',
     primaryCta: DISCOVERY_CTA,
-    secondaryCta: { label: 'See What We Automate', href: '#offerings' },
-    assurances: ['You approve every message', 'Works with your current tools where supported'],
+  },
+  log: {
+    title: 'Last night’s inquiries',
+    disclosure: 'Example with sample data',
+    entries: [
+      {
+        time: '9:47 PM',
+        channel: 'Website chat',
+        asked: '“Do you have any openings this Saturday?”',
+        outcome: 'Booked: Saturday, 10:00 AM',
+      },
+      {
+        time: '10:15 PM',
+        channel: 'Text message',
+        asked: '“Is swelling normal after filler?”',
+        outcome: 'Handed to your licensed staff',
+      },
+      {
+        time: '11:02 PM',
+        channel: 'Instagram DM',
+        asked: '“How much is a first consultation?”',
+        outcome: 'Approved answer sent, follow-up scheduled',
+      },
+      {
+        time: '12:20 AM',
+        channel: 'Missed call',
+        asked: 'No voicemail left',
+        outcome: 'Text sent back, waiting for a reply',
+      },
+      {
+        time: '6:40 AM',
+        channel: 'Email',
+        asked: '“Can I move my 9 AM?”',
+        outcome: 'Moved to Thursday, 11:00 AM',
+      },
+    ],
   },
   offerings: {
-    eyebrow: 'What we automate',
-    headline: [{ text: 'The jobs we take ' }, { text: 'off your team’s plate', accent: true }],
+    headline: 'The jobs we take off your team’s plate',
     description:
       'Each one can be built on its own. We suggest starting with the one that loses you the most customers.',
-    indexLabel: 'What we automate',
-    items: [
+    navLabel: 'What we automate',
+    exampleNote: 'Example with sample data',
+    groups: [
       {
-        id: 'ai-receptionist',
-        headline: 'AI receptionist',
-        description:
-          'Replies to texts, supported direct messages and missed calls (by text), using only information you approve. It collects the details you need, then books the visit or hands the conversation to your team.',
-        example:
-          'A new customer texts at 8:15 PM to ask about price and availability. They get an answer and a booked time that evening, not the next morning.',
-        includes: [
-          'Missed-call text back, SMS, website chat and supported direct messages',
-          'Answers based only on information you approve',
-          'Questions it shouldn’t answer go to your team with a summary',
-          'Your staff can take over any conversation',
-        ],
-        visual: {
-          type: 'panel',
-          panel: {
-            type: 'chat',
-            title: 'Chris',
-            meta: 'Text message, 8:15 PM',
-            messages: [
-              { kind: 'in', text: 'How much is a first visit, and are you open Saturday?' },
-              {
-                kind: 'out',
-                text: 'A first visit is $95. Saturday has 9:00 or 11:30 open. Want one of those?',
+        id: 'group-answer',
+        name: 'Answer',
+        intro: 'For messages and calls that arrive while your team is busy or closed.',
+        items: [
+          {
+            id: 'ai-receptionist',
+            headline: 'AI receptionist',
+            description:
+              'Replies to texts, supported direct messages and missed calls (by text), using only information you approve. It collects the details you need, then books the visit or hands the conversation to your team.',
+            example:
+              'A new customer texts at 8:15 PM to ask about price and availability. They get an answer and a booked time that evening, not the next morning.',
+            includes: [
+              'Missed-call text back, SMS, website chat and supported direct messages',
+              'Answers based only on information you approve',
+              'Questions it shouldn’t answer go to your team with a summary',
+              'Your staff can take over any conversation',
+            ],
+            visual: {
+              type: 'panel',
+              panel: {
+                type: 'chat',
+                title: 'Chris',
+                meta: 'Text message, 8:15 PM',
+                messages: [
+                  { kind: 'in', text: 'How much is a first visit, and are you open Saturday?' },
+                  {
+                    kind: 'out',
+                    text: 'A first visit is $95. Saturday has 9:00 or 11:30 open. Want one of those?',
+                  },
+                  { kind: 'in', text: '11:30 works' },
+                  { kind: 'check', text: 'Calendar checked, 11:30 AM is open' },
+                ],
+                outcome: { title: 'First visit booked', detail: 'Sat, 11:30 AM' },
               },
-              { kind: 'in', text: '11:30 works' },
-              { kind: 'check', text: 'Calendar checked, 11:30 AM is open' },
-            ],
-            outcome: { title: 'First visit booked', detail: 'Sat, 11:30 AM' },
+            },
           },
-        },
-      },
-      {
-        id: 'ai-chatbots',
-        headline: 'Website chat assistant',
-        description:
-          'Answers common questions on your site, such as services, hours, prices you’ve published and service areas, and moves serious visitors to a booking or a callback.',
-        example:
-          'A visitor asks whether you serve their ZIP code. The chatbot confirms it, asks what they need and sends you the details.',
-        includes: [
-          'Trained on your services, prices, hours and policies',
-          'Says so when it doesn’t know, and offers a person',
-          'Designed to match your website',
-        ],
-        visual: {
-          type: 'panel',
-          panel: {
-            type: 'chat',
-            title: 'Website chat',
-            meta: 'Visitor on your Services page',
-            messages: [
-              { kind: 'in', text: 'Do you cover 78704?' },
-              { kind: 'out', text: 'We do. What can we help you with?' },
-              { kind: 'in', text: 'Need a quote for two rooms' },
-              { kind: 'out', text: 'Happy to help. What’s the best number to text your quote to?' },
+          {
+            id: 'ai-chatbots',
+            headline: 'Website chat assistant',
+            description:
+              'Answers common questions on your site, such as services, hours, prices you’ve published and service areas, and moves serious visitors to a booking or a callback.',
+            example:
+              'A visitor asks whether you serve their ZIP code. The chatbot confirms it, asks what they need and sends you the details.',
+            includes: [
+              'Trained on your services, prices, hours and policies',
+              'Says so when it doesn’t know, and offers a person',
+              'Designed to match your website',
             ],
-            outcome: { title: 'New lead captured', detail: 'Sent to your inbox and CRM' },
           },
-        },
+        ],
       },
       {
-        id: 'appointment-automation',
-        headline: 'Booking and reminders',
-        description:
-          'Offers open times from your calendar, books, confirms and reminds, and lets people reschedule without calling. Missed visits get an offer of new times.',
-        example:
-          'A customer replies “R” to a reminder, picks a new time and frees the original slot for someone else.',
-        includes: [
-          'Checks your calendar before offering or confirming a time',
-          'Reminders at the times you choose',
-          'Follow-up after a missed appointment',
-        ],
-        visual: {
-          type: 'panel',
-          panel: {
-            type: 'booking',
-            title: 'Pick a time',
-            meta: 'Online booking',
-            days: [
-              { label: 'Mon', day: 12 },
-              { label: 'Tue', day: 13 },
-              { label: 'Wed', day: 14, selected: true },
-              { label: 'Thu', day: 15 },
-              { label: 'Fri', day: 16 },
+        id: 'group-book',
+        name: 'Book',
+        intro: 'For getting a visit on the calendar and keeping it there.',
+        items: [
+          {
+            id: 'appointment-automation',
+            headline: 'Booking and reminders',
+            description:
+              'Offers open times from your calendar, books, confirms and reminds, and lets people reschedule without calling. Missed visits get an offer of new times.',
+            example:
+              'A customer replies “R” to a reminder, picks a new time and frees the original slot for someone else.',
+            includes: [
+              'Checks your calendar before offering or confirming a time',
+              'Reminders at the times you choose',
+              'Follow-up after a missed appointment',
             ],
-            slots: [
-              { label: '9:00 AM', unavailable: true },
-              { label: '10:30 AM' },
-              { label: '1:00 PM', selected: true },
-              { label: '2:30 PM' },
-              { label: '3:30 PM', unavailable: true },
-              { label: '4:30 PM' },
-            ],
-            check: 'Calendar checked, 1:00 PM is open',
-            outcome: { title: 'Appointment confirmed', detail: 'Wed, 1:00 PM, reminder scheduled' },
-          },
-        },
-      },
-      {
-        id: 'lead-follow-up',
-        headline: 'Lead follow-up',
-        description:
-          'Checks back with people who asked for a quote or consultation and went quiet. It stops as soon as they reply, book or opt out.',
-        example:
-          'Someone asks for a price on Monday and disappears. On Wednesday they get a short message with two open times.',
-        includes: [
-          'Timing and wording you approve',
-          'Stops as soon as someone replies, books or opts out',
-          'Consent and opt-out built in for text messages',
-        ],
-        visual: {
-          type: 'flow',
-          title: 'Follow-up sequence',
-          steps: [
-            {
-              icon: 'MessageCircle',
-              title: 'Monday, 2:10 PM',
-              detail: 'Lead asks for a price. Reply sent.',
-            },
-            {
-              icon: 'Clock',
-              title: 'Wednesday, 10:00 AM',
-              detail: 'No answer yet. A short check-in goes out.',
-            },
-            {
-              icon: 'CalendarCheck',
-              title: 'Wednesday, 10:26 AM',
-              detail: 'Lead replies and picks Friday, 3:00 PM.',
-            },
-            { icon: 'ListChecks', title: 'Sequence ends', detail: 'No more follow-ups are sent.' },
-          ],
-        },
-      },
-      {
-        id: 'crm-automation',
-        headline: 'CRM automation',
-        description:
-          'Creates and updates contact records, tags where each lead came from and gives your team a short summary instead of a long thread.',
-        example:
-          'A new lead messages you on Instagram. Their name, request and conversation appear in your CRM with the right status.',
-        includes: [
-          'New contacts created without copy and paste',
-          'Status changes when someone books or cancels',
-          'Tasks for your team when a person is needed',
-        ],
-        visual: {
-          type: 'panel',
-          panel: {
-            type: 'crm',
-            title: 'Taylor R.',
-            meta: 'Contact record',
-            fields: [
-              { label: 'Source', value: 'Instagram DM, 6:52 PM' },
-              { label: 'Status', value: 'Quote requested' },
-              { label: 'Summary', value: 'Two rooms, prefers mornings, needs it done this month.' },
-              { label: 'Next step', value: 'Call Taylor back tomorrow, 9:00 AM' },
-            ],
-            outcome: { title: 'Record created', detail: 'No typing needed from your team' },
-          },
-        },
-      },
-      {
-        id: 'workflow-automation',
-        headline: 'Workflow automation',
-        description:
-          'Moves information between your forms, calendar, spreadsheets and CRM, notifies the right person and prepares simple reports. If your team does it the same way every time, it’s worth a look.',
-        example:
-          'A signed estimate creates the job, adds it to the calendar, notifies the crew lead and sends the customer a confirmation.',
-        includes: [
-          'We map the steps with you before we build',
-          'Alerts when something needs a person',
-          'Documentation for every workflow',
-        ],
-        visual: {
-          type: 'flow',
-          title: 'When an estimate is approved',
-          steps: [
-            {
-              icon: 'FileText',
-              title: 'Estimate approved',
-              detail: 'The customer accepts online.',
-            },
-            {
-              icon: 'ClipboardList',
-              title: 'Job created',
-              detail: 'Details are copied across once, correctly.',
-            },
-            {
-              icon: 'CalendarPlus',
-              title: 'Calendar updated',
-              detail: 'The visit is added for the crew.',
-            },
-            {
-              icon: 'BellRing',
-              title: 'Everyone notified',
-              detail: 'Crew lead and customer both hear about it.',
-            },
-          ],
-        },
-      },
-      {
-        id: 'customer-reactivation',
-        headline: 'Customer reactivation',
-        description:
-          'Invites past customers back when a service is due, such as a follow-up treatment or a seasonal tune-up, using your own customer list and opt-in rules.',
-        example:
-          'A customer who came in last spring gets a short note when their yearly service is due, with a link to book.',
-        includes: [
-          'Lists built from your own customer records',
-          'Messages only to people who agreed to hear from you',
-          'You review the list and wording before anything is sent',
-        ],
-        visual: {
-          type: 'panel',
-          panel: {
-            type: 'chat',
-            title: 'Morgan',
-            meta: 'Last visit 11 months ago',
-            messages: [
-              {
-                kind: 'out',
-                text: 'Hi Morgan, your yearly service is due next month. Would you like to pick a time?',
+            visual: {
+              type: 'panel',
+              panel: {
+                type: 'booking',
+                title: 'Pick a time',
+                meta: 'Online booking',
+                days: [
+                  { label: 'Mon', day: 12 },
+                  { label: 'Tue', day: 13 },
+                  { label: 'Wed', day: 14, selected: true },
+                  { label: 'Thu', day: 15 },
+                  { label: 'Fri', day: 16 },
+                ],
+                slots: [
+                  { label: '9:00 AM', unavailable: true },
+                  { label: '10:30 AM' },
+                  { label: '1:00 PM', selected: true },
+                  { label: '2:30 PM' },
+                  { label: '3:30 PM', unavailable: true },
+                  { label: '4:30 PM' },
+                ],
+                check: 'Calendar checked, 1:00 PM is open',
+                outcome: {
+                  title: 'Appointment confirmed',
+                  detail: 'Wed, 1:00 PM, reminder scheduled',
+                },
               },
-              { kind: 'in', text: 'Yes, any mornings?' },
-              { kind: 'out', text: 'Tuesday the 6th at 9:00 AM is open.' },
-              { kind: 'in', text: 'Perfect' },
-            ],
-            outcome: { title: 'Returning customer booked', detail: 'Tue, 9:00 AM' },
+            },
           },
-        },
+        ],
+      },
+      {
+        id: 'group-follow-up',
+        name: 'Follow up',
+        intro:
+          'For people who showed interest and went quiet, and past customers who are due back.',
+        items: [
+          {
+            id: 'lead-follow-up',
+            headline: 'Lead follow-up',
+            description:
+              'Checks back with people who asked for a quote or consultation and went quiet. It stops as soon as they reply, book or opt out.',
+            example:
+              'Someone asks for a price on Monday and disappears. On Wednesday they get a short message with two open times.',
+            includes: [
+              'Timing and wording you approve',
+              'Stops as soon as someone replies, books or opts out',
+              'Consent and opt-out built in for text messages',
+            ],
+            visual: {
+              type: 'flow',
+              title: 'Follow-up sequence',
+              steps: [
+                {
+                  icon: 'MessageCircle',
+                  title: 'Monday, 2:10 PM',
+                  detail: 'Lead asks for a price. Reply sent.',
+                },
+                {
+                  icon: 'Clock',
+                  title: 'Wednesday, 10:00 AM',
+                  detail: 'No answer yet. A short check-in goes out.',
+                },
+                {
+                  icon: 'CalendarCheck',
+                  title: 'Wednesday, 10:26 AM',
+                  detail: 'Lead replies and picks Friday, 3:00 PM.',
+                },
+                {
+                  icon: 'ListChecks',
+                  title: 'Sequence ends',
+                  detail: 'No more follow-ups are sent.',
+                },
+              ],
+            },
+          },
+          {
+            id: 'customer-reactivation',
+            headline: 'Customer reactivation',
+            description:
+              'Invites past customers back when a service is due, such as a follow-up treatment or a yearly visit, using your own customer list and opt-in rules.',
+            example:
+              'A customer who came in last spring gets a short note when their yearly service is due, with a link to book.',
+            includes: [
+              'Lists built from your own customer records',
+              'Messages only to people who agreed to hear from you',
+              'You review the list and wording before anything is sent',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'group-records',
+        name: 'Keep records',
+        intro: 'For the copying and updating your team does by hand.',
+        items: [
+          {
+            id: 'crm-automation',
+            headline: 'CRM automation',
+            description:
+              'Creates and updates contact records, tags where each lead came from and gives your team a short summary instead of a long thread.',
+            example:
+              'A new lead messages you on Instagram. Their name, request and conversation appear in your CRM with the right status.',
+            includes: [
+              'New contacts created without copy and paste',
+              'Status changes when someone books or cancels',
+              'Tasks for your team when a person is needed',
+            ],
+            visual: {
+              type: 'panel',
+              panel: {
+                type: 'crm',
+                title: 'Taylor R.',
+                meta: 'Contact record',
+                fields: [
+                  { label: 'Source', value: 'Instagram DM, 6:52 PM' },
+                  { label: 'Status', value: 'Quote requested' },
+                  {
+                    label: 'Summary',
+                    value: 'Two rooms, prefers mornings, needs it done this month.',
+                  },
+                  { label: 'Next step', value: 'Call Taylor back tomorrow, 9:00 AM' },
+                ],
+                outcome: { title: 'Record created', detail: 'No typing needed from your team' },
+              },
+            },
+          },
+          {
+            id: 'workflow-automation',
+            headline: 'Workflow automation',
+            description:
+              'Moves information between your forms, calendar, spreadsheets and CRM, notifies the right person and prepares simple reports. If your team does it the same way every time, it’s worth a look.',
+            example:
+              'A new client fills in your intake form. Their details go to your CRM, the visit appears on the calendar and your front desk gets a note.',
+            includes: [
+              'We map the steps with you before we build',
+              'Alerts when something needs a person',
+              'Documentation for every workflow',
+            ],
+          },
+        ],
       },
     ],
   },
-  journey: {
-    eyebrow: 'One inquiry, start to finish',
-    headline: [{ text: 'A consultation inquiry ' }, { text: 'after closing', accent: true }],
-    description: 'An illustration with a fictional clinic and fictional patients.',
-    disclosure: 'Example with fictional details',
-    steps: [
+  humanLine: {
+    headline: 'We set the limits with you before launch',
+    columns: [
       {
-        time: '9:47 PM',
-        icon: 'MessageCircle',
-        title: 'Message arrives',
-        description: 'A website chat asks about Saturday availability.',
+        title: 'Runs on its own',
+        items: [
+          'Replies that use only information you approve',
+          'Booking, confirmations and reminders from your calendar',
+          'Follow-up that stops when someone replies, books or opts out',
+          'Copying details into your CRM, calendar and spreadsheets',
+        ],
       },
       {
-        time: '9:47 PM',
-        icon: 'CalendarClock',
-        title: 'Reply with real times',
-        description: 'Approved answer plus two open slots from the calendar.',
-      },
-      {
-        time: '9:49 PM',
-        icon: 'CalendarCheck',
-        title: 'Booked',
-        description: 'The person picks 10 AM. The calendar and CRM update.',
-      },
-      {
-        time: 'Fri 9 AM',
-        icon: 'BellRing',
-        title: 'Reminder sent',
-        description: 'They can confirm or reschedule by text.',
+        title: 'Stays with your team',
+        items: [
+          'Clinical questions, pricing exceptions, complaints and anything a licensed person must decide',
+          'Questions the system can’t answer, passed to your staff with a summary',
+          'Approving messages and rules before launch',
+          'Any conversation your staff choose to take over',
+        ],
       },
     ],
+    note: 'If the steps change every time, we’ll suggest fixing the process first, sometimes with no new software at all. Some platforms and plans limit automated messages, so we check your accounts before quoting and tell you in writing what will connect.',
   },
-  included: {
-    eyebrow: 'What you get',
-    headline: [{ text: 'Every automation ' }, { text: 'project includes', accent: true }],
-    items: [
-      'A written workflow map before anything is built',
-      'Messages and rules you approve before launch',
-      'Testing with made-up customers, including the awkward cases',
-      'A clear handover path to your staff for anything sensitive',
-      'Accounts and subscriptions in your name where possible',
-      'A short guide for your team and the support we agreed on',
-    ],
+  proof: {
+    label: 'Client project',
+    headline: 'An inquiry inbox for a client',
+    description:
+      'For Shubh Global Trade, quote requests are emailed to the owner and listed in one inbox with a status and follow-up date.',
+    image: {
+      src: '/images/case-studies/shubh-global-trade/admin-enquiry-inbox.webp',
+      alt: 'Enquiries list with status tabs New, Contacted, Follow-up and Closed, search, and an Export CSV button',
+      width: 1440,
+      height: 900,
+    },
+    caption: 'An inquiry inbox we built for a client. Shown with sample data.',
+    link: { label: 'Read the case study', href: ROUTES.caseStudy('shubh-global-trade') },
   },
   tools: {
-    eyebrow: 'Integrations',
-    headline: [{ text: 'Works with the ' }, { text: 'tools you already have', accent: true }],
-    description:
-      'These are the channels and tools we build around. We check your accounts and software before quoting, then confirm in writing what will connect.',
-    label: 'Supported channels and tools',
-    items: SUPPORTED_TOOLS,
-    note: 'Availability depends on your plan, your provider’s rules and what your software allows. Not sure about yours? Bring the name to the call.',
-  },
-  caseStudies: {
-    eyebrow: 'Client work',
-    headline: [{ text: 'Every enquiry tracked ' }, { text: 'to a reply', accent: true }],
-    description:
-      'For Shubh Global Trade, each quote request reaches the owner by email and lands in one inbox with a status and a follow-up date, so no lead is forgotten.',
-    slugs: ['shubh-global-trade'],
-  },
-  limits: {
-    eyebrow: 'Clear limits',
-    headline: [{ text: 'What we ' }, { text: 'won’t automate', accent: true }],
-    description: 'Good automation has limits. We set them with you before launch.',
-    items: [
-      {
-        icon: 'UserCheck',
-        title: 'Judgment calls',
-        description:
-          'Clinical questions, pricing exceptions, complaints and anything a licensed person must decide. The system hands these to your team with a summary and never answers them itself.',
-      },
-      {
-        icon: 'Repeat',
-        title: 'Messy processes',
-        description:
-          'If the steps change every time, automating them only makes the mess faster. We’ll suggest fixing the process first, sometimes with no new software at all.',
-      },
-      {
-        icon: 'ShieldCheck',
-        title: 'Channels that don’t allow it',
-        description:
-          'Some platforms and plans limit automated messages. We check your accounts before quoting and tell you in writing what will connect.',
-      },
-    ],
-  },
-  related: {
-    eyebrow: 'Read on',
-    headline: [{ text: 'See it for ' }, { text: 'your situation', accent: true }],
-    items: [
-      {
-        icon: 'Sparkles',
-        title: 'Med spas',
-        description: 'After-hours inquiries, consultations and rebooking.',
-        href: ROUTES.industry('med-spas'),
-      },
-      {
-        icon: 'ClipboardList',
-        title: 'Not sure what to automate first?',
-        description: 'Start with AI consulting and a written review.',
-        href: ROUTES.service('ai-consulting'),
-      },
+    headline: 'Works with the tools you already have',
+    sentence:
+      'We build around website chat and forms, Instagram DMs, WhatsApp, SMS, email, Google Calendar, Airtable and your existing CRM, where your plan, your provider’s rules and your software allow it. Not sure about yours? Bring the name to the call.',
+    links: [
+      { label: 'AI automation for med spas', href: ROUTES.industry('med-spas') },
+      { label: 'Not sure where to start? AI consulting', href: ROUTES.service('ai-consulting') },
     ],
   },
   faq: {
-    eyebrow: 'Questions',
-    headline: [{ text: 'AI automation ' }, { text: 'questions', accent: true }],
+    headline: [{ text: 'AI automation questions' }],
     ctaPrompt: 'Want to know if your tools can connect?',
     ctaLabel: DISCOVERY_CTA.label,
     items: [
@@ -427,7 +372,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   },
   finalCta: {
     eyebrow: 'Discovery call',
-    headline: [{ text: 'Find out what’s ' }, { text: 'worth automating', accent: true }],
+    headline: [{ text: 'Find out what’s worth automating' }],
     description:
       'Bring one task your team repeats every day. In 20 minutes we’ll tell you whether it can be automated and roughly what it involves.',
     cta: DISCOVERY_CTA,

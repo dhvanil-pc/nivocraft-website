@@ -1,8 +1,9 @@
 import Image from 'next/image';
-import { Check } from 'lucide-react';
 import { type CSSProperties, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { Headline } from '@/components/ui/Headline';
+import { TextLink } from '@/components/ui/TextLink';
 import { type HeroContent } from '@/types/sections';
 
 import styles from './Hero.module.css';
@@ -13,7 +14,7 @@ export interface HeroProps {
   breadcrumbs?: ReactNode;
 }
 
-/** Hero: headline, CTAs and photo with booking notification. */
+/** Med spa hero: headline, booking button and the front-desk photo with an example conversation. */
 export function Hero({ content, breadcrumbs }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -27,15 +28,7 @@ export function Hero({ content, breadcrumbs }: HeroProps) {
               className={`${styles.title} enter-rise`}
               style={{ '--enter-delay': '90ms' } as CSSProperties}
             >
-              {content.headline.map((segment, index) =>
-                segment.accent ? (
-                  <span key={index} className={styles.accent}>
-                    {segment.text}
-                  </span>
-                ) : (
-                  <span key={index}>{segment.text}</span>
-                ),
-              )}
+              <Headline segments={content.headline} />
             </h1>
             <p
               className={`${styles.lead} enter-rise`}
@@ -50,19 +43,14 @@ export function Hero({ content, breadcrumbs }: HeroProps) {
               <Button href={content.primaryCta.href} arrow>
                 {content.primaryCta.label}
               </Button>
-              <Button href={content.secondaryCta.href} variant="outline">
-                {content.secondaryCta.label}
-              </Button>
+              <TextLink href={content.secondaryCta.href}>{content.secondaryCta.label}</TextLink>
             </div>
             <ul
               className={`${styles.assurances} enter-rise`}
               style={{ '--enter-delay': '340ms' } as CSSProperties}
             >
               {content.assurances.map((item) => (
-                <li key={item}>
-                  <Check aria-hidden="true" width={16} height={16} strokeWidth={2.5} />
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
@@ -76,7 +64,7 @@ export function Hero({ content, breadcrumbs }: HeroProps) {
               alt={content.image.alt}
               width={content.image.width}
               height={content.image.height}
-              priority
+              preload
               sizes="(min-width: 1024px) 560px, 100vw"
               className={styles.photo}
             />

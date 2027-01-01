@@ -3,9 +3,7 @@
   background: var(--color-bg);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-xl);
-  box-shadow:
-    0 18px 40px -14px color-mix(in srgb, var(--color-bg-inverse) 28%, transparent),
-    0 2px 8px color-mix(in srgb, var(--color-bg-inverse) 8%, transparent);
+  box-shadow: var(--shadow-screen);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
@@ -29,7 +27,7 @@
 
 /* Quiet text: it labels the scenario without competing with the conversation. */
 .disclosure {
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
 
@@ -48,7 +46,7 @@
 /* Like a phone thread: centered time, then the patient's own messages on the right. */
 .stamp {
   text-align: center;
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
@@ -68,7 +66,7 @@
 .delivery {
   justify-self: end;
   padding-inline-end: var(--space-1);
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
 

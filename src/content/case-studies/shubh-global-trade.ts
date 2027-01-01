@@ -19,7 +19,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
   disclosure:
     'Shubh Global Trade is a real client, shown with their permission. Website screenshots are of the live site. Admin panel screenshots use sample enquiries, so no customer details appear.',
   summary:
-    'A fast product website that turns searches into quote requests, plus a private admin panel where the owner answers every enquiry and updates the whole site without a developer.',
+    'A product website with quote requests, plus a private admin panel where the owner handles inquiries and updates the site without a developer.',
   featured: {
     image: {
       src: `${IMAGES}/website-home-ro-plants-gandhinagar.webp`,

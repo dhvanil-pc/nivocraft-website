@@ -1,24 +1,19 @@
-import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { type HowItWorksContent } from '@/types/sections';
 
 import styles from './HowItWorks.module.css';
-import { StepList } from './StepList';
 
 export interface HowItWorksProps {
   content: HowItWorksContent;
 }
 
-/** Four steps from the strategy call to live automation, as cards joined by arrows. */
+/** The steps from the first call to launch, in order along one hairline. */
 export function HowItWorks({ content }: HowItWorksProps) {
-  const lastIndex = content.steps.length - 1;
-
   return (
     <section id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
       <div className={styles.container}>
@@ -31,37 +26,20 @@ export function HowItWorks({ content }: HowItWorksProps) {
           />
         </Reveal>
 
-        <StepList className={styles.steps}>
-          {content.steps.map((step, index) => {
-            return (
-              <Reveal as="li" key={step.title} delay={staggerDelay(index)} className={styles.step}>
-                <div
-                  className={index === lastIndex ? `${styles.card} ${styles.final}` : styles.card}
-                >
-                  <div className={styles.head}>
-                    <span className={styles.iconBox} aria-hidden="true">
-                      <Icon name={step.icon} size={28} strokeWidth={1.7} />
-                    </span>
-                    <span className={styles.count} aria-hidden="true">
-                      <span className={styles.countLabel}>Step</span>
-                      <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
-                    </span>
-                  </div>
-                  <h3 className={styles.title}>
-                    <span className="visually-hidden">Step {index + 1}: </span>
-                    {step.title}
-                  </h3>
-                  <p className={styles.text}>{step.description}</p>
-                </div>
-                {index < lastIndex && (
-                  <span className={styles.arrow} aria-hidden="true">
-                    <ArrowRight width={16} height={16} strokeWidth={2} />
-                  </span>
-                )}
-              </Reveal>
-            );
-          })}
-        </StepList>
+        <ol className={styles.steps}>
+          {content.steps.map((step, index) => (
+            <Reveal as="li" key={step.title} delay={staggerDelay(index)} className={styles.step}>
+              <span className={styles.number} aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3 className={styles.title}>
+                <span className="visually-hidden">Step {index + 1}: </span>
+                {step.title}
+              </h3>
+              <p className={styles.text}>{step.description}</p>
+            </Reveal>
+          ))}
+        </ol>
 
         {content.tools && (
           <Reveal className={styles.tools}>

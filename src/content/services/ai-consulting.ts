@@ -1,13 +1,13 @@
 import { ROUTES } from '@/config/routes';
-import { type ConsultingPageContent } from '@/types/sections';
+import { type ConsultingContent } from '@/types/pages/lane-c';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from '../cta';
 
 /**
- * Four offers, confirmed by the owner on December 30, 2026. No prices or promised results. Offer
+ * Four engagements, confirmed by the owner on December 30, 2026. No prices or promised results. Offering
  * ids are anchors that the menus link to, so keep them stable.
  */
-export const AI_CONSULTING: ConsultingPageContent = {
+export const AI_CONSULTING: ConsultingContent = {
   seo: {
     title: 'AI Consulting for Small Businesses',
     description:
@@ -19,188 +19,117 @@ export const AI_CONSULTING: ConsultingPageContent = {
   },
   service: { name: 'AI consulting services', type: 'AI consulting and AI strategy' },
   hero: {
-    eyebrow: 'For small service businesses',
-    headline: [
-      { text: 'Know where AI fits in your business ' },
-      { text: 'before you spend on it', accent: true },
-    ],
+    headline: [{ text: 'Know where AI fits in your business before you spend on it' }],
     description:
       'Practical AI consulting for small service businesses. We look at how your business actually runs, then tell you in writing where AI can save time or win customers, which tools are worth it, and what to leave alone.',
     primaryCta: DISCOVERY_CTA,
-    secondaryCta: { label: 'See the Four Offers', href: '#engagements' },
+    secondaryCta: { label: 'See the four offers', href: '#engagements' },
   },
-  questions: {
-    title: 'Questions we help you answer',
-    items: [
-      'Where is my team losing the most time each week?',
-      'Which tasks could AI handle safely, and which shouldn’t it touch?',
-      'Is the AI feature my software vendor is selling worth the price?',
-      'What should we try first, and how will we know it worked?',
-      'What do we need in place for customer data and privacy?',
-    ],
-  },
-  problems: {
-    eyebrow: 'Sound familiar?',
-    headline: [{ text: 'Reasons to ' }, { text: 'get advice first', accent: true }],
-    items: [
+  sample: {
+    label: 'Sample, fictional business',
+    title: 'AI opportunity review',
+    business: 'Example Aesthetics, a two-person front desk',
+    sections: [
       {
-        icon: 'FileText',
-        problem: 'Every vendor now sells AI',
-        detail: 'Quotes and demos are hard to compare, and nobody explains the running costs.',
-        fix: 'We compare your options side by side, with costs and trade-offs in plain English.',
+        heading: 'Current problem',
+        items: [
+          'Web and text inquiries arrive after closing.',
+          'Staff answer them the next morning.',
+          'Follow-up depends on who remembers.',
+        ],
       },
       {
-        icon: 'Users',
-        problem: 'Staff use AI tools with no plan',
-        detail: 'Some of it helps, some of it shouldn’t touch customer information.',
-        fix: 'We write simple guidelines and show your team where AI is genuinely useful.',
+        heading: 'Recommended opportunity',
+        items: [
+          'Send an approved first reply after hours.',
+          'Offer consultation times from the calendar.',
+          'Pass clinical questions to licensed staff.',
+        ],
       },
       {
-        icon: 'Hourglass',
-        problem: 'Software that never gets used',
-        detail: 'A failed software project costs money and your team’s patience.',
-        fix: 'We start with one small, measurable step instead of a big rollout.',
+        heading: 'Existing tools',
+        items: [
+          'Website contact form',
+          'Business text number',
+          'Google Calendar',
+          'Client spreadsheet',
+        ],
+      },
+      {
+        heading: 'Integration notes',
+        items: [
+          'Form and calendar look connectable; confirm account access.',
+          'Check the text provider’s automation and consent rules.',
+          'Clean up the spreadsheet before importing it.',
+        ],
+      },
+      {
+        heading: 'Effort estimate',
+        items: ['Small: about 1 to 2 weeks.', 'Example figure only, not a quote.'],
+      },
+      {
+        heading: 'Risks and limits',
+        items: [
+          'Out-of-date hours or prices lead to wrong replies.',
+          'Text messages need consent and an opt-out.',
+          'Patient data needs a privacy review first.',
+          'Your advisers make compliance decisions.',
+        ],
+      },
+      {
+        heading: 'Next steps',
+        items: [
+          'List the ten most common questions.',
+          'Approve the reply wording.',
+          'Test with made-up patients.',
+          'Review results after two weeks.',
+        ],
       },
     ],
   },
   engagements: {
-    eyebrow: 'Ways to work together',
-    headline: [
-      { text: 'Pick the smallest engagement ' },
-      { text: 'that answers your question', accent: true },
-    ],
+    headline: 'Pick the smallest engagement that answers your question',
     description: 'Each one has a fixed scope agreed in writing before it starts.',
     items: [
       {
         id: 'opportunity-review',
-        icon: 'SearchCheck',
-        meta: 'Best first step, delivered in writing',
         title: 'AI opportunity review',
-        description:
-          'A working session about how your business runs today, followed by a short written review of where AI could help, ranked by value and effort. It also names what isn’t worth doing yet, and fixes that need no AI at all.',
+        note: 'Best first step',
+        chooseWhen: 'You want to know where AI could help before you spend anything on tools.',
+        receive:
+          'A short written review of where AI could help, ranked by value and effort. It also names what isn’t worth doing yet, and fixes that need no AI at all.',
+        scope:
+          'A working session about how your business runs today, the written review and a meeting to go through it.',
       },
       {
         id: 'roadmap',
-        icon: 'ListChecks',
-        meta: 'For owners ready to act',
         title: 'Roadmap and tool selection',
-        description:
-          'A deeper look that turns the top opportunities into a 90-day plan: which tools to use, rough running costs, what data each one needs and how to test one change before committing to more.',
+        chooseWhen: 'You’re ready to act on the top opportunities and need to choose tools.',
+        receive:
+          'A 90-day plan: which tools to use, rough running costs and what data each one needs.',
+        scope:
+          'A deeper look than the review, including how to test one change before committing to more.',
       },
       {
         id: 'second-opinion',
-        icon: 'ClipboardCheck',
-        meta: 'Before you sign',
         title: 'Second opinion',
-        description:
-          'Already have a quote, a demo or a contract for an AI tool or chatbot? We review it and tell you what it will really do, what it will cost to run and what to ask the vendor.',
+        chooseWhen:
+          'You have a quote, demo or contract for an AI tool or chatbot and haven’t signed.',
+        receive: 'What it will really do, what it will cost to run and what to ask the vendor.',
+        scope: 'A review of the quote, demo or contract you bring.',
       },
       {
         id: 'team-session',
-        icon: 'Users',
-        meta: 'For your team',
         title: 'Team working session',
-        description:
-          'A practical session for your staff on using AI tools well in everyday work, with simple rules for customer information and when to ask a person.',
-      },
-    ],
-  },
-  deliverable: {
-    eyebrow: 'What you walk away with',
-    headline: [{ text: 'A short written plan ' }, { text: 'you can act on', accent: true }],
-    description:
-      'You keep the written review whether or not you hire us to build anything. It’s written so you could hand it to any developer or vendor.',
-    outline: {
-      title: 'AI opportunity review: example structure',
-      sections: [
-        {
-          heading: 'How work flows today',
-          text: 'Where inquiries, bookings and records go, and where they stall.',
-        },
-        {
-          heading: 'Ranked opportunities',
-          text: 'Three to five ideas, each with value, effort and risk.',
-        },
-        { heading: 'What to leave alone', text: 'Ideas that aren’t worth it yet, and why.' },
-        {
-          heading: 'Tools and running costs',
-          text: 'A shortlist with trade-offs and rough monthly costs.',
-        },
-        {
-          heading: 'Data and privacy notes',
-          text: 'What each idea touches and what to check before using it.',
-        },
-        { heading: 'First step', text: 'One small change, how to test it and how to measure it.' },
-      ],
-      note: 'The structure we use for a review. Contents depend on your business.',
-    },
-  },
-  howItWorks: {
-    eyebrow: 'How it works',
-    headline: [{ text: 'Four steps from ' }, { text: 'question to plan', accent: true }],
-    steps: [
-      {
-        icon: 'CalendarCheck',
-        title: 'Discovery call',
-        description:
-          'In 20 minutes we agree on the question you need answered and whether consulting is the right fit.',
-      },
-      {
-        icon: 'MessageSquareText',
-        title: 'Working session',
-        description:
-          'We walk through how your business runs, the tools you use and where time goes.',
-      },
-      {
-        icon: 'FileText',
-        title: 'Written review',
-        description: 'You get the document: findings, ranked ideas, tools, costs and a first step.',
-      },
-      {
-        icon: 'Handshake',
-        title: 'Review meeting',
-        description: 'We go through it together and you decide what, if anything, to do next.',
-      },
-    ],
-  },
-  compare: {
-    eyebrow: 'Consulting or a build?',
-    headline: [
-      { text: 'How consulting differs ' },
-      { text: 'from our other services', accent: true },
-    ],
-    caption: 'How AI consulting differs from AI automation and website development',
-    columns: [
-      { label: 'AI Consulting' },
-      { label: 'AI Automation', href: ROUTES.service('ai-automation') },
-      { label: 'Website Development', href: ROUTES.service('website-development') },
-    ],
-    rows: [
-      {
-        label: 'You get',
-        cells: ['Advice and a written plan', 'Working automations', 'A live website'],
-      },
-      {
-        label: 'Choose it when',
-        cells: [
-          'You’re unsure where AI fits or what to buy',
-          'You know which task to automate',
-          'Your website is costing you customers',
-        ],
-      },
-      {
-        label: 'Commitment',
-        cells: [
-          'Small, fixed scope; no obligation to build',
-          'A build project, plus optional support',
-          'A build project, plus optional care',
-        ],
+        chooseWhen: 'Your staff use, or want to use, AI tools and there are no shared rules yet.',
+        receive:
+          'Simple rules for customer information and when to ask a person, and a view of where AI is useful in daily work.',
+        scope: 'A practical session for your staff, built around their everyday work.',
       },
     ],
   },
   fit: {
-    eyebrow: 'Who it’s for',
-    headline: [{ text: 'Is AI consulting ' }, { text: 'right for you?', accent: true }],
+    headline: 'Who AI consulting suits',
     fit: {
       title: 'A good fit if',
       items: [
@@ -215,13 +144,19 @@ export const AI_CONSULTING: ConsultingPageContent = {
       items: [
         'You need an enterprise AI strategy or a large data science program',
         'You want legal, HIPAA or compliance sign-off (we flag issues; your advisers decide)',
-        'You already know exactly what to build; go straight to AI automation',
+        'You already know exactly what to build',
       ],
     },
   },
+  build: {
+    lead: 'If you already know what to build, go straight to',
+    links: [
+      { label: 'AI automation', href: ROUTES.service('ai-automation') },
+      { label: 'website development', href: ROUTES.service('website-development') },
+    ],
+  },
   faq: {
-    eyebrow: 'Questions',
-    headline: [{ text: 'AI consulting ' }, { text: 'questions', accent: true }],
+    headline: [{ text: 'AI consulting questions' }],
     ctaPrompt: 'Not sure you need consulting at all?',
     ctaLabel: DISCOVERY_CTA.label,
     items: [
@@ -264,7 +199,7 @@ export const AI_CONSULTING: ConsultingPageContent = {
   },
   finalCta: {
     eyebrow: 'Discovery call',
-    headline: [{ text: 'Bring your AI question to ' }, { text: 'a 20-minute call', accent: true }],
+    headline: [{ text: 'Bring your AI question to a 20-minute call' }],
     description:
       'Tell us what you’re considering. We’ll tell you whether you need consulting, a build or neither.',
     cta: DISCOVERY_CTA,

@@ -3,9 +3,7 @@
   background: var(--color-bg-inverse);
   border: 1px solid color-mix(in srgb, var(--color-mint) 16%, transparent);
   border-radius: var(--radius-xl);
-  box-shadow:
-    0 28px 56px -18px color-mix(in srgb, var(--color-bg-inverse) 55%, transparent),
-    0 6px 16px color-mix(in srgb, var(--color-bg-inverse) 20%, transparent);
+  box-shadow: var(--shadow-screen);
   font-size: 0.875rem;
   line-height: 1.4;
 }
@@ -37,7 +35,7 @@
 
 /* Quiet disclosure: it labels the scenario without drawing the eye. */
 .label {
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-inverse-soft);
 }

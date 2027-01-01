@@ -5,7 +5,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-screen);
   color: var(--color-text);
 }
 
@@ -81,11 +81,6 @@
 .art {
   position: absolute;
   inset: 0;
-}
-
-.art img {
-  object-fit: cover;
-  object-position: 50% 30%;
 }
 
 /* Keeps the headline readable over any picture. */
@@ -225,4 +220,13 @@
   inline-size: 100%;
   padding: 3cqi;
   font-size: 6.2cqi;
+}
+
+.flat {
+  background: var(--color-bg-subtle);
+  border-block: 1px solid var(--color-rule);
+}
+
+.flat .copy {
+  color: var(--color-text);
 }

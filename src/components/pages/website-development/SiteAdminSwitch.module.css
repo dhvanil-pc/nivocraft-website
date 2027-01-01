@@ -1,0 +1,104 @@
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block-end: 1px solid var(--color-rule-strong);
+}
+
+.tab {
+  min-block-size: 3.25rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-block-end: 3px solid transparent;
+  background: none;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+  text-align: start;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-accent-strong);
+  border-block-end-color: var(--color-accent);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+.panel {
+  padding-block-start: var(--space-6);
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.fallbackLabel {
+  display: none;
+  margin-block-end: var(--space-3);
+  font-weight: var(--font-weight-semibold);
+}
+
+.screen {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-screen);
+}
+
+.screen img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Phones crop to the right half (product details, live preview) so the text stays readable. */
+@media (max-width: 639px) {
+  .screen {
+    aspect-ratio: 4 / 5;
+  }
+
+  .screen img {
+    object-position: right top;
+  }
+}
+
+@media (min-width: 640px) {
+  .tabs {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  .tab {
+    padding-inline: 0;
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (scripting: none) {
+  .tabs {
+    display: none;
+  }
+
+  .panel[hidden] {
+    display: block;
+  }
+
+  .fallbackLabel {
+    display: block;
+  }
+}

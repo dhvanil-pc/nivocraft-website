@@ -1,0 +1,167 @@
+.section {
+  background: var(--color-bg-subtle);
+}
+
+.disclosure {
+  margin-block-start: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.demo {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+/* Without scripts: no buttons, and every step listed. */
+.controls {
+  display: none;
+}
+
+.panel {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.step {
+  padding: var(--space-6) var(--space-5);
+}
+
+.step + .step {
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.stepTitle {
+  margin-block-start: var(--space-2);
+  font-size: var(--font-size-2xl);
+}
+
+.description {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.sample {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-rule);
+  font-size: var(--font-size-lead);
+  line-height: 1.5;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: 3rem;
+  padding: var(--space-2);
+  border: 0;
+  border-block-start: 2px solid var(--color-rule);
+  background: transparent;
+  text-align: start;
+  color: var(--color-text-secondary);
+}
+
+.control:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.control[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.number {
+  font-family: var(--font-mono);
+}
+
+/* Phones show step numbers; the titles stay available to screen readers. */
+.controlTitle {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (scripting: enabled) {
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  /* All steps share one cell, so the panel keeps the height of the longest one. */
+  .panel {
+    display: grid;
+  }
+
+  .step {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .step + .step {
+    border: 0;
+  }
+
+  .step[data-active] {
+    visibility: visible;
+  }
+}
+
+@media (min-width: 900px) {
+  .step {
+    padding: var(--space-10) var(--space-12);
+  }
+
+  @media (scripting: enabled) {
+    .demo {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-10);
+    }
+
+    .controls {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 0;
+    }
+
+    .control {
+      justify-content: flex-start;
+      min-block-size: 3.75rem;
+      border-block-start-width: 1px;
+      padding-inline: var(--space-3);
+      border-inline-start: 3px solid transparent;
+    }
+
+    .control[aria-pressed='true'] {
+      border-inline-start-color: var(--color-accent);
+      border-block-start-color: var(--color-rule);
+    }
+
+    .controlTitle {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      clip-path: none;
+      white-space: normal;
+    }
+  }
+}

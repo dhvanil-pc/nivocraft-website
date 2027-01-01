@@ -1,16 +1,6 @@
 'use client';
 
-import {
-  ArrowRightLeft,
-  BellRing,
-  CalendarCheck,
-  CalendarClock,
-  MessageCircle,
-  Pause,
-  Play,
-  RotateCcw,
-  type LucideIcon,
-} from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -21,15 +11,6 @@ import { type SolutionsContent } from '@/types/sections';
 import { challengeId } from './ChallengeList';
 import { SolutionPreview } from './SolutionPreview';
 import styles from './Solutions.module.css';
-
-const ICONS: Record<string, LucideIcon> = {
-  MessageCircle,
-  CalendarCheck,
-  RotateCcw,
-  BellRing,
-  CalendarClock,
-  ArrowRightLeft,
-};
 
 /** Reading time per solution before the rotation moves on. */
 const ROTATION_MS = 7000;
@@ -318,7 +299,6 @@ export function Solutions({ content }: SolutionsProps) {
                 {...interaction}
               >
                 {content.tabs.map((tab, index) => {
-                  const Icon = ICONS[tab.icon];
                   const isSelected = index === selected;
                   return (
                     <button
@@ -336,9 +316,6 @@ export function Solutions({ content }: SolutionsProps) {
                       onKeyDown={(event) => onKeyDown(event, index)}
                       className={cx(styles.tab, isSelected && styles.tabSelected)}
                     >
-                      <span className={styles.tabIcon} aria-hidden="true">
-                        {Icon && <Icon width={20} height={20} />}
-                      </span>
                       <span className={styles.tabText}>
                         <span className={styles.tabTitle}>{tab.title}</span>
                         <span className={styles.tabDescription}>

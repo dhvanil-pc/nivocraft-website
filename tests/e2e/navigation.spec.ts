@@ -55,10 +55,10 @@ test.describe('desktop header', () => {
     await expect(cta).toHaveAttribute('data-booking', '');
   });
 
-  test('the side list on a service page marks the offering being read', async ({ page }) => {
+  test('the group bar on the automation page marks the group being read', async ({ page }) => {
     await page.goto('/services/ai-automation/#crm-automation');
-    const index = page.getByRole('navigation', { name: 'What we automate' });
-    await expect(index.getByRole('link', { name: 'CRM automation' })).toHaveAttribute(
+    const groups = page.getByRole('navigation', { name: 'What we automate' });
+    await expect(groups.getByRole('link', { name: 'Keep records' })).toHaveAttribute(
       'aria-current',
       'location',
     );
@@ -80,11 +80,39 @@ test.describe('mobile menu', () => {
   });
 });
 
-test('comparison tables stay readable at phone and desktop widths', async ({ page }) => {
-  for (const path of ['/services/', '/services/ai-consulting/']) {
-    await page.goto(path);
-    const table = page.getByRole('table').last();
-    await expect(table.getByRole('columnheader')).toHaveCount(3);
-    await expect(table.getByRole('rowheader').first()).toBeVisible();
+test('the services index links to a row for each service', async ({ page }) => {
+  await page.goto('/services/');
+  const index = page.getByRole('navigation', { name: 'Our services' });
+  for (const [name, id] of [
+    ['AI Automation', 'ai-automation'],
+    ['Website Development', 'website-development'],
+    ['AI Consulting', 'ai-consulting'],
+  ] as const) {
+    await expect(index.getByRole('link', { name })).toHaveAttribute('href', `#${id}`);
+    const row = page.locator(`#${id}`);
+    await expect(row.getByRole('heading', { level: 2, name })).toBeVisible();
+    await expect(row.locator('dt')).toHaveText([
+      'Start here if',
+      'You receive',
+      'Your time',
+      'Afterwards',
+    ]);
+    await expect(row.getByRole('link', { name: `${name} in detail` })).toHaveAttribute(
+      'href',
+      `/services/${id}/`,
+    );
   }
+});
+
+test('AI Consulting shows a labelled sample and four engagements with their anchors', async ({
+  page,
+}) => {
+  await page.goto('/services/ai-consulting/');
+  await expect(page.getByRole('article', { name: 'AI opportunity review' })).toContainText(
+    'Sample, fictional business',
+  );
+  for (const id of ['opportunity-review', 'roadmap', 'second-opinion', 'team-session']) {
+    await expect(page.locator(`#${id}`).getByRole('heading', { level: 3 })).toBeVisible();
+  }
+  await expect(page.locator('#opportunity-review')).toContainText('Best first step');
 });
