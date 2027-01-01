@@ -1,11 +1,16 @@
 .note {
   display: grid;
   gap: var(--space-2);
-  max-inline-size: var(--measure);
   margin-block-start: var(--space-8);
-  padding-inline-start: var(--space-5);
-  border-inline-start: 3px solid var(--color-border-strong);
+  /* Same width and inner edge as the feature card above. */
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
   color: var(--color-text-body);
+}
+
+.note p {
+  max-inline-size: var(--measure);
 }
 
 .note h3 {

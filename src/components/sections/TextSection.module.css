@@ -6,8 +6,3 @@
   color: var(--color-text-body);
   font-size: var(--font-size-lg);
 }
-
-/* Heading and paragraphs sit together in the middle, not against the left edge. */
-.narrow > div {
-  max-inline-size: calc(52rem + 2 * var(--container-padding-inline));
-}

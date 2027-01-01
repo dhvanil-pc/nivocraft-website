@@ -17,9 +17,9 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
   category: 'website-development',
   label: 'Client project',
   disclosure:
-    'Shubh Global Trade is a real client, shown with their permission. Website screenshots are of the live site. Admin panel screenshots use sample enquiries, so no customer details appear.',
+    'Shubh Global Trade is a real client, shown with their permission. Website screenshots are of the live site. Admin panel screenshots use sample inquiries, so no customer details appear.',
   summary:
-    'A fast product website that turns searches into quote requests, plus a private admin panel where the owner answers every enquiry and updates the whole site without a developer.',
+    'A fast product website that turns searches into quote requests, plus a private admin panel where the owner answers every inquiry and updates the whole site without a developer.',
   featured: {
     image: {
       src: `${IMAGES}/website-home-ro-plants-gandhinagar.webp`,
@@ -29,13 +29,13 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
     },
   },
   overview: [
-    'Shubh Global Trade supplies, installs and services RO plants, water softeners and pressure pumps in Gandhinagar, Ahmedabad and across Gujarat, from small home purifiers to industrial plants of 50,000 litres per hour.',
+    'Shubh Global Trade supplies, installs and services RO plants, water softeners and pressure pumps in Gandhinagar, Ahmedabad and across Gujarat, from small home purifiers to industrial plants of 50,000 liters per hour.',
     'Buyers search for a system by size and use: a hotel kitchen, a school, a factory line. The business needed a site that answers those questions in plain words, ranks for local searches and turns a visit into a phone call, a WhatsApp message or a quote request with the right details.',
-    'The owner also needed to run it alone: see every enquiry in one place, follow up on time, and change products, photos, opening hours and search text without waiting for a developer.',
+    'The owner also needed to run it alone: see every inquiry in one place, follow up on time, and change products, photos, opening hours and search text without waiting for a developer.',
   ],
   challenges: [
     'Customers compare systems by capacity (LPH), and a vague product list loses them to a competitor.',
-    'Enquiries came by phone, WhatsApp and email, with no single list of who had been called back.',
+    'Inquiries came by phone, WhatsApp and email, with no single list of who had been called back.',
     'Every small change, such as a new photo or opening hours, needed a developer.',
     'Local search for Gandhinagar and Ahmedabad is competitive, so each page needed its own clear title, description and structured data.',
     'Most visitors arrive on a phone, often on a slow connection.',
@@ -52,7 +52,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
         'Each page offers a quote form, a call button and a WhatsApp message written for that product. The quote form arrives filled with the product the visitor was reading about.',
     },
     {
-      title: 'An enquiry inbox the owner works from',
+      title: 'An inquiry inbox the owner works from',
       description:
         'Each request lands in the admin panel and in up to three email inboxes. The owner calls or messages from the list, marks it Contacted, Follow-up or Closed, sets a follow-up date and exports the list to Excel.',
     },
@@ -86,7 +86,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
     {
       title: 'The admin panel around a daily routine',
       description:
-        'We designed the panel around the owner’s five-minute daily check: open the Dashboard, answer pending enquiries, mark them done. Then we added the editing screens behind it.',
+        'We designed the panel around the owner’s five-minute daily check: open the Dashboard, answer pending inquiries, mark them done. Then we added the editing screens behind it.',
     },
     {
       title: 'Tested with a stand-in database',
@@ -117,24 +117,24 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
     },
     {
       src: `${IMAGES}/admin-dashboard-enquiries.webp`,
-      alt: 'Admin dashboard with new and monthly enquiry counts, pending enquiries with call and WhatsApp buttons, and a 30-day enquiry chart',
+      alt: 'Admin dashboard with new and monthly inquiry counts, pending inquiries with call and WhatsApp buttons, and a 30-day inquiry chart',
       width: 1440,
       height: 900,
-      caption: 'The admin Dashboard: today’s enquiries first (sample data).',
+      caption: 'The admin Dashboard: today’s inquiries first (sample data).',
     },
     {
       src: `${IMAGES}/admin-enquiry-inbox.webp`,
       alt: 'Enquiries list with status tabs New, Contacted, Follow-up and Closed, search, and an Export CSV button',
       width: 1440,
       height: 900,
-      caption: 'Every enquiry in one list, by status (sample data).',
+      caption: 'Every inquiry in one list, by status (sample data).',
     },
     {
       src: `${IMAGES}/admin-enquiry-details.webp`,
-      alt: 'An enquiry opened beside the list, with Call, WhatsApp and Email buttons, the product and capacity asked for, status and a follow-up date',
+      alt: 'An inquiry opened beside the list, with Call, WhatsApp and Email buttons, the product and capacity asked for, status and a follow-up date',
       width: 1440,
       height: 900,
-      caption: 'One enquiry: call back, set the status, plan a follow-up (sample data).',
+      caption: 'One inquiry: call back, set the status, plan a follow-up (sample data).',
     },
     {
       src: `${IMAGES}/admin-product-editor-live-preview.webp`,
@@ -163,6 +163,6 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
   seo: {
     title: 'Case Study: Shubh Global Trade Website & Admin Panel',
     description:
-      'How NivoCraft built a fast product website and a custom admin panel for an RO plant and water softener supplier, with enquiry tracking and SEO settings.',
+      'How NivoCraft built a fast product website and a custom admin panel for an RO plant and water softener supplier, with inquiry tracking and SEO settings.',
   },
 };

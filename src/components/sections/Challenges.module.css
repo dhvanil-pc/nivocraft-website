@@ -66,9 +66,7 @@
 
 .item {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
+  align-content: center;
   min-block-size: 4.75rem;
   padding: var(--space-4) var(--space-5);
   border: 1px solid color-mix(in srgb, var(--color-border-item) 70%, transparent);
@@ -96,19 +94,6 @@
     transform 250ms var(--ease-standard);
 }
 
-.iconWrap {
-  display: grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-challenge-icon-bg);
-  color: var(--color-challenge-icon);
-  transition:
-    background-color 250ms var(--ease-standard),
-    color 250ms var(--ease-standard);
-}
-
 /* A small lift with a mint tint and teal edge. The rows are not links, so no pointer or arrow. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .item[data-state='shown']:hover {
@@ -124,20 +109,11 @@
       0 1px 2px color-mix(in srgb, var(--color-accent) 10%, transparent),
       0 14px 28px -12px color-mix(in srgb, var(--color-accent) 32%, transparent);
   }
-
-  .item:hover .iconWrap {
-    background: color-mix(in srgb, var(--color-mint) 32%, var(--color-surface));
-    color: var(--color-accent-strong);
-  }
 }
 
 /* Marks the row a "Solves" link in Solutions points to. Written after the hover rule to win. */
 .item:target {
   background: var(--color-surface-mint);
-}
-
-.item:target .iconWrap {
-  background: var(--color-challenge-icon-bg);
 }
 
 .itemTitle {
@@ -249,7 +225,6 @@
   }
 
   .item {
-    gap: var(--space-3);
     min-block-size: auto;
     padding: var(--space-3) var(--space-4);
   }

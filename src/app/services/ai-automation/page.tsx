@@ -49,7 +49,7 @@ export default function AiAutomationPage() {
       <Checklist content={PAGE.included} id="included" tone="white" />
       <ToolsGrid content={PAGE.tools} />
       <CaseStudies content={PAGE.caseStudies} />
-      <Security content={PAGE.limits} id="limits" />
+      <Security content={PAGE.limits} id="limits" variant="rows" />
       <RelatedPages content={PAGE.related} />
       <Faq content={PAGE.faq} />
       <FinalCta content={PAGE.finalCta} />

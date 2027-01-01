@@ -6,7 +6,7 @@ export const CASE_STUDIES_PAGE: CaseStudiesPageContent = {
   seo: {
     title: 'Case Studies: Websites & Automation for Businesses',
     description:
-      'See how NivoCraft builds websites, admin panels and enquiry workflows that bring in leads and save owners time, with screenshots of real client work.',
+      'See how NivoCraft builds websites, admin panels and inquiry workflows that bring in leads and save owners time, with screenshots of real client work.',
   },
   hero: {
     headline: [

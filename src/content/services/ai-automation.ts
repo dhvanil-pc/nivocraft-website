@@ -334,7 +334,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   },
   caseStudies: {
     eyebrow: 'Client work',
-    headline: [{ text: 'Every enquiry tracked ' }, { text: 'to a reply', accent: true }],
+    headline: [{ text: 'Every inquiry tracked ' }, { text: 'to a reply', accent: true }],
     description:
       'For Shubh Global Trade, each quote request reaches the owner by email and lands in one inbox with a status and a follow-up date, so no lead is forgotten.',
     slugs: ['shubh-global-trade'],

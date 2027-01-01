@@ -14,7 +14,7 @@ export interface TextSectionProps {
 /** Heading, then plain paragraphs. */
 export function TextSection({ id, content, tone }: TextSectionProps) {
   return (
-    <Section id={id} intro={content} tone={tone} className={styles.narrow}>
+    <Section id={id} intro={content} tone={tone}>
       <div className={styles.text}>
         {content.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

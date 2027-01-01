@@ -276,7 +276,7 @@ export const HOME: HomePageContent = {
   about: {
     eyebrow: 'Why NivoCraft',
     headline: [{ text: 'Built around ' }, { text: 'how your business runs', accent: true }],
-    body: 'We start with where you lose time or customers, then build the smallest system that fixes it: a site that brings in enquiries, an inbox that tracks every reply, or a workflow that books and reminds on its own. One accountable contact from the first call to handover.',
+    body: 'We start with where you lose time or customers, then build the smallest system that fixes it: a site that brings in inquiries, an inbox that tracks every reply, or a workflow that books and reminds on its own. One accountable contact from the first call to handover.',
     founder: FOUNDER,
     differencesTitle: [{ text: 'What you can ' }, { text: 'count on', accent: true }],
     differences: [

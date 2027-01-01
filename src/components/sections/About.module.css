@@ -221,7 +221,7 @@
   display: block;
   max-inline-size: 34rem;
   margin-block-start: 4px;
-  font-size: 0.9375rem;
+  font-size: var(--font-size-base);
   line-height: 1.55;
   color: var(--color-text-inverse-muted);
   text-wrap: balance;

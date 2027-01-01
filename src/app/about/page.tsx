@@ -30,7 +30,7 @@ export default function AboutPage() {
       />
       <AboutFacts items={PAGE.facts} />
       <TextSection id="story" content={PAGE.story} />
-      <Security content={PAGE.principles} id="principles" />
+      <Security content={PAGE.principles} id="principles" variant="rows" tone="light" />
       <FinalCta content={PAGE.finalCta} />
     </PageFrame>
   );

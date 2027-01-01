@@ -11,8 +11,8 @@
 .grid {
   display: grid;
   gap: var(--space-10);
+  /* Starts on the container edge, like every other section heading. */
   max-inline-size: 52rem;
-  margin-inline: auto;
 }
 
 .heading {

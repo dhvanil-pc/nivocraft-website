@@ -161,7 +161,8 @@
   }
 }
 
-@media (min-width: 768px) {
+/* Below 900px the copy and preview stack, so the preview isn't crushed. */
+@media (min-width: 900px) {
   .item {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
