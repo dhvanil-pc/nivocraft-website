@@ -84,7 +84,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
         description:
           'One focused page for an ad campaign, offer or season, with a single next step and tracking that shows whether it pays off.',
         example:
-          'A spring tune-up offer gets its own page with the price, what’s included and a short booking form.',
+          'A spring cleanup offer gets its own page with the price, what’s included and a short booking form.',
         includes: [
           'One message, one action, no distractions',
           'Form connected to your inbox, calendar or CRM',
@@ -96,14 +96,14 @@ export const WEBSITE_DEVELOPMENT: WebsitePageContent = {
             domain: 'yourbusiness.example/spring',
             brand: 'Your Business',
             nav: [],
-            title: 'Spring tune-up, $89',
+            title: 'Spring yard cleanup, $89',
             text: 'Book by April 30. Takes about an hour.',
-            button: 'Book my tune-up',
-            art: 'ac-unit',
+            button: 'Book my cleanup',
+            art: 'garden',
             form: {
               title: 'Pick a time',
               fields: ['Name', 'Phone', 'ZIP code'],
-              button: 'Book my tune-up',
+              button: 'Book my cleanup',
             },
           },
         },

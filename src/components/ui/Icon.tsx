@@ -1,5 +1,4 @@
 import {
-  AirVent,
   AppWindow,
   BellRing,
   Building2,
@@ -51,7 +50,6 @@ import {
 
 /** Every icon that content files may name. One outline set keeps the site consistent. */
 const ICONS: Record<string, LucideIcon> = {
-  AirVent,
   AppWindow,
   BellRing,
   Building2,

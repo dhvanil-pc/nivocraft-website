@@ -22,16 +22,16 @@ src/types       content and SEO types
 
 Every page uses one shell, `PageFrame` (`src/components/layout/`): header, main landmark and footer. Its `cta` prop sets the booking label, `DISCOVERY_CTA` by default. The Med Spas page passes `PRIMARY_CTA` ("Book a Free Strategy Call") and is frozen: its content and styling must not change, so compare it before and after editing a component it uses.
 
-| Route                                                                                | Composed in                     | Content                                         |
-| ------------------------------------------------------------------------------------ | ------------------------------- | ----------------------------------------------- |
-| `/`                                                                                  | `src/app/page.tsx`              | `src/content/home.ts`                           |
-| `/services/`, `/services/ai-automation/`, `/website-development/`, `/ai-consulting/` | a folder each                   | `src/content/services/*.ts`                     |
-| `/industries/`, `/industries/hvac/`                                                  | a folder each                   | `src/content/industries/overview.ts`, `hvac.ts` |
-| `/industries/med-spas/` (frozen)                                                     | `src/app/industries/med-spas`   | `src/content/industries/med-spas.ts`            |
-| `/case-studies/`, `/case-studies/[slug]/`                                            | listing and one shared template | `src/content/case-studies/*.ts`                 |
-| `/about/`, `/contact/`                                                               | a folder each                   | `about.ts`, `contact.ts`                        |
-| `/privacy/`, `/terms/`, `/cookie-policy/`                                            | `src/app/(legal)`               | `legal.ts`                                      |
-| `/api/contact/`                                                                      | `src/app/api/contact/route.ts`  | `src/lib/contact/*`                             |
+| Route                                                                                | Composed in                     | Content                              |
+| ------------------------------------------------------------------------------------ | ------------------------------- | ------------------------------------ |
+| `/`                                                                                  | `src/app/page.tsx`              | `src/content/home.ts`                |
+| `/services/`, `/services/ai-automation/`, `/website-development/`, `/ai-consulting/` | a folder each                   | `src/content/services/*.ts`          |
+| `/industries/`                                                                       | `src/app/industries`            | `src/content/industries/overview.ts` |
+| `/industries/med-spas/` (frozen)                                                     | `src/app/industries/med-spas`   | `src/content/industries/med-spas.ts` |
+| `/case-studies/`, `/case-studies/[slug]/`                                            | listing and one shared template | `src/content/case-studies/*.ts`      |
+| `/about/`, `/contact/`                                                               | a folder each                   | `about.ts`, `contact.ts`             |
+| `/privacy/`, `/terms/`, `/cookie-policy/`                                            | `src/app/(legal)`               | `legal.ts`                           |
+| `/api/contact/`                                                                      | `src/app/api/contact/route.ts`  | `src/lib/contact/*`                  |
 
 `src/content/services/index.ts` and `src/content/industries/index.ts` drive the header, footer, services directory, sitemap and Organization `knowsAbout`. Offering ids there are anchors on the service pages; keep them stable.
 

@@ -31,7 +31,7 @@ export const ABOUT: AboutPageContent = {
       { text: 'the systems big ones have', accent: true },
     ],
     paragraphs: [
-      'Larger companies have staff whose whole job is answering inquiries quickly, following up and keeping records clean. A med spa with two people at the front desk, or an HVAC company where the owner still answers the phone, usually doesn’t.',
+      'Larger companies have staff whose whole job is answering inquiries quickly, following up and keeping records clean. A med spa with two people at the front desk, or a local business where the owner still answers the phone, usually doesn’t.',
       'Good automation and a clear website close much of that gap, but only if they’re built around how the business really works. That’s the job NivoCraft takes on: start with the problem, build the smallest useful thing, and hand it over in a form the owner controls.',
       'You can see it in our client work: for Shubh Global Trade we built a product website that brings in quote requests and an admin panel where the owner answers every enquiry and updates the site without a developer.',
     ],

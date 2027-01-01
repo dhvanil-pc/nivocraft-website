@@ -23,8 +23,7 @@
 
 .stone,
 .counter,
-.awningLight,
-.siding {
+.awningLight {
   fill: var(--scene-wall-shade);
 }
 
@@ -58,16 +57,14 @@
   stroke-width: 4px;
 }
 
-.grout,
-.sidingLine {
+.grout {
   fill: none;
   stroke: var(--scene-trim);
   stroke-width: 2px;
   opacity: 0.6;
 }
 
-.basin,
-.metal {
+.basin {
   fill: var(--scene-metal);
 }
 
@@ -82,10 +79,6 @@
 
 .ripple {
   fill: var(--scene-sky-day);
-}
-
-.well {
-  fill: var(--color-surface-dark);
 }
 
 .pipe {

@@ -7,7 +7,6 @@ export const PAGES = [
   '/services/ai-consulting/',
   '/industries/',
   '/industries/med-spas/',
-  '/industries/hvac/',
   '/case-studies/',
   '/case-studies/shubh-global-trade/',
   '/about/',

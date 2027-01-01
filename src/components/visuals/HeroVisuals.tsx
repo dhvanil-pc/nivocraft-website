@@ -1,11 +1,9 @@
-import { Check } from 'lucide-react';
 import { type CSSProperties } from 'react';
 
 import { Icon } from '@/components/ui/Icon';
 import { cx } from '@/lib/utils/cx';
 import { type SitePreviewContent } from '@/types/sections';
 
-import { HouseScene } from './HouseScene';
 import styles from './HeroVisuals.module.css';
 import { SitePreview } from './SitePreview';
 
@@ -71,38 +69,6 @@ export function WebsiteHeroVisual() {
     <div className={styles.website}>
       <SitePreview site={WEBSITE_SITE} />
       <SitePreview site={WEBSITE_SITE} device="phone" className={styles.phone} />
-    </div>
-  );
-}
-
-/** HVAC page: a warm house at night and the request it sends. */
-export function HvacHeroVisual() {
-  return (
-    <div className={styles.hvac}>
-      <div className={styles.scene}>
-        <HouseScene label="Illustration of a two-story house at night. One upstairs window glows orange, with an AC unit and a service van outside." />
-      </div>
-      <div className={cx(styles.request, 'enter-rise')} style={delay(420)}>
-        <p className={styles.trailHead}>
-          <b>New service request</b>
-          <span>Example</span>
-        </p>
-        <p className={styles.quote}>“AC is running but it’s 84 upstairs.”</p>
-        <dl className={styles.facts}>
-          <div>
-            <dt>System</dt>
-            <dd>Central AC, about 12 years old</dd>
-          </div>
-          <div>
-            <dt>Window held</dt>
-            <dd>Tomorrow, 8 to 10 AM</dd>
-          </div>
-        </dl>
-        <p className={styles.sent}>
-          <Check aria-hidden="true" width={16} height={16} strokeWidth={2.75} />
-          Sent to dispatch at 8:00 PM
-        </p>
-      </div>
     </div>
   );
 }

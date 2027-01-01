@@ -194,23 +194,16 @@
   --color-footer-middle: #0d3443;
   --color-footer-end: #0e4347;
 
-  /* HVAC page: a cooler hero, set apart from the mint med spa page. */
-  --color-bg-ice: #e6f2fb;
-  /* House illustration (night and day). */
-  --scene-sky-night: #14384a;
+  /* House and example-site illustrations. */
   --scene-sky-day: #d8ecf5;
-  --scene-hill-night: #0f2b39;
   --scene-hill-day: #b5dcd3;
-  --scene-ground-night: #0b1f2a;
   --scene-ground-day: #8cc7ba;
   --scene-wall: #f3f7f6;
-  --scene-wall-night: #d5e2e4;
   --scene-wall-shade: #dbe6e6;
   --scene-roof: #24505c;
   --scene-trim: #9fb8bd;
   --scene-window: #8fb6c4;
   --scene-lamp: #ffd591;
-  --scene-hot: #f79a63;
   --scene-metal: #c5d2d6;
   --scene-metal-dark: #6d868f;
 

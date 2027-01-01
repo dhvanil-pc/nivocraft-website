@@ -39,7 +39,7 @@ test.describe('desktop menus', () => {
     await expect(industries).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#menu-industries')).toBeVisible();
-    for (let press = 0; press < 4; press += 1) await page.keyboard.press('Tab');
+    for (let press = 0; press < 3; press += 1) await page.keyboard.press('Tab');
     await expect(
       page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Case Studies' }),
     ).toBeFocused();
@@ -122,9 +122,9 @@ test.describe('mobile menu', () => {
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.locator('#site-menu');
     await menu.locator('summary').filter({ hasText: 'Industries' }).click();
-    await expect(menu.getByRole('link', { name: 'HVAC' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Med Spas' })).toBeVisible();
     await menu.locator('summary').filter({ hasText: 'Services' }).click();
-    await expect(menu.getByRole('link', { name: 'HVAC' })).toBeHidden();
+    await expect(menu.getByRole('link', { name: 'Med Spas' })).toBeHidden();
 
     await menu.getByRole('link', { name: 'Website Audit' }).click();
     await expect(page).toHaveURL(/\/services\/website-development\/#website-audit$/);
@@ -151,7 +151,6 @@ test('the original footer lists every service, including AI Consulting', async (
     ['AI Consulting', '/services/ai-consulting/'],
     ['All Services', '/services/'],
     ['Med Spas', '/industries/med-spas/'],
-    ['HVAC', '/industries/hvac/'],
     ['About Us', '/about/'],
     ['Case Studies', '/case-studies/'],
     ['Contact Us', '/contact/'],

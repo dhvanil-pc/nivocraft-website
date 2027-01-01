@@ -2,7 +2,7 @@
  * Single source of truth for URLs. Never hard-code paths in components.
  * Paths end in a slash, matching `trailingSlash` in next.config.ts.
  */
-export const INDUSTRY_SLUGS = ['med-spas', 'hvac'] as const;
+export const INDUSTRY_SLUGS = ['med-spas'] as const;
 export const SERVICE_SLUGS = ['ai-automation', 'website-development', 'ai-consulting'] as const;
 
 export type IndustrySlug = (typeof INDUSTRY_SLUGS)[number];

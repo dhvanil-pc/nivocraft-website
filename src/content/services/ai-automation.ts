@@ -250,7 +250,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
         id: 'customer-reactivation',
         headline: 'Customer reactivation',
         description:
-          'Invites past customers back when a service is due, such as a follow-up treatment or a seasonal tune-up, using your own customer list and opt-in rules.',
+          'Invites past customers back when a service is due, such as a follow-up treatment or a seasonal visit, using your own customer list and opt-in rules.',
         example:
           'A customer who came in last spring gets a short note when their yearly service is due, with a link to book.',
         includes: [
@@ -373,12 +373,6 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
         title: 'Med spas',
         description: 'After-hours inquiries, consultations and rebooking.',
         href: ROUTES.industry('med-spas'),
-      },
-      {
-        icon: 'AirVent',
-        title: 'HVAC companies',
-        description: 'Service requests, estimates and maintenance plans.',
-        href: ROUTES.industry('hvac'),
       },
       {
         icon: 'ClipboardList',

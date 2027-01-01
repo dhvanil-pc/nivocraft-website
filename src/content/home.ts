@@ -12,7 +12,7 @@ export const HOME: HomePageContent = {
   seo: {
     title: 'AI Automation & Websites for Service Businesses',
     description:
-      'NivoCraft builds AI automation and fast websites, and gives practical AI advice, for U.S. service businesses such as med spas and HVAC companies.',
+      'NivoCraft builds AI automation and fast websites, and gives practical AI advice, for U.S. service businesses such as med spas.',
     openGraph: {
       title: 'NivoCraft | AI Automation, Websites & AI Consulting',
       description:
@@ -29,7 +29,7 @@ export const HOME: HomePageContent = {
       'We build websites that turn visitors into calls and quote requests, and automations that reply, book and follow up while your team is busy. You get more booked work without more admin.',
     primaryCta: DISCOVERY_CTA,
     secondaryCta: { label: 'See What We Do', href: '#services' },
-    assurances: ['Free 20-minute video call', 'Med spas and HVAC companies first'],
+    assurances: ['Free 20-minute video call', 'Med spas first'],
   },
   problems: {
     eyebrow: 'Problems we solve',
@@ -182,7 +182,7 @@ export const HOME: HomePageContent = {
   },
   journey: {
     eyebrow: 'How it works in practice',
-    headline: [{ text: 'A missed call ' }, { text: 'at an HVAC company', accent: true }],
+    headline: [{ text: 'A missed call ' }, { text: 'at a med spa', accent: true }],
     description: 'An illustration of the kind of workflow we build, not a client record.',
     disclosure: 'Example',
     steps: [
@@ -190,25 +190,25 @@ export const HOME: HomePageContent = {
         time: '6:42 PM',
         icon: 'PhoneMissed',
         title: 'Call goes unanswered',
-        description: 'The office is closed and the on-call tech is on a job.',
+        description: 'The front desk has closed for the day.',
       },
       {
         time: '6:43 PM',
         icon: 'MessageSquareText',
         title: 'Text goes out automatically',
-        description: 'The caller gets a text with a link to describe the problem.',
+        description: 'The caller gets a text with a link to ask about a visit.',
       },
       {
         time: '6:47 PM',
         icon: 'ClipboardList',
         title: 'Details collected',
-        description: 'Address, system type and how urgent it is, saved to the CRM.',
+        description: 'Name, treatment of interest and preferred time, saved to the CRM.',
       },
       {
         time: '6:48 PM',
         icon: 'BellRing',
         title: 'Right person alerted',
-        description: 'Urgent jobs go to the on-call tech. The rest wait for the morning list.',
+        description: 'Your team gets a summary. Clinical questions go to your licensed staff.',
       },
     ],
   },
@@ -216,7 +216,7 @@ export const HOME: HomePageContent = {
     eyebrow: 'Industries',
     headline: [{ text: 'Built around ' }, { text: 'how your industry works', accent: true }],
     description:
-      'We start with two industries so the examples, wording and integrations fit. Other service businesses are welcome on a call.',
+      'We start with med spas so the examples, wording and integrations fit. Other service businesses are welcome on a call.',
     panels: [
       {
         slug: 'med-spas',
@@ -229,14 +229,6 @@ export const HOME: HomePageContent = {
           'Clinical questions always go to your staff',
         ],
         linkLabel: 'See med spa solutions',
-      },
-      {
-        slug: 'hvac',
-        title: 'HVAC companies',
-        description:
-          'Missed calls while techs are on jobs, and a website with clear service areas.',
-        points: ['Missed-call text back', 'Estimate follow-up', 'Maintenance plan reminders'],
-        linkLabel: 'See HVAC solutions',
       },
     ],
   },
@@ -319,7 +311,7 @@ export const HOME: HomePageContent = {
       {
         question: 'What kinds of businesses do you work with?',
         answer:
-          'U.S. service businesses that rely on calls, inquiries and appointments. We focus on med spas and HVAC companies first, and we’re happy to talk with similar businesses such as clinics, home services and local professional firms.',
+          'U.S. service businesses that rely on calls, inquiries and appointments. We focus on med spas first, and we’re happy to talk with similar businesses such as clinics, home services and local professional firms.',
       },
       {
         question: 'Which service should I start with?',

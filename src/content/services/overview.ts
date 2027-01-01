@@ -132,7 +132,7 @@ export const SERVICES_PAGE: ServicesPageContent = {
           'Consulting is advice and planning: you get a written review of where AI fits and what to do first. Automation is the build: we set up working systems connected to your tools. You can buy consulting without ever hiring us to build.',
       },
       {
-        question: 'Do you work with businesses outside med spas and HVAC?',
+        question: 'Do you work with businesses outside med spas?',
         answer:
           'Often, yes, if you’re a U.S. service business that depends on calls, inquiries or appointments. Tell us about your business on the discovery call and we’ll tell you whether we’re a good fit.',
       },

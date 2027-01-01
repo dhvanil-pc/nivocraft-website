@@ -45,7 +45,7 @@ Components use semantic tokens (`--color-text`, `--color-accent`, `--color-borde
 
 - `PageHero` opens every page except Med Spas, which has its own `Hero`. `Section` sets spacing, tone (`white`, `tint`, `mint`, `navy`), heading and layout (`stack`, or `split` with a heading that stays in view).
 - Shared with Med Spas: `BeforeAfter`, `Security` (dark list), `CaseStudies`, `WebsiteFeature`, `HowItWorks`, `About`, `Faq`, `FinalCta`. Changing one changes that page, so extend it with an optional prop instead.
-- For the other pages: `Problems`, `ServiceLanes`, `ServiceCatalog`, `Offerings`, `Journey` (timeline), `IndustryPanels`, `FeatureList`, `Checklist`, `ToolsGrid`, `CompareTable`, `Emergencies`, `TechStack`, `RelatedPages`, `TextSection`, `DefinitionList`. Parts used by one page live in `components/pages/`.
+- For the other pages: `Problems`, `ServiceLanes`, `ServiceCatalog`, `Offerings`, `Journey` (timeline), `IndustryPanels`, `Checklist`, `ToolsGrid`, `CompareTable`, `TechStack`, `RelatedPages`, `TextSection`, `DefinitionList`. Parts used by one page live in `components/pages/`.
 - Vary the layout between neighboring sections, and use cards only for things people choose between or compare.
 - Icons come from the registry in `ui/Icon`. Add a name there before using it in content.
 

@@ -86,14 +86,6 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
       caption:
         'The first agency version (December 28, 2026), before the December 30 redesign. Service pages kept all seven offerings in one place.',
     },
-    {
-      src: '/images/case-studies/nivocraft-hvac-desktop.webp',
-      alt: 'HVAC industry page with an illustrated house at night and an example service request',
-      width: 1440,
-      height: 900,
-      caption:
-        'The first agency version (December 28, 2026), before the December 30 redesign. The HVAC page had its own examples and rules for urgent calls.',
-    },
   ],
   previews: [],
   outcomes: [

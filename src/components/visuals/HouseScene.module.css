@@ -3,50 +3,29 @@
   block-size: 100%;
 }
 
-.night {
-  --sky: var(--scene-sky-night);
-  --hill: var(--scene-hill-night);
-  --ground: var(--scene-ground-night);
-  --wall: var(--scene-wall-night);
-  --lit: var(--scene-lamp);
-  --hot: var(--scene-hot);
-  --path: var(--color-surface-dark);
-}
-
-.day {
-  --sky: var(--scene-sky-day);
-  --hill: var(--scene-hill-day);
-  --ground: var(--scene-ground-day);
-  --wall: var(--scene-wall);
-  --lit: var(--scene-window);
-  --hot: var(--scene-window);
-  --path: var(--scene-wall-shade);
-}
-
 .sky {
-  fill: var(--sky);
+  fill: var(--scene-sky-day);
 }
 
 .hill {
-  fill: var(--hill);
+  fill: var(--scene-hill-day);
 }
 
 .ground {
-  fill: var(--ground);
+  fill: var(--scene-ground-day);
 }
 
 .path {
-  fill: var(--path);
+  fill: var(--scene-wall-shade);
 }
 
-.star,
 .cloud {
   fill: var(--scene-wall);
   opacity: 0.85;
 }
 
 .wall {
-  fill: var(--wall);
+  fill: var(--scene-wall);
 }
 
 .wallShade {
@@ -66,14 +45,6 @@
   fill: var(--scene-window);
 }
 
-.windowLit {
-  fill: var(--lit);
-}
-
-.windowHot {
-  fill: var(--hot);
-}
-
 .mullion {
   fill: none;
   stroke: var(--color-surface);
@@ -88,8 +59,7 @@
   fill: var(--scene-lamp);
 }
 
-.panelLine,
-.vent {
+.panelLine {
   fill: none;
   stroke: var(--scene-trim);
   stroke-width: 2px;
@@ -101,14 +71,6 @@
 
 .metalDark {
   fill: var(--scene-metal-dark);
-}
-
-.fanWell {
-  fill: var(--color-surface-dark);
-}
-
-.fan {
-  fill: var(--scene-metal);
 }
 
 .van {

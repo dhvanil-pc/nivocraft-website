@@ -17,10 +17,10 @@ with every photo the site needs, which comes back to Claude to put on the site.
 | Social sharing cards (`/og/…`)            | Text cards drawn by the site, with no image to replace. |
 | Med Spas page (`/industries/med-spas/`)   | Frozen. Its 3 images are listed as optional only.       |
 
-**21 images in total:**
+**15 images in total:**
 
-- 9 page heroes, one at the top of each page.
-- 9 section photos.
+- 8 page heroes, one at the top of each page.
+- 4 section photos.
 - 3 optional images for the frozen Med Spas page.
 
 | #   | Page                | Where                                   | File                                                |
@@ -31,17 +31,11 @@ with every photo the site needs, which comes back to Claude to put on the site.
 | H4  | Website Development | Hero (inside the example website)       | `heroes/website-landscaped-front-yard.png`          |
 | H5  | AI Consulting       | Hero, behind the question card          | `heroes/ai-consulting-planning-session.png`         |
 | H6  | Industries          | Hero                                    | `heroes/industries-service-business-counter.png`    |
-| H7  | HVAC                | Hero                                    | `heroes/hvac-technician-servicing-condenser.png`    |
 | H8  | Contact             | Hero                                    | `heroes/contact-owner-phone-call-desk.png`          |
 | H9  | Case Studies        | Hero                                    | `heroes/case-studies-planning-desk-overhead.png`    |
-| S1  | Home                | "Problems we solve"                     | `sections/hvac-tech-attic-missed-call.png`          |
-| S2  | Home, Industries    | Industry card: HVAC                     | `industries/hvac-technician-homeowner-driveway.png` |
 | S3  | Home, Industries    | Industry card: Med spas                 | `industries/med-spa-consultation-room.png`          |
 | S4  | Home                | "Three ways we help" (example website)  | `examples/example-site-local-storefront.png`        |
 | S5  | Website Development | "Business websites" (example website)   | `examples/example-site-plumber-kitchen-sink.png`    |
-| S6  | Website Development | "Landing pages" (example website)       | `examples/example-site-ac-tune-up.png`              |
-| S7  | HVAC                | "An HVAC website…" (example website)    | `examples/example-site-house-summer-evening.png`    |
-| S8  | HVAC                | "Some requests should never wait…"      | `sections/hvac-technician-furnace-night.png`        |
 | S9  | About               | "Small businesses deserve the systems…" | `sections/about-owner-paperwork-evening.png`        |
 | O1  | Med Spas (optional) | Hero                                    | `optional/med-spa-front-desk-welcome.png`           |
 | O2  | Med Spas (optional) | "Where med spas lose bookings"          | `optional/med-spa-patient-waiting-evening.png`      |
@@ -65,7 +59,7 @@ with every photo the site needs, which comes back to Claude to put on the site.
 ## Part 2: the brief
 
 You are creating photographs for the website of NivoCraft. NivoCraft builds websites and AI
-automation for small U.S. service businesses: HVAC companies, med spas, plumbers and
+automation for small U.S. service businesses: med spas, plumbers and
 landscapers. The photos show those businesses at work. They must look like real commercial or
 editorial photography. A visitor should never suspect a photo was generated.
 
@@ -117,7 +111,7 @@ editorial photography. A visitor should never suspect a photo was generated.
   Expressions are small and natural: concentration, a polite smile, mild surprise.
 - Hands do something simple and clear: hold a tool, a phone or a mug. Show hands at a natural
   size, partly hidden where possible.
-- U.S. details: American suburban houses, U.S. power outlets, U.S. residential AC condensers,
+- U.S. details: American suburban houses, U.S. power outlets,
   American cars and vans, imperial-style tools.
 
 **Never include**
@@ -255,8 +249,8 @@ so keep a little space around the subject.
 
 - **ID:** `industries-hero`
 - **File:** `heroes/industries-service-business-counter.png`
-- **Where used:** Industries page (`/industries/`), beside "Built for med spas and HVAC
-  companies". This is a new hero photo.
+- **Where used:** Industries page (`/industries/`), beside "Built for med spas
+  first". This is a new hero photo.
 - **Shown:** 4:3 on desktop, 16:10 on phones.
 - **Safe area:** both people in the middle 70%.
 - **Alt text:** Staff member at a small local business handing a customer a clipboard to sign
@@ -269,29 +263,6 @@ so keep a little space around the subject.
   > chairs, a small plant and a window to a parking lot with one car. Natural daylight mixed with
   > ceiling light, 35 mm lens, f/4, true color, subtle grain. Candid moment, small polite smiles.
   > No readable text, logos, signs or screens.
-
-#### H7. HVAC hero
-
-- **ID:** `hvac-hero`
-- **File:** `heroes/hvac-technician-servicing-condenser.png`
-- **Where used:** HVAC page (`/industries/hvac/`), beside "AI automation and websites for HVAC
-  companies".
-- **Shown:** 8:7 on desktop and square on phones. A small white card covers the bottom-right
-  quarter.
-- **Safe area:** the technician and the unit in the left two-thirds and upper half. The
-  bottom-right quarter is plain lawn or siding.
-- **Alt text:** HVAC technician checking an outdoor air conditioning unit beside a suburban
-  house on a summer afternoon
-- **Prompt:**
-  > Realistic photograph, late afternoon in July, in the side yard of a two-story American
-  > suburban house with beige vinyl siding. An HVAC technician in his forties, in a sweat-darkened
-  > plain navy work shirt with no logo, work boots and safety glasses pushed up on his forehead,
-  > kneels beside a dusty residential outdoor AC condenser on a concrete pad. The side panel is
-  > removed, and he is checking the wiring with a multimeter, concentrating. A worn canvas tool
-  > bag sits open on the grass. A garden hose is coiled against the wall, and the lawn is a
-  > little patchy. Warm low sunlight from the left, 35 mm lens at eye level, f/4, natural color,
-  > subtle grain. The subject is in the left two-thirds, and the bottom-right corner is plain
-  > grass. No text or logos.
 
 #### H8. Contact hero
 
@@ -334,45 +305,6 @@ so keep a little space around the subject.
 ---
 
 ### Section photos
-
-#### S1. Home "Problems we solve"
-
-- **ID:** `home-problems`
-- **File:** `sections/hvac-tech-attic-missed-call.png`
-- **Where used:** Home page, section "Where small service businesses lose time and customers".
-  This is a new photo beside the list of problems.
-- **Shown:** 4:5 portrait on desktop, 16:10 on phones. Generate at **1024 × 1536** (portrait).
-- **Safe area:** the technician and the phone in the middle 60%.
-- **Alt text:** HVAC technician working in a hot attic while his phone lights up with a missed
-  call he can't answer
-- **Prompt:**
-  > Realistic photograph in a hot, dusty attic of an American house in summer. An HVAC technician
-  > in his thirties, with sweat on his forehead and a headlamp on, kneels on a plank between
-  > insulation and works on a furnace air handler with both hands, holding a screwdriver. His
-  > phone lies on the plywood beside his knee, screen up and lit, but blurred and turned so that
-  > nothing on it is readable. The light comes from his headlamp and a single clamp work light.
-  > There are rafters, pink insulation and flex duct. 35 mm lens, f/2.8, natural low light,
-  > realistic grain. Not looking at the camera. No text, logos or readable screen.
-
-#### S2. Industry card: HVAC
-
-- **ID:** `hvac-panel`
-- **File:** `industries/hvac-technician-homeowner-driveway.png`
-- **Where used:** Home page, "Built around how your industry works" (HVAC card), and the
-  Industries page, "Choose your industry" (HVAC card).
-- **Shown:** 16:10, full image, no overlay.
-- **Safe area:** both people in the middle 70%.
-- **Alt text:** HVAC technician talking with a homeowner in a driveway next to a white service
-  van
-- **Prompt:**
-  > Realistic photograph, mid-morning, in the driveway of a brick American suburban home. A
-  > female HVAC technician in her thirties, in a plain gray work polo with no logo, holds a
-  > closed tablet case at her side while listening to a homeowner in his sixties in a flannel
-  > shirt, who points toward the back of the house. A plain white cargo van with no markings is
-  > parked behind them, with its side door open, showing shelves of parts and copper fittings.
-  > Hydrangeas and a mailbox without numbers are near the curb. Soft overcast daylight, 50 mm
-  > lens, f/4, subtle grain. Candid, neither person looking at the camera. No text, numbers,
-  > logos or license plates.
 
 #### S3. Industry card: Med spas
 
@@ -431,62 +363,6 @@ so keep a little space around the subject.
   > the floor, and a flashlight leans against the cabinet beside cleaning bottles with blank
   > labels. The left half shows the countertop, a fruit bowl and the window, softly out of focus.
   > 35 mm lens, f/4, natural color, subtle grain. No text, logos or product labels.
-
-#### S6. Website Development "Landing pages": example AC tune-up page
-
-- **ID:** `example-ac-tune-up`
-- **File:** `examples/example-site-ac-tune-up.png`
-- **Where used:** Website Development page, "Start new, fix what you have, or go custom", service
-  "Landing pages". This is the photo inside the example page "Spring tune-up, $89", which has a
-  booking form.
-- **Shown:** 16:9.4. A headline covers the left 40%, and a form covers the right 35%.
-- **Safe area:** the middle third.
-- **Alt text:** none (decorative).
-- **Prompt:**
-  > Realistic close-up photograph on a spring morning of a technician's worn work gloves
-  > connecting a set of refrigerant manifold gauges to the service valves of a residential
-  > outdoor AC unit. The gauges hang in the center of the frame, with blue and red hoses. The top
-  > of the unit shows its fan grille and a little pollen dust. Fresh grass and a mulch bed are
-  > behind, softly blurred. The left and right thirds are calm: unit casing, grass and siding.
-  > 50 mm lens, f/3.5, natural light, subtle grain. The gauge faces are blurred, so no numbers are
-  > readable. No text or logos.
-
-#### S7. HVAC "An HVAC website that answers…": example HVAC website
-
-- **ID:** `example-hvac-house`
-- **File:** `examples/example-site-house-summer-evening.png`
-- **Where used:** HVAC page, section "An HVAC website that answers 'do you come out here?'". This
-  is the photo inside the example site "Northgate Air: AC out? Get on tomorrow's schedule.",
-  shown in a laptop frame and a phone frame.
-- **Shown:** 16:9.4 on the laptop, with the headline over the left 40% and a form over the right
-  35%. A phone frame covers the lower right corner, and a tall 9:14 crop is used inside it.
-- **Safe area:** the house, between 35% and 65% across.
-- **Alt text:** none (decorative).
-- **Prompt:**
-  > Realistic photograph of a two-story American suburban house at blue hour on a hot summer
-  > evening. Warm light glows in a few windows, and one upstairs window has its blinds half
-  > closed. An outdoor AC condenser sits on a pad at the side of the house. The lawn is a little
-  > dry from the heat, and a streetlight glows softly. The house is centered, and the left and
-  > right edges are darker sky, trees and lawn. 35 mm lens on a tripod, natural low-light
-  > rendering with realistic grain, no glow effects. No people, text, house numbers or logos.
-
-#### S8. HVAC "Some requests should never wait for automation"
-
-- **ID:** `hvac-emergencies`
-- **File:** `sections/hvac-technician-furnace-night.png`
-- **Where used:** HVAC page, section "Some requests should never wait for automation" (safety
-  rules). This is a new photo beside the text.
-- **Shown:** 4:3 on desktop, 16:10 on phones.
-- **Safe area:** the technician and the furnace in the middle 70%.
-- **Alt text:** HVAC technician inspecting a gas furnace with a flashlight in a basement at night
-- **Prompt:**
-  > Realistic photograph in an unfinished American basement at night in winter. An HVAC
-  > technician in his fifties, in a plain dark work jacket and a knit beanie, crouches in front of
-  > an older gas furnace with its front panel off and shines a flashlight inside, with a serious,
-  > careful expression. A portable gas leak detector rests on top of the furnace. Around him are
-  > a water heater, copper pipes, a few storage boxes and a bare bulb on the ceiling. The light
-  > comes from the flashlight and the bulb. 35 mm lens, f/2.8, realistic low light and grain.
-  > Not looking at the camera. No text, labels or logos.
 
 #### S9. About "Small businesses deserve the systems big ones have"
 
@@ -578,13 +454,12 @@ current photos are acceptable.
    - **Heroes:** H1 and H4 go inside the existing example-site frames. H3 and H5 go behind the
      existing inbox and question cards. H2, H6, H8 and H9 are new: add an optional `image` field
      to the `PageHero` content and render it with `next/image` and `priority`, because it is the
-     largest element on the page. H7 replaces the drawn scene in `HvacHeroVisual`.
-   - **Example websites (H1, H4, S4–S7):** add an image path to `SitePreviewContent`, with
+     largest element on the page.
+   - **Example websites (H1, H4, S4, S5):** add an image path to `SitePreviewContent`, with
      `alt=""` because the frame carries the label. Set `object-position` for each phone crop.
      Remove the drawn scenes in `Scenes.tsx` and `HouseScene.tsx` once nothing uses them.
-   - **Industry cards (S2, S3):** use them in `IndustryPanels`, with their alt text.
-   - **New section photos (S1, S8, S9):** add an optional image to `Problems`, `Emergencies` and
-     `TextSection`. Keep the existing layout on phones.
+   - **Industry card (S3):** use it in `IndustryPanels`, with its alt text.
+   - **New section photo (S9):** add an optional image to `TextSection`. Keep the existing layout on phones.
    - **Med Spas page:** don't change it unless the owner lifts the freeze.
 4. Use the manifest's alt text. Set width and height on every image to avoid layout shift, and
    lazy-load everything below the first screen.

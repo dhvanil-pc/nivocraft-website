@@ -1,26 +1,23 @@
+import { ROUTES } from '@/config/routes';
 import { type IndustriesPageContent } from '@/types/sections';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from '../cta';
 
 export const INDUSTRIES_PAGE: IndustriesPageContent = {
   seo: {
-    title: 'AI Automation & Websites for Med Spas and HVAC',
+    title: 'AI Automation & Websites, Starting With Med Spas',
     description:
-      'NivoCraft builds AI automation and websites for med spas and HVAC companies, written around how each business takes inquiries, books work and follows up.',
+      'NivoCraft builds AI automation and websites for U.S. service businesses, starting with med spas, written around how you take inquiries, book and follow up.',
   },
   hero: {
-    headline: [
-      { text: 'Built for ' },
-      { text: 'med spas and HVAC companies', accent: true },
-      { text: ' first' },
-    ],
+    headline: [{ text: 'Built for ' }, { text: 'med spas', accent: true }, { text: ' first' }],
     description:
-      'A med spa and an HVAC company both lose customers to slow replies, but for different reasons and through different software. We start with two industries so our examples, wording and integrations fit yours.',
+      'Med spas can lose customers to slow replies, often after hours. We start with med spas so our examples, wording and integrations fit how you work.',
     primaryCta: DISCOVERY_CTA,
   },
   overview: {
     eyebrow: 'Industries we serve',
-    headline: [{ text: 'Choose ' }, { text: 'your industry', accent: true }],
+    headline: [{ text: 'Our ' }, { text: 'featured industry', accent: true }],
     panels: [
       {
         slug: 'med-spas',
@@ -34,24 +31,13 @@ export const INDUSTRIES_PAGE: IndustriesPageContent = {
         ],
         linkLabel: 'See med spa solutions',
       },
-      {
-        slug: 'hvac',
-        title: 'HVAC companies',
-        description:
-          'Missed calls while techs are on jobs, and urgent requests routed to the on-call person.',
-        points: [
-          'Missed-call text back',
-          'Estimate follow-up and maintenance plan reminders',
-          'Websites with clear service areas',
-        ],
-        linkLabel: 'See HVAC solutions',
-      },
     ],
   },
   other: {
     eyebrow: 'Other businesses',
-    headline: [{ text: 'Not on ' }, { text: 'the list?', accent: true }],
+    headline: [{ text: 'Another ' }, { text: 'service business?', accent: true }],
     text: 'If your business depends on calls, inquiries or appointments, such as a dental or physical therapy practice, a home services company or a local professional firm, much of the same work applies. Tell us how you work on a discovery call and we’ll tell you whether we’re a fit.',
+    link: { label: 'See our services', href: ROUTES.services },
   },
   finalCta: {
     eyebrow: 'Discovery call',

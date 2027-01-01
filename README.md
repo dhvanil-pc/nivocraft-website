@@ -1,6 +1,6 @@
 # NivoCraft Website
 
-Marketing website for NivoCraft, a website development and AI automation agency for U.S. service businesses (industry pages: med spas and HVAC). Built with Next.js 16 (App Router), React 19, TypeScript strict and plain CSS (global tokens + CSS Modules).
+Marketing website for NivoCraft, a website development and AI automation agency for U.S. service businesses (industry page: med spas). Built with Next.js 16 (App Router), React 19, TypeScript strict and plain CSS (global tokens + CSS Modules).
 
 ## Requirements
 

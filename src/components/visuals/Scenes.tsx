@@ -74,35 +74,6 @@ function Faucet() {
   );
 }
 
-/** An outdoor AC unit up close, with spring shrubs. */
-function AcUnit() {
-  return (
-    <svg {...frame}>
-      <rect width="640" height="400" className={styles.sky} />
-      <path d="M0 0h640v250H0Z" className={styles.siding} />
-      <path d="M0 50h640M0 100h640M0 150h640M0 200h640" className={styles.sidingLine} />
-      <path d="M0 250h640v150H0Z" className={styles.lawn} />
-      <circle cx="150" cy="266" r="46" className={styles.leafDark} />
-      <circle cx="206" cy="282" r="32" className={styles.leaf} />
-      <rect x="292" y="330" width="260" height="20" rx="5" className={styles.stone} />
-      <rect x="304" y="90" width="236" height="246" rx="16" className={styles.metal} />
-      <path
-        d="M304 106a16 16 0 0 1 16-16h204a16 16 0 0 1 16 16v14H304Z"
-        className={styles.metalDark}
-      />
-      <circle cx="422" cy="222" r="82" className={styles.metalDark} />
-      <circle cx="422" cy="222" r="70" className={styles.well} />
-      <path
-        d="M422 222c-6-32 12-58 36-58 6 30-10 52-36 58Zm0 0c32-6 58 12 58 36-30 6-52-10-58-36Zm0 0c6 32-12 58-36 58-6-30 10-52 36-58Zm0 0c-32 6-58-12-58-36 30-6 52 10 58 36Z"
-        className={styles.metal}
-      />
-      <circle cx="422" cy="222" r="11" className={styles.metalDark} />
-      <circle cx="600" cy="300" r="42" className={styles.leaf} />
-      <path d="M540 190h30v-90h70" className={styles.line} />
-    </svg>
-  );
-}
-
 /** A small storefront with an awning and a lit window. */
 function Storefront() {
   return (
@@ -139,11 +110,9 @@ function Storefront() {
 }
 
 const SCENES: Record<DrawnArt, () => ReactNode> = {
-  hvac: () => <HouseScene time="night" />,
-  house: () => <HouseScene time="day" />,
+  house: () => <HouseScene />,
   garden: Garden,
   plumbing: Faucet,
-  'ac-unit': AcUnit,
   storefront: Storefront,
 };
 
