@@ -1,0 +1,55 @@
+.heading {
+  margin-block-end: var(--space-10);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.inbox {
+  padding: 0;
+  list-style: none;
+}
+
+.inbox li {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+}
+
+.inbox li + li {
+  border-block-start: 1px solid var(--color-line);
+}
+
+.meta {
+  color: var(--color-ink-3);
+}
+
+.message {
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+
+.status {
+  color: var(--color-ink-2);
+  font-size: var(--text-small);
+}
+
+/* The narrow column is too tight for the ledger's two-column rows. */
+.capabilities li {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.link {
+  margin-block-start: var(--space-5);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: var(--space-16);
+  }
+}

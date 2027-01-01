@@ -140,7 +140,7 @@ export function ContactForm({
             Thank you. We’ll reply to the email address you gave us. If you’d rather pick a time
             now, you can{' '}
             <a href={booking.href} data-booking="" target="_blank" rel="noopener noreferrer">
-              book a free strategy call
+              book a discovery call
             </a>
             .
           </p>

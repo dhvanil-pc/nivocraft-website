@@ -1,58 +1,50 @@
 .section {
-  padding-block: var(--section-padding-block);
-  background: var(--color-bg);
-  border-block-start: var(--border-width) solid var(--color-rule);
+  border-block-start: 1px solid var(--rule);
 }
 
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
+.body {
+  margin-block-start: var(--space-5);
 }
 
 .grid {
   display: grid;
   gap: var(--space-10);
   align-items: start;
+  margin-block-start: var(--space-12);
 }
 
 .founder {
   max-inline-size: 20rem;
-}
-
-.photoFigure {
-  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--panel);
 }
 
 .photo {
-  display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
-  border-radius: var(--radius-lg);
-  background: var(--color-placeholder);
+  border-radius: var(--radius-input);
 }
 
 .caption {
   display: flex;
   flex-direction: column;
   margin-block-start: var(--space-4);
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
-  color: var(--color-text-secondary);
+  color: var(--fg-2);
+  font-size: var(--text-small);
 }
 
 .caption strong {
-  font-family: var(--font-heading);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
+  color: var(--fg);
+  font-size: 1.25rem;
 }
 
 .contacts {
-  margin: var(--space-3) 0 0;
+  margin-block-start: var(--space-2);
   padding: 0;
   list-style: none;
 }
@@ -60,119 +52,22 @@
 .contact {
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
+  min-block-size: 2.75rem;
   overflow-wrap: anywhere;
-  color: var(--color-accent);
-  font-weight: var(--font-weight-medium);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.contact:hover {
-  color: var(--color-accent-strong);
-}
-
-.contact:focus-visible {
-  outline: 3px solid var(--color-focus-ring);
-  outline-offset: 3px;
-  border-radius: var(--radius-xs);
+  font-weight: var(--weight-semibold);
 }
 
 .copy {
   min-inline-size: 0;
 }
 
-.heading {
-  margin-block-end: 0;
-}
-
-.body {
-  max-inline-size: 38rem;
-  margin: var(--space-5) 0 0;
-  font-size: var(--font-size-lead);
-  line-height: 1.6;
-  color: var(--color-text-body);
-  text-wrap: pretty;
-}
-
 .differencesTitle {
-  margin: var(--space-10) 0 var(--space-4);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: var(--color-text);
-}
-
-.differences {
-  margin: 0;
-  padding: 0;
-  border-block-end: var(--border-width) solid var(--color-rule);
-  list-style: none;
-}
-
-.item {
-  padding-block: var(--space-4);
-  border-block-start: var(--border-width) solid var(--color-rule);
-}
-
-.itemTitle {
-  display: block;
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.35;
-  color: var(--color-text);
-}
-
-.itemText {
-  display: block;
-  margin-block-start: var(--space-1);
-  font-size: var(--font-size-body);
-  line-height: 1.55;
-  color: var(--color-text-secondary);
+  margin-block-end: var(--space-5);
 }
 
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    column-gap: var(--space-16);
-  }
-}
-
-@media (max-width: 767px) {
-  .section {
-    padding-block: var(--space-14);
-  }
-
-  .grid {
-    gap: var(--space-8);
-  }
-
-  /* A small portrait with the name beside it. */
-  .founder {
-    display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    column-gap: var(--space-4);
-    align-items: end;
-    max-inline-size: none;
-  }
-
-  .caption {
-    margin-block-start: 0;
-  }
-
-  .contacts {
-    grid-column: 1 / -1;
-  }
-
-  .differencesTitle {
-    margin-block-start: var(--space-8);
-  }
-}
-
-@media (max-width: 374px) {
-  .founder {
-    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-16);
   }
 }

@@ -1,3 +1,5 @@
+import { type ImageAsset } from '@/types/content';
+
 /** A rectangle in the screenshot's own pixels. */
 export interface ScreenshotCrop {
   x: number;
@@ -18,6 +20,10 @@ export interface CaseStudyLayout {
   groups: { title?: string; parts: number[] }[];
   /** A second view of the finished work beside the main picture, taken from `screenshots`. */
   views?: { label: string; src: string }[];
+  /** The live site's address, shown in the browser bar. */
+  domain?: string;
+  /** Real phone captures, by the path of the desktop screenshot they match. */
+  phoneViews?: Record<string, ImageAsset>;
   /** The region of each screenshot shown on phones, by image path. */
   crops?: Record<string, ScreenshotCrop>;
 }

@@ -1,9 +1,9 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { BuildNote } from '@/components/pages/ai-consulting/BuildNote';
 import { EngagementList } from '@/components/pages/ai-consulting/EngagementList';
 import { FitColumns } from '@/components/pages/ai-consulting/FitColumns';
+import { ReviewRun } from '@/components/pages/ai-consulting/ReviewRun';
 import { SampleReview } from '@/components/pages/ai-consulting/SampleReview';
-import { PageIntro } from '@/components/pages/services/PageIntro';
+import { PageIntro } from '@/components/sections/PageIntro';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { JsonLd } from '@/components/shared/JsonLd';
@@ -14,13 +14,11 @@ import { AI_CONSULTING as PAGE } from '@/content/services/ai-consulting';
 import { serviceJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
 
-import styles from './page.module.css';
-
 const path = ROUTES.service('ai-consulting');
 
 export const metadata = createMetadata({ ...PAGE.seo, path, card: 'ai-consulting' });
 
-/** AI Consulting: the written document first, then the four engagements that lead to it. */
+/** AI Consulting: the written document up top, then the four engagements that lead to it. */
 export default function AiConsultingPage() {
   const { primaryCta, secondaryCta } = PAGE.hero;
   return (
@@ -44,18 +42,17 @@ export default function AiConsultingPage() {
           { name: 'Services', path: ROUTES.services },
           { name: 'AI Consulting', path },
         ]}
+        artifact={<SampleReview content={PAGE.sample} />}
+        align="start"
       >
-        <div className={styles.actions}>
-          <Button href={primaryCta.href} arrow>
-            {primaryCta.label}
-          </Button>
-          <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
-        </div>
+        <Button href={primaryCta.href} arrow>
+          {primaryCta.label}
+        </Button>
+        <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
       </PageIntro>
-      <SampleReview content={PAGE.sample} />
       <EngagementList content={PAGE.engagements} />
-      <FitColumns content={PAGE.fit} />
-      <BuildNote content={PAGE.build} />
+      <ReviewRun content={PAGE.process} />
+      <FitColumns content={PAGE.fit} build={PAGE.build} />
       <Faq content={PAGE.faq} />
       <FinalCta content={PAGE.finalCta} />
     </PageFrame>

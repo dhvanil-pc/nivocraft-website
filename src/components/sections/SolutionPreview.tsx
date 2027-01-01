@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 
+import { Window } from '@/components/patterns/Window';
 import { cx } from '@/lib/utils/cx';
 import { type SolutionMessage, type SolutionPanel } from '@/types/sections';
 
@@ -15,12 +16,7 @@ export function SolutionPreview({
   speaker?: string;
 }) {
   return (
-    <div className={styles.preview}>
-      <p className={styles.header}>
-        <b className={styles.title}>{panel.title}</b>
-        <span className={styles.meta}>{panel.meta}</span>
-      </p>
-
+    <Window title={panel.title} tool={panel.meta} flush className={styles.preview}>
       <div className={styles.body}>
         {panel.type === 'chat' &&
           panel.messages.map((message, index) => (
@@ -77,7 +73,7 @@ export function SolutionPreview({
           {panel.outcome.detail}
         </p>
       </div>
-    </div>
+    </Window>
   );
 }
 

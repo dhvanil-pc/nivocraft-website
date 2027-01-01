@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
-import { type CSSProperties, type KeyboardEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 
+import { Screenshot } from '@/components/patterns/Screenshot';
 import { type SiteView } from '@/types/pages/services';
 
 import styles from './SiteAdminSwitch.module.css';
@@ -65,28 +65,14 @@ export function SiteAdminSwitch({ label, views }: { label: string; views: SiteVi
         >
           <figure className={styles.figure}>
             <p className={styles.fallbackLabel}>{view.tab}</p>
-            <div
-              className={styles.screen}
-              style={
-                {
-                  '--shown': view.visibleHeight,
-                  '--x': view.phoneCrop.x,
-                  '--y': view.phoneCrop.y,
-                  '--w': view.phoneCrop.width,
-                  '--h': view.phoneCrop.height,
-                } as CSSProperties
-              }
-            >
-              <Image
-                src={view.image.src}
-                alt={view.image.alt}
-                width={view.image.width}
-                height={view.image.height}
-                sizes="(max-width: 639px) 360vw, (max-width: 1200px) 92vw, 1120px"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-              />
-            </div>
+            <Screenshot
+              shot={{
+                ...view.image,
+                crop: { x: 0, y: 0, width: view.image.width, height: view.visibleHeight },
+                phoneCrop: view.phoneCrop,
+              }}
+              sizes="(min-width: 1024px) 960px, 92vw"
+            />
             <figcaption>{view.caption}</figcaption>
           </figure>
         </div>

@@ -1,0 +1,8 @@
+.numeral {
+  display: block;
+  color: var(--numeral);
+  font-size: var(--text-numeral);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}

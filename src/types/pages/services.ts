@@ -2,6 +2,7 @@ import { type ImageAsset, type LinkItem, type SeoMeta } from '@/types/content';
 import {
   type FaqContent,
   type FinalCtaContent,
+  type FlowStep,
   type OfferingVisualContent,
   type PageHeroContent,
 } from '@/types/sections';
@@ -79,6 +80,8 @@ export interface AutomationPage extends ServicePage {
     exampleNote: string;
     groups: OfferingGroup<ExplorerOffering>[];
   };
+  /** The one workflow drawn on the night band. */
+  workflow: { headline: string; label: string; steps: FlowStep[] };
   humanLine: HumanLineContent;
   proof: ProofContent;
   tools: { headline: string; sentence: string; links: LinkItem[] };
@@ -95,6 +98,17 @@ export interface SiteView {
 }
 
 export interface WebsitePage extends ServicePage {
+  /** A made-up business site drawn in HTML for the hero. */
+  example: {
+    domain: string;
+    brand: string;
+    nav: string[];
+    title: string;
+    text: string;
+    button: string;
+    tiles: string[];
+    caption: string;
+  };
   views: { label: string; items: SiteView[] };
   project: { label: string; headline: string; description: string; link: LinkItem };
   offerings: {

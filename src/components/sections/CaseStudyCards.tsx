@@ -42,7 +42,7 @@ export function CaseStudyCard({
         <CaseStudyVisual study={study} />
       </div>
       <div className={styles.copy}>
-        <p className={styles.label}>{study.label}</p>
+        <p className={`mono ${styles.label}`}>{study.label}</p>
         <Heading className={styles.title}>{study.title}</Heading>
         <p className={styles.meta}>
           {study.industry} · {getService(study.category).name}

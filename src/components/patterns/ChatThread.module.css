@@ -1,0 +1,60 @@
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-inline-size: 85%;
+}
+
+.in {
+  align-items: flex-start;
+  align-self: flex-start;
+}
+
+.out {
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+.note {
+  align-items: center;
+  align-self: center;
+  max-inline-size: 100%;
+  text-align: center;
+}
+
+.meta {
+  color: var(--fg-3);
+}
+
+.bubble {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+.out .bubble {
+  background: var(--color-ember-soft);
+}
+
+.note .bubble {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.note.success .bubble {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+  font-weight: var(--weight-semibold);
+}

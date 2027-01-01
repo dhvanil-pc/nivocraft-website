@@ -1,0 +1,125 @@
+.columns,
+.rows {
+  display: none;
+}
+
+.disclosures {
+  border-block-end: 1px solid var(--rule);
+}
+
+.disclosure {
+  border-block-start: 1px solid var(--rule);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 3.5rem;
+  padding-block: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--fg-3);
+}
+
+.disclosure[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.disclosure .cells {
+  padding-block-end: var(--space-4);
+}
+
+.rows {
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--rule);
+}
+
+.problem {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-6);
+  color: var(--fg-2);
+}
+
+.cells > div:last-child {
+  color: var(--fg);
+  font-weight: var(--weight-semibold);
+}
+
+.term {
+  color: var(--fg-3);
+}
+
+.heading {
+  margin-block-end: var(--space-12);
+}
+
+.footnote {
+  max-inline-size: var(--width-reading);
+  margin-block-start: var(--space-8);
+  color: var(--fg-3);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 1024px) {
+  .disclosures {
+    display: none;
+  }
+
+  .rows {
+    display: block;
+  }
+
+  .columns,
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-6);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr));
+    padding-block-end: var(--space-3);
+    color: var(--fg-3);
+  }
+
+  .cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* The header row names the columns, so the terms are for screen readers only. */
+  .term {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

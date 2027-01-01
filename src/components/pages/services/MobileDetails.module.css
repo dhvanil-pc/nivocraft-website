@@ -1,0 +1,14 @@
+.summary {
+  min-block-size: 2.75rem;
+  padding-block: var(--space-3);
+  color: var(--fg-accent);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .summary {
+    display: none;
+  }
+}

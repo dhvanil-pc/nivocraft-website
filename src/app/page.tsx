@@ -1,13 +1,13 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { EnquiryDemo } from '@/components/pages/home/EnquiryDemo';
-import { FounderFeature } from '@/components/pages/home/FounderFeature';
+import { AutomationChapter } from '@/components/pages/home/AutomationChapter';
+import { ConsultingChapter } from '@/components/pages/home/ConsultingChapter';
+import { Credibility } from '@/components/pages/home/Credibility';
+import { DayRail } from '@/components/pages/home/DayRail';
 import { HomeHero } from '@/components/pages/home/HomeHero';
-import { MedSpaFeature } from '@/components/pages/home/MedSpaFeature';
-import { ProblemExplorer } from '@/components/pages/home/ProblemExplorer';
-import { ProcessLine } from '@/components/pages/home/ProcessLine';
-import { ProjectFeature } from '@/components/pages/home/ProjectFeature';
-import { ServiceShowcase } from '@/components/pages/home/ServiceShowcase';
-import { WhyNivoCraft } from '@/components/pages/home/WhyNivoCraft';
+import { MedSpaSolution } from '@/components/pages/home/MedSpaSolution';
+import { ProcessSteps } from '@/components/pages/home/ProcessSteps';
+import { WebsiteChapter } from '@/components/pages/home/WebsiteChapter';
+import { WhyAndFounder } from '@/components/pages/home/WhyAndFounder';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { JsonLd } from '@/components/shared/JsonLd';
@@ -25,14 +25,14 @@ export default function HomePage() {
     <PageFrame>
       <JsonLd data={personJsonLd({ name: FOUNDER.name, jobTitle: FOUNDER.role })} />
       <HomeHero content={HOME.hero} />
-      <ProblemExplorer content={HOME.problems} />
-      <ServiceShowcase content={HOME.services} problems={HOME.problems} />
-      <EnquiryDemo content={HOME.demo} />
-      <ProjectFeature content={HOME.project} />
-      <MedSpaFeature content={HOME.medSpa} />
-      <WhyNivoCraft content={HOME.why} />
-      <ProcessLine content={HOME.process} />
-      <FounderFeature content={HOME.founder} />
+      <Credibility content={HOME.credibility} />
+      <DayRail content={HOME.day} />
+      <AutomationChapter content={HOME.automation} />
+      <WebsiteChapter content={HOME.website} />
+      <ConsultingChapter content={HOME.consulting} />
+      <MedSpaSolution content={HOME.medSpa} />
+      <ProcessSteps content={HOME.process} />
+      <WhyAndFounder why={HOME.why} founder={HOME.founder} />
       <Faq content={HOME.faq} />
       <FinalCta content={HOME.finalCta} />
     </PageFrame>

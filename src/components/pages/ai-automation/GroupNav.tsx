@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import styles from './OfferingExplorer.module.css';
+import styles from './GroupNav.module.css';
 
 /** Sticky jump bar for the offering groups. Marks the group being read. */
 export function GroupNav({ label, groups }: { label: string; groups: [string, string][] }) {

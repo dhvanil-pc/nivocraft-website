@@ -1,0 +1,125 @@
+.group {
+  padding-block-start: var(--space-16);
+  scroll-margin-block-start: calc(var(--header-height) + var(--space-12));
+}
+
+.groupName {
+  margin-block-start: var(--space-4);
+  font-size: var(--text-h2);
+}
+
+.groupIntro {
+  margin-block: var(--space-3) var(--space-8);
+}
+
+.offering {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  padding-block: var(--space-10);
+  border-block-start: 1px solid var(--rule);
+  scroll-margin-block-start: calc(var(--header-height) + var(--space-16));
+  color: var(--fg-2);
+}
+
+.offering > div,
+.details {
+  max-inline-size: var(--width-reading);
+}
+
+.name {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-h3);
+}
+
+.details .example {
+  margin-block-start: var(--space-4);
+}
+
+.example strong {
+  color: var(--fg);
+}
+
+.includes {
+  margin-block-start: var(--space-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.includes li {
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--rule);
+}
+
+.artifact {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 28rem;
+  margin: 0;
+}
+
+.note {
+  margin-block-start: var(--space-3);
+  color: var(--fg-3);
+}
+
+.record {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.record dt {
+  color: var(--fg-3);
+}
+
+.record dd {
+  color: var(--fg);
+}
+
+.result {
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+  color: var(--color-signal);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+/* Phones: tighter rows and ledgers, and the summary replaces the gap above the example. */
+@media (max-width: 767px) {
+  .offering {
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+
+  .details .example {
+    margin-block-start: 0;
+  }
+
+  .includes {
+    margin-block-start: var(--space-3);
+  }
+
+  .includes li {
+    padding-block: var(--space-1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  .pair .example {
+    margin-block-start: 0;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: var(--space-16);
+  }
+}

@@ -1,8 +1,13 @@
 import { PageFrame } from '@/components/layout/PageFrame';
-import { CompanyFacts, Principles } from '@/components/pages/about/CompanyRecord';
-import { FounderLetter } from '@/components/pages/about/FounderLetter';
-import { PageIntro } from '@/components/pages/services/PageIntro';
+import {
+  CompanyFacts,
+  FounderNote,
+  FounderPortrait,
+  Principles,
+  Story,
+} from '@/components/pages/about/AboutSections';
 import { FinalCta } from '@/components/sections/FinalCta';
+import { PageIntro } from '@/components/sections/PageIntro';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
 import { ABOUT as PAGE } from '@/content/about';
@@ -22,10 +27,15 @@ export default function AboutPage() {
           sameAs: FOUNDER.linkedin ? [FOUNDER.linkedin.href] : undefined,
         })}
       />
-      <PageIntro content={PAGE.hero} breadcrumbs={[{ name: 'About Us', path: ROUTES.about }]} />
-      <FounderLetter founder={FOUNDER} letter={PAGE.letter} story={PAGE.story} />
+      <PageIntro
+        content={PAGE.hero}
+        breadcrumbs={[{ name: 'About Us', path: ROUTES.about }]}
+        artifact={<FounderPortrait founder={FOUNDER} />}
+      />
       <CompanyFacts items={PAGE.facts} />
+      <FounderNote founder={FOUNDER} headline={PAGE.letterHeadline} letter={PAGE.letter} />
       <Principles content={PAGE.principles} />
+      <Story story={PAGE.story} />
       <FinalCta content={PAGE.finalCta} />
     </PageFrame>
   );

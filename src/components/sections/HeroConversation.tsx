@@ -1,8 +1,9 @@
 'use client';
 
-import { Moon, Sparkles } from 'lucide-react';
+import { Check, Moon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+import { Window } from '@/components/patterns/Window';
 import { cx } from '@/lib/utils/cx';
 import { type HeroContent } from '@/types/sections';
 
@@ -56,29 +57,22 @@ export function HeroConversation({ content }: HeroConversationProps) {
   }, []);
 
   return (
-    <div
-      ref={rootRef}
-      className={styles.card}
-      role="group"
-      aria-label="Example booking conversation"
-    >
-      <div className={styles.header}>
-        <p className={styles.context}>
-          <Moon aria-hidden="true" width={15} height={15} />
-          {content.context}
-        </p>
-        <span className={styles.label}>{content.label}</span>
-      </div>
-
-      <div className={styles.thread}>
-        <p className={cx(styles.message, styles.patient)} data-shown={step >= 1}>
-          {content.question}
-        </p>
-
-        <div className={styles.aiRow}>
-          <span className={styles.aiMark} aria-hidden="true">
-            <Sparkles width={12} height={12} />
+    <div ref={rootRef} role="group" aria-label="Example booking conversation">
+      <Window
+        title={
+          <span className={styles.context}>
+            <Moon aria-hidden="true" width={14} height={14} />
+            {content.context}
           </span>
+        }
+        tool={content.label}
+        flush
+      >
+        <div className={styles.thread}>
+          <p className={cx(styles.message, styles.patient)} data-shown={step >= 1}>
+            {content.question}
+          </p>
+
           <div className={styles.aiSlot}>
             <span className={styles.typing} data-shown={step === 2} aria-hidden="true">
               <i />
@@ -89,34 +83,30 @@ export function HeroConversation({ content }: HeroConversationProps) {
               {content.reply}
             </p>
           </div>
-        </div>
 
-        <p className={cx(styles.message, styles.patient)} data-shown={step >= 4}>
-          {content.confirmation}
-        </p>
-      </div>
+          <p className={cx(styles.message, styles.patient)} data-shown={step >= 4}>
+            {content.confirmation}
+          </p>
 
-      <div className={styles.outcome} data-shown={step >= 5}>
-        <span className={styles.check} aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
-        </span>
-        <div>
-          <p className={styles.outcomeTitle}>{content.outcome}</p>
-          <p className={styles.outcomeDetail}>
-            {content.detail.split(' · ').map((part, index) => (
-              <span key={part}>
-                {index > 0 && <span className={styles.sr}> · </span>}
-                {part}
-              </span>
-            ))}
+          <div className={styles.outcome} data-shown={step >= 5}>
+            <Check aria-hidden="true" className={styles.check} width={18} height={18} />
+            <div>
+              <p className={styles.outcomeTitle}>{content.outcome}</p>
+              <p className={styles.outcomeDetail}>
+                {content.detail.split(' · ').map((part, index) => (
+                  <span key={part}>
+                    {index > 0 && <span className="visually-hidden"> · </span>}
+                    {part}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </div>
+          <p className={styles.footer} data-shown={step >= 5}>
+            {content.footer}
           </p>
         </div>
-      </div>
-      <p className={styles.footer} data-shown={step >= 5}>
-        {content.footer}
-      </p>
+      </Window>
     </div>
   );
 }

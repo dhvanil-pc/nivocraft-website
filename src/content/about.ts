@@ -1,3 +1,4 @@
+import { ROUTES } from '@/config/routes';
 import { type AboutLedgerContent } from '@/types/pages/lane-c';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from './cta';
@@ -14,6 +15,7 @@ export const ABOUT: AboutLedgerContent = {
     description:
       'NivoCraft builds websites and custom admin panels that help customers find and contact you. Separately, we build AI automation for routine work, from booking and reminders to data entry and reports.',
   },
+  letterHeadline: 'A note from Dhvanil',
   letter: [
     'I’m Dhvanil Patel. I started NivoCraft in 2026 to build websites and AI automation, and to give practical AI advice, for U.S. service businesses.',
     'You work with me from the first call to handover. I ask how your business runs before I suggest any software. Then I explain each decision in plain English and put the scope and costs in writing.',
@@ -24,8 +26,9 @@ export const ABOUT: AboutLedgerContent = {
     paragraphs: [
       'Larger companies have staff whose whole job is answering inquiries, following up and keeping records clean. A med spa with two people at the front desk usually doesn’t.',
       'Good automation and a clear website close much of that gap, but only if they’re built around how the business really works. That’s the job NivoCraft takes on: start with the problem, build the smallest useful thing, and hand it over in a form the owner controls.',
-      'For Shubh Global Trade, we built a product website with quote requests and an admin panel where the owner handles inquiries and updates the site.',
+      'For one client, we built a product website with quote requests and an admin panel where the owner handles inquiries and updates the site.',
     ],
+    link: { label: 'Read the case study', href: ROUTES.caseStudies },
   },
   facts: [
     { term: 'Founded', value: '2026' },

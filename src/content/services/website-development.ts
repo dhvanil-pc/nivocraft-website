@@ -22,6 +22,16 @@ export const WEBSITE_DEVELOPMENT: WebsitePage = {
       'We plan, write, design and build fast websites that explain what you do in plain words and make it easy to call, book or ask for a quote. You own the site, the domain and the code.',
     primaryCta: DISCOVERY_CTA,
   },
+  example: {
+    domain: 'lumen-aesthetics.example',
+    brand: 'Lumen Aesthetics',
+    nav: ['Treatments', 'Our team', 'Visit us'],
+    title: 'Feel like yourself, well rested',
+    text: 'Start with a free consultation. No pressure, just a plan.',
+    button: 'Book a consultation',
+    tiles: ['Injectables', 'Skin', 'Laser'],
+    caption: 'Example website, fictional business',
+  },
   views: {
     label: 'Two sides of one client website',
     items: [
@@ -55,7 +65,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePage = {
     ],
   },
   project: {
-    label: 'Client project',
+    label: 'Case study',
     headline: 'A client website with quote requests',
     description:
       'A product website and private admin panel for a water treatment supplier, with local pages, a quote form and an inquiry inbox.',

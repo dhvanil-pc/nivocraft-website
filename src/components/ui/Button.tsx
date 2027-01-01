@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, CirclePlay, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 import { BOOKING_URL } from '@/config/business';
@@ -10,38 +10,33 @@ import styles from './Button.module.css';
 export interface ButtonProps {
   href: string;
   children: ReactNode;
-  /** Teal fill (primary) or teal outline (outline). */
-  variant?: 'primary' | 'outline';
-  /** Mint fill and outline on dark backgrounds. */
-  tone?: 'light' | 'dark';
-  size?: 'default' | 'sm';
-  /** Adds the trailing arrow used on call-to-action buttons. */
+  /** `outline` is the old name for `secondary`. */
+  variant?: 'primary' | 'secondary' | 'text' | 'outline';
+  /** Only needed to force night colours; inside a night Section it is automatic. */
+  tone?: 'light' | 'night' | 'dark';
+  size?: 'default' | 'large' | 'sm';
+  /** Trailing arrow. Text buttons always have one. */
   arrow?: boolean;
-  /** Adds the leading play glyph used on the demo button. */
-  play?: boolean;
-  /** Leading outlined play-in-circle glyph, for secondary demo links. */
-  playOutline?: boolean;
   className?: string;
 }
 
-/** Pill link-button driven by --button-* tokens. Always renders a link to a section or route. */
+/** Pill link-button. A booking link is a plain `<a data-booking>` that BookingDialog enhances. */
 export function Button({
   href,
   children,
   variant = 'primary',
-  tone = 'light',
+  tone,
   size = 'default',
   arrow = false,
-  play = false,
-  playOutline = false,
   className,
 }: ButtonProps) {
   const isBooking = href === BOOKING_URL;
-  const Element = isBooking ? 'a' : Link;
+  const Element = isBooking || /^(mailto:|tel:|https?:)/.test(href) ? 'a' : Link;
   /* Booking links open the dialog; without JavaScript they open Cal.com in a new tab. */
   const bookingProps = isBooking
     ? { target: '_blank', rel: 'noopener noreferrer', 'data-booking': '' }
     : {};
+  const night = tone === 'night' || tone === 'dark';
 
   return (
     <Element
@@ -49,33 +44,16 @@ export function Button({
       {...bookingProps}
       className={cx(
         styles.button,
+        styles[variant === 'outline' ? 'secondary' : variant],
+        size === 'large' && styles.large,
         size === 'sm' && styles.small,
-        variant === 'primary' && styles.primary,
-        variant === 'outline' && styles.outline,
-        tone === 'dark' && styles.dark,
+        night && 'on-night',
         className,
       )}
     >
-      {play && (
-        <Play
-          aria-hidden="true"
-          className={styles.icon}
-          width={18}
-          height={18}
-          fill="currentColor"
-        />
-      )}
-      {playOutline && (
-        <CirclePlay aria-hidden="true" className={styles.icon} width={20} height={20} />
-      )}
       {children}
-      {arrow && (
-        <ArrowRight
-          aria-hidden="true"
-          className={cx(styles.icon, styles.arrow)}
-          width={18}
-          height={18}
-        />
+      {(arrow || variant === 'text') && (
+        <ArrowRight aria-hidden="true" className={styles.arrow} width={18} height={18} />
       )}
     </Element>
   );

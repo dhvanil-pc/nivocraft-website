@@ -1,4 +1,4 @@
-import { Inter, Poppins } from 'next/font/google';
+import { Figtree, IBM_Plex_Mono } from 'next/font/google';
 import { type Metadata, type Viewport } from 'next';
 import { type ReactNode } from 'react';
 
@@ -10,23 +10,23 @@ import { rootMetadata } from '@/lib/seo/metadata';
 
 import '@/styles/globals.css';
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-figtree',
 });
 
-const poppins = Poppins({
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: '500',
   display: 'swap',
-  variable: '--font-poppins',
+  variable: '--font-plex-mono',
 });
 
 export const metadata: Metadata = rootMetadata;
 
 export const viewport: Viewport = {
-  themeColor: '#0b202b',
+  themeColor: '#f7f4ee',
   colorScheme: 'light',
 };
 
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html
       lang={SITE.language}
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${poppins.variable}`}
+      className={`${figtree.variable} ${plexMono.variable}`}
     >
       <body id="top">
         <a href="#main" className="skip-link">

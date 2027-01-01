@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from 'react';
 
+import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { cx } from '@/lib/utils/cx';
@@ -60,8 +61,13 @@ export function ChallengeList({ items, toggle }: ChallengeListProps) {
               delay={staggerDelay(index)}
               className={cx(styles.item, index >= MOBILE_VISIBLE_COUNT && styles.extra)}
             >
-              <h3 className={styles.itemTitle}>{item.title}</h3>
-              <p className={styles.itemText}>{item.description}</p>
+              <span className={styles.icon}>
+                <Icon name={item.icon} size={20} />
+              </span>
+              <div>
+                <h3 className={styles.itemTitle}>{item.title}</h3>
+                <p className={styles.itemText}>{item.description}</p>
+              </div>
             </Reveal>
           );
         })}

@@ -1,66 +1,13 @@
-.grid {
-  display: grid;
-  gap: var(--space-10);
-}
-
-.grid > * {
-  min-inline-size: 0;
-}
-
 .visual {
-  margin: 0;
+  margin-block-end: var(--space-12);
 }
 
 .caption {
   margin-block-start: var(--space-3);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-}
-
-.items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.items li {
-  padding-block: var(--space-5);
-  border-block-start: var(--border-width) solid var(--color-rule);
-}
-
-.title {
-  font-size: var(--font-size-xl);
-}
-
-.text {
-  margin-block-start: var(--space-2);
-  font-size: var(--font-size-body);
-  color: var(--color-text-secondary);
+  color: var(--fg-3);
+  font-size: var(--text-small);
 }
 
 .link {
-  margin-block-start: var(--space-5);
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: start;
-    gap: var(--space-14);
-  }
-}
-
-@media (max-width: 767px) {
-  section.feature {
-    padding-block: var(--space-14);
-  }
-
-  /* The miniature's text is too small to read on a phone, so the items carry the section. */
-  .visual {
-    display: none;
-  }
-
-  .items li {
-    padding-block: var(--space-4);
-  }
+  margin-block-start: var(--space-6);
 }

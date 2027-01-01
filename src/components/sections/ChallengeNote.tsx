@@ -1,6 +1,9 @@
 'use client';
 
+import { CircleX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+
+import { Window } from '@/components/patterns/Window';
 
 import { type ChallengesContent } from '@/types/sections';
 
@@ -77,48 +80,43 @@ export function ChallengeNote({ content }: ChallengeNoteProps) {
   return (
     <div
       ref={rootRef}
-      className={styles.note}
       role="group"
       aria-label="Illustrative example: an inquiry left unanswered overnight"
     >
-      <p className={styles.header}>
-        <span className={styles.label}>{content.label}</span>
-        <span className={styles.disclosure}>{content.disclosure}</span>
-      </p>
+      <Window title={content.label} tool={content.disclosure} flush>
+        <div className={styles.note}>
+          <div className={styles.thread}>
+            <div className={styles.message} data-shown={step >= 1}>
+              <p className={styles.stamp}>{content.time}</p>
+              <p className={styles.bubble}>{content.question}</p>
+            </div>
+            <p className={styles.delivery} data-shown={step >= 2}>
+              {content.status}
+            </p>
 
-      <div className={styles.thread}>
-        <div className={styles.message} data-shown={step >= 1}>
-          <p className={styles.stamp}>{content.time}</p>
-          <p className={styles.bubble}>{content.question}</p>
+            <p className={styles.divider} data-shown={step >= 3}>
+              <span className={styles.wait}>
+                {/* The final text sizes the line; the counting text sits on top of it. */}
+                <span className={styles.waitFinal}>{content.wait}</span>
+                <span className={styles.waitCount} aria-hidden="true">
+                  {counted === null ? content.wait : formatWait(counted)}
+                </span>
+              </span>{' '}
+              {content.waitSuffix}
+            </p>
+
+            <div className={styles.message} data-shown={step >= 4}>
+              <p className={styles.stamp}>{content.replyTime}</p>
+              <p className={styles.bubble}>{content.reply}</p>
+            </div>
+          </div>
+
+          <p className={styles.outcome} data-shown={step >= 5}>
+            <CircleX aria-hidden="true" width={16} height={16} />
+            {content.outcome}
+          </p>
         </div>
-        <p className={styles.delivery} data-shown={step >= 2}>
-          {content.status}
-        </p>
-
-        <p className={styles.divider} data-shown={step >= 3}>
-          <span className={styles.wait}>
-            {/* The final text sizes the line; the counting text sits on top of it. */}
-            <span className={styles.waitFinal}>{content.wait}</span>
-            <span className={styles.waitCount} aria-hidden="true">
-              {counted === null ? content.wait : formatWait(counted)}
-            </span>
-          </span>{' '}
-          {content.waitSuffix}
-        </p>
-
-        <div className={styles.message} data-shown={step >= 4}>
-          <p className={styles.stamp}>{content.replyTime}</p>
-          <p className={styles.bubble}>{content.reply}</p>
-        </div>
-      </div>
-
-      <p className={styles.outcome} data-shown={step >= 5}>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M9 9l6 6M15 9l-6 6" />
-        </svg>
-        {content.outcome}
-      </p>
+      </Window>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 .list {
   display: grid;
-  gap: var(--space-14);
+  gap: var(--space-16);
 }
 
 .card {
@@ -16,53 +16,35 @@
 .screenshot {
   inline-size: 100%;
   block-size: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-window);
 }
 
 .label {
-  margin: 0;
-  color: var(--color-text-meta);
-  font-size: 0.8125rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--fg-3);
 }
 
 .title {
-  margin-block-start: var(--space-4);
-  font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  margin-block-start: var(--space-3);
 }
 
 .meta {
   margin-block-start: var(--space-3);
-  color: var(--color-text-secondary);
-  font-size: 0.9375rem;
-  font-weight: var(--font-weight-medium);
+  color: var(--fg-3);
+  font-size: var(--text-small);
 }
 
 .text {
   margin-block: var(--space-3) var(--space-4);
-  color: var(--color-text-secondary);
+  color: var(--fg-2);
 }
 
-/* Lines up with the pictures, clearly apart from the last card. */
 .more {
   margin-block-start: var(--space-10);
 }
 
 /* Picture first at full width, the story under it in one reading column. */
 .copy {
-  max-inline-size: 46rem;
-}
-
-@media (min-width: 900px) {
-  .card {
-    gap: var(--space-8);
-  }
+  max-inline-size: var(--width-wide);
 }

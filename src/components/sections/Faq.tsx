@@ -1,5 +1,3 @@
-import { Plus } from 'lucide-react';
-
 import { JsonLd } from '@/components/shared/JsonLd';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
@@ -20,15 +18,16 @@ export interface FaqProps {
 
 /**
  * Buyer questions, with matching structured data. Native details/summary: keyboard and screen
- * reader support without JavaScript. The closing call to action follows, so the booking prompt
- * under the questions is off unless a page asks for it.
+ * reader support without JavaScript.
  */
 export function Faq({ content, showCta = false, limit = content.items.length }: FaqProps) {
   const question = (item: FaqContent['items'][number], open = false) => (
     <details key={item.question} className={styles.item} open={open}>
       <summary className={styles.summary}>
         {item.question}
-        <Plus className={styles.toggle} aria-hidden="true" width={24} height={24} />
+        <span className={styles.toggle} aria-hidden="true">
+          +
+        </span>
       </summary>
       <p className={styles.answer}>{item.answer}</p>
     </details>
@@ -36,13 +35,9 @@ export function Faq({ content, showCta = false, limit = content.items.length }: 
   const rest = content.items.slice(limit);
 
   return (
-    <section
-      id="faq"
-      className={rest.length > 0 ? `${styles.section} ${styles.compact}` : styles.section}
-      aria-labelledby="faq-title"
-    >
+    <section id="faq" className={styles.section} aria-labelledby="faq-title">
       <JsonLd data={faqJsonLd(content.items)} />
-      <div className={styles.container}>
+      <div className="container">
         <Reveal>
           <SectionHeading
             id="faq-title"
@@ -65,7 +60,7 @@ export function Faq({ content, showCta = false, limit = content.items.length }: 
         {showCta && (
           <div className={styles.cta}>
             <p className={styles.ctaPrompt}>{content.ctaPrompt}</p>
-            <Button href={BOOKING_URL} variant="outline" size="sm" arrow>
+            <Button href={BOOKING_URL} variant="secondary" arrow>
               {content.ctaLabel}
             </Button>
           </div>

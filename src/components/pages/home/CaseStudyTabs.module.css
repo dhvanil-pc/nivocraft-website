@@ -1,0 +1,70 @@
+.tabs {
+  min-inline-size: 0;
+  margin-block-end: var(--space-4);
+}
+
+.list {
+  display: flex;
+  margin-block-end: var(--space-5);
+  border-block-end: 1px solid var(--rule);
+}
+
+.tab {
+  flex: 1 1 auto;
+  min-block-size: 3rem;
+  padding: var(--space-2);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--fg-3);
+  font-weight: var(--weight-semibold);
+}
+
+.tab:hover {
+  color: var(--fg);
+}
+
+.tab[aria-selected='true'] {
+  border-block-end-color: var(--fg-mark);
+  color: var(--fg);
+}
+
+/* Every panel shares one cell, so switching tabs shifts nothing. */
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+@media (scripting: enabled) {
+  .panel[data-active='false'] {
+    visibility: hidden;
+  }
+}
+
+@media (scripting: none) {
+  .list,
+  .panel button {
+    display: none;
+  }
+
+  .panels {
+    gap: var(--space-8);
+  }
+
+  .panel {
+    grid-area: auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .tab {
+    flex: 0 0 auto;
+    padding-inline: var(--space-5);
+  }
+}

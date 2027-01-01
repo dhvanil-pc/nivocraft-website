@@ -2,33 +2,32 @@ import { Mail } from 'lucide-react';
 
 import { PageFrame } from '@/components/layout/PageFrame';
 import { ContactForm } from '@/components/pages/ContactForm';
-import { PageIntro } from '@/components/pages/services/PageIntro';
+import styles from '@/components/pages/contact/Contact.module.css';
+import { Ledger } from '@/components/patterns/Ledger';
+import { PageIntro } from '@/components/sections/PageIntro';
 import { Button } from '@/components/ui/Button';
-import { TextLink } from '@/components/ui/TextLink';
+import { Section } from '@/components/ui/Section';
+import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BUSINESS } from '@/config/business';
 import { ROUTES } from '@/config/routes';
 import { CONTACT } from '@/content/contact';
 import { DISCOVERY_CTA } from '@/content/cta';
 import { createMetadata } from '@/lib/seo/metadata';
 
-import styles from './page.module.css';
-
 export const metadata = createMetadata({ ...CONTACT.seo, path: ROUTES.contact });
 
 export default function ContactPage() {
   const { hero, form, booking, next } = CONTACT;
   return (
-    <PageFrame endsOn="light">
-      <div className={styles.intro}>
-        <PageIntro content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}>
-          <p className={styles.jump}>
-            <TextLink href="#book">Or book a 20-minute call</TextLink>
-          </p>
-        </PageIntro>
-      </div>
+    <PageFrame>
+      <PageIntro
+        content={hero}
+        breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}
+        className={styles.intro}
+      />
       <div className={styles.section}>
-        <div className={styles.grid}>
-          <section aria-labelledby="form-title">
+        <div className={`container ${styles.grid}`}>
+          <section aria-labelledby="form-title" className={styles.card}>
             <h2 id="form-title" className={styles.title}>
               {form.title}
             </h2>
@@ -42,43 +41,36 @@ export default function ContactPage() {
               privacyHref={ROUTES.privacyPolicy}
             />
           </section>
-          <div className={styles.side}>
-            <section id="book" className={styles.booking} aria-labelledby="booking-title">
-              <h2 id="booking-title" className={styles.title}>
-                {booking.title}
-              </h2>
-              <p className={styles.bookingText}>{booking.description}</p>
-              <ul className={styles.points}>
-                {booking.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <Button href={DISCOVERY_CTA.href} variant="outline" arrow>
-                {DISCOVERY_CTA.label}
-              </Button>
-            </section>
-            <section aria-labelledby="email-title">
-              <h2 id="email-title" className={styles.small}>
-                Email
-              </h2>
+          <section id="book" className={styles.booking} aria-labelledby="booking-title">
+            <h2 id="booking-title" className={styles.title}>
+              {booking.title}
+            </h2>
+            <p className={styles.note}>{booking.description}</p>
+            <ul className={styles.points}>
+              {booking.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <Button href={DISCOVERY_CTA.href} variant="secondary" arrow>
+              {DISCOVERY_CTA.label}
+            </Button>
+            <div className={styles.direct}>
+              <h3 className={styles.directTitle}>Email</h3>
               <a href={`mailto:${BUSINESS.email}`} className={styles.email}>
                 <Mail aria-hidden="true" width={20} height={20} strokeWidth={1.75} />
                 {BUSINESS.email}
               </a>
-            </section>
-            <section aria-labelledby="next-title">
-              <h2 id="next-title" className={styles.small}>
-                {next.title}
-              </h2>
-              <ol className={styles.next}>
-                {next.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ol>
-            </section>
-          </div>
+            </div>
+          </section>
         </div>
       </div>
+      <Section tone="sand" tight labelledBy="next-title">
+        <SectionHeading id="next-title" headline={next.title} className={styles.heading} />
+        <Ledger
+          layout="columns"
+          rows={next.items.map((item, index) => ({ meta: `Step ${index + 1}`, title: item }))}
+        />
+      </Section>
     </PageFrame>
   );
 }

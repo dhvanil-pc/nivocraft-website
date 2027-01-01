@@ -1,24 +1,23 @@
 .section {
-  padding-block: var(--section-padding-block);
-  background: var(--color-bg);
-}
-
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
+  padding-block: var(--section-block);
 }
 
 .heading {
   margin-block-end: var(--space-10);
 }
 
-.list {
-  border-block-end: 1px solid var(--color-rule);
+.list,
+.cta {
+  max-inline-size: var(--width-wide);
 }
 
-.item {
-  border-block-start: 1px solid var(--color-rule);
+.list {
+  border-block-end: 1px solid var(--rule);
+}
+
+.item,
+.more {
+  border-block-start: 1px solid var(--rule);
 }
 
 .summary {
@@ -26,16 +25,14 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-  min-block-size: 5rem;
-  padding-block: var(--space-5);
+  min-block-size: 4rem;
+  padding-block: var(--space-4);
   list-style: none;
   cursor: pointer;
-  font-family: var(--font-heading);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-tight);
-  line-height: 1.3;
-  color: var(--color-text);
+  color: var(--fg);
+  font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
 }
 
 .summary::-webkit-details-marker {
@@ -43,21 +40,16 @@
 }
 
 .summary:hover {
-  color: var(--color-accent);
-}
-
-.summary:focus-visible {
-  outline: 3px solid var(--color-focus-ring);
-  outline-offset: 3px;
+  color: var(--fg-accent);
 }
 
 .toggle {
   flex: none;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  padding: 0.625rem;
-  color: var(--color-accent);
-  transition: transform var(--duration-base) var(--ease-standard);
+  color: var(--fg-mark);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .item[open] .toggle {
@@ -65,46 +57,17 @@
 }
 
 .answer {
-  max-inline-size: 68ch;
-  margin: 0;
-  font-size: var(--font-size-body);
+  max-inline-size: var(--width-reading);
   padding-block-end: var(--space-6);
-  color: var(--color-text-secondary);
+  color: var(--fg-2);
 }
 
-/* Answers open smoothly where the browser supports it and open at once everywhere else. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (interpolate-size: allow-keywords) {
-    .item {
-      interpolate-size: allow-keywords;
-    }
-
-    .item::details-content {
-      overflow: clip;
-      block-size: 0;
-      transition:
-        block-size var(--duration-base) var(--ease-standard),
-        content-visibility var(--duration-base) allow-discrete;
-    }
-
-    .item[open]::details-content {
-      block-size: auto;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toggle {
-    transition: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .summary {
-    min-block-size: 4rem;
-    padding-block: var(--space-4);
-    gap: var(--space-4);
-  }
+.moreSummary {
+  min-block-size: 3.5rem;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  color: var(--fg-accent);
+  font-weight: var(--weight-semibold);
 }
 
 .cta {
@@ -116,29 +79,11 @@
 }
 
 .ctaPrompt {
-  margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--fg-2);
 }
 
-.more {
-  border-block-start: 1px solid var(--color-rule);
-}
-
-.moreSummary {
-  min-block-size: 3.5rem;
-  padding-block: var(--space-4);
-  cursor: pointer;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-accent);
-}
-
-.moreSummary:focus-visible {
-  outline: 3px solid var(--color-focus-ring);
-  outline-offset: 3px;
-}
-
-@media (max-width: 767px) {
-  .compact {
-    padding-block: var(--space-14);
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
   }
 }

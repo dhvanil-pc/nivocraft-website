@@ -3,53 +3,59 @@ import { type ReactNode } from 'react';
 import { cx } from '@/lib/utils/cx';
 import { type SectionIntro } from '@/types/sections';
 
-import { Reveal } from './Reveal';
-import styles from './Section.module.css';
 import { SectionHeading } from './SectionHeading';
 
-export type SectionTone = 'white' | 'tint' | 'mint' | 'navy';
+import styles from './Section.module.css';
+
+export type SectionTone = 'canvas' | 'sand' | 'night';
 
 export interface SectionProps {
-  id: string;
-  intro: SectionIntro;
+  id?: string;
+  /** canvas (default), the one quiet sand band, or the one night band per page. */
   tone?: SectionTone;
-  /** Heading above the content (default), or beside it on large screens. */
-  layout?: 'stack' | 'split';
-  /** Extra content under the heading, such as a link or a label. */
-  aside?: ReactNode;
+  tight?: boolean;
+  /** Renders a SectionHeading above the content and labels the section with it. Needs `id`. */
+  intro?: SectionIntro;
+  /** Id of a heading inside `children`, when `intro` is not used. */
+  labelledBy?: string;
   children: ReactNode;
   className?: string;
 }
 
-/** Standard page section: background, container, heading and content. */
+/** A full-width band with the shared block padding and container. Headings sit above content. */
 export function Section({
   id,
+  tone = 'canvas',
+  tight,
   intro,
-  tone = 'white',
-  layout = 'stack',
-  aside,
+  labelledBy,
   children,
   className,
 }: SectionProps) {
+  const titleId = intro && id ? `${id}-title` : labelledBy;
   return (
     <section
       id={id}
-      aria-labelledby={`${id}-title`}
-      className={cx(styles.section, styles[tone], className)}
+      aria-labelledby={titleId}
+      className={cx(
+        styles.section,
+        styles[tone],
+        tone === 'night' && 'on-night',
+        tight && styles.tight,
+        className,
+      )}
     >
-      <div className={cx(styles.container, layout === 'split' && styles.split)}>
-        <Reveal className={styles.head}>
+      <div className="container">
+        {intro && (
           <SectionHeading
             id={`${id}-title`}
             eyebrow={intro.eyebrow}
             headline={intro.headline}
-            description={intro.description}
-            tone={tone === 'navy' ? 'dark' : 'light'}
-            className={cx(layout === 'split' && styles.splitHeading)}
+            lead={intro.description}
+            className={styles.intro}
           />
-          {aside && <div className={styles.aside}>{aside}</div>}
-        </Reveal>
-        <div className={styles.content}>{children}</div>
+        )}
+        {children}
       </div>
     </section>
   );

@@ -106,31 +106,9 @@ export interface CaseStudy {
   seo: SeoMeta;
 }
 
-export interface NavLink extends LinkItem {
-  icon: string;
-  description?: string;
-}
-
-export interface NavColumn {
-  /** Column heading. It links to the parent page when `href` is set. */
-  title?: string;
-  href?: string;
-  links: NavLink[];
-}
-
-export interface NavMenu {
-  label: string;
-  /** Section root: the menu shows as current on every page below it. */
-  basePath: string;
-  columns: NavColumn[];
-  footer: LinkItem;
-}
-
-export type NavItem = LinkItem | NavMenu;
-
 export interface NavigationContent {
   shortCta: string;
-  items: NavItem[];
+  items: LinkItem[];
 }
 
 export interface FooterContent {

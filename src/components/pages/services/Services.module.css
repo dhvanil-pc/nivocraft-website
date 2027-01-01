@@ -1,0 +1,135 @@
+.chapter {
+  padding-block: var(--space-10);
+  border-block-start: 1px solid var(--rule);
+}
+
+.chapter:first-of-type {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.chapter:last-of-type {
+  padding-block-end: 0;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.artifact {
+  max-inline-size: 28rem;
+}
+
+.title {
+  margin-block-start: var(--space-3);
+  font-size: var(--text-h2);
+}
+
+.text {
+  margin-block-start: var(--space-3);
+}
+
+.lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.lines > * {
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+}
+
+.lines > :first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.lines > :last-child {
+  padding-block-end: 0;
+}
+
+.lines span,
+.lines dt {
+  display: block;
+  color: var(--fg-3);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--rule);
+}
+
+.facts dt {
+  margin-block-end: var(--space-2);
+  color: var(--fg-3);
+}
+
+.facts dd {
+  color: var(--fg-2);
+}
+
+.offerings {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+  margin-block: var(--space-4) var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.offerings a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+}
+
+.offerings a:hover {
+  color: var(--fg-accent);
+}
+
+.combine {
+  max-inline-size: var(--width-reading);
+  margin-block-start: var(--space-8);
+  color: var(--fg-2);
+}
+
+@media (min-width: 768px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The example changes sides down the page. */
+@media (min-width: 1024px) {
+  .top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-16);
+  }
+
+  .artifact {
+    justify-self: end;
+    inline-size: 100%;
+  }
+
+  .chapter:nth-of-type(even) .top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .chapter:nth-of-type(even) .artifact {
+    order: -1;
+    justify-self: start;
+  }
+}

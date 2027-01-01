@@ -1,0 +1,93 @@
+/* A compact opening, so the form starts within the first desktop screen. */
+.intro {
+  padding-block-end: var(--space-8);
+}
+
+.section {
+  padding-block-end: var(--section-block);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.grid > * {
+  min-inline-size: 0;
+}
+
+.card {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: var(--text-h3);
+}
+
+.note {
+  margin-block-start: var(--space-3);
+  color: var(--fg-2);
+}
+
+.card .note {
+  margin-block-end: var(--space-6);
+}
+
+.booking {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--rule-strong);
+}
+
+.points {
+  margin-block: var(--space-5) var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+}
+
+.heading {
+  margin-block-end: var(--space-8);
+}
+
+.direct {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--rule);
+}
+
+.directTitle {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  margin-block-start: var(--space-1);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  /* The aside's heading starts level with the form card's heading. */
+  .booking {
+    padding-block-start: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--space-16);
+  }
+}

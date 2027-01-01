@@ -1,0 +1,61 @@
+/* The FAQ below brings its own full padding. Two classes outrank the Section default. */
+.section.section {
+  padding-block-end: var(--space-8);
+}
+
+.heading {
+  margin-block-end: var(--space-10);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.founder {
+  max-inline-size: 28rem;
+  padding: var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+
+.photo {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-input);
+}
+
+.name {
+  margin-block-start: var(--space-5);
+}
+
+.role {
+  margin-block-start: var(--space-1);
+  color: var(--fg-3);
+}
+
+.text {
+  margin-block: var(--space-4) var(--space-2);
+  color: var(--fg-2);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--space-16);
+  }
+
+  /* The card narrows this column, so each row stacks its title over its detail. */
+  .ledger li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .photo {
+    inline-size: 12rem;
+  }
+}

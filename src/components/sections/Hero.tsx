@@ -18,11 +18,11 @@ export interface HeroProps {
 export function Hero({ content, breadcrumbs }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.container}>
+      <div className="container">
         <div className={styles.grid}>
           <div className={styles.copy}>
             {breadcrumbs}
-            <p className={`${styles.eyebrow} enter-rise`}>{content.eyebrow}</p>
+            <p className={`mono ${styles.eyebrow} enter-rise`}>{content.eyebrow}</p>
             <h1
               id="hero-title"
               className={`${styles.title} enter-rise`}
@@ -31,7 +31,7 @@ export function Hero({ content, breadcrumbs }: HeroProps) {
               <Headline segments={content.headline} />
             </h1>
             <p
-              className={`${styles.lead} enter-rise`}
+              className={`lead ${styles.lead} enter-rise`}
               style={{ '--enter-delay': '180ms' } as CSSProperties}
             >
               {content.description}
@@ -40,13 +40,13 @@ export function Hero({ content, breadcrumbs }: HeroProps) {
               className={`${styles.ctas} enter-rise`}
               style={{ '--enter-delay': '270ms' } as CSSProperties}
             >
-              <Button href={content.primaryCta.href} arrow>
+              <Button href={content.primaryCta.href} size="large" arrow>
                 {content.primaryCta.label}
               </Button>
               <TextLink href={content.secondaryCta.href}>{content.secondaryCta.label}</TextLink>
             </div>
             <ul
-              className={`${styles.assurances} enter-rise`}
+              className={`mono ${styles.assurances} enter-rise`}
               style={{ '--enter-delay': '340ms' } as CSSProperties}
             >
               {content.assurances.map((item) => (

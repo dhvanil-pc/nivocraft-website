@@ -1,75 +1,49 @@
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
-}
-
 .sheet {
-  padding: var(--space-6) var(--space-5);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-screen);
+  box-shadow: var(--shadow-window);
 }
 
 .label {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-meta);
+  color: var(--fg-3);
 }
 
 .title {
   margin-block-start: var(--space-3);
-  font-size: var(--font-size-2xl);
+  font-size: var(--text-h3);
 }
 
 .business {
-  margin-block: var(--space-2) var(--space-5);
-  color: var(--color-text-secondary);
-}
-
-.sections {
-  display: grid;
-  column-gap: var(--space-12);
+  margin-block: var(--space-1) var(--space-5);
+  color: var(--fg-2);
 }
 
 .section {
   padding-block: var(--space-4);
-  border-block-start: 1px solid var(--color-rule);
+  border-block-start: 1px solid var(--rule);
+  font-size: var(--text-small);
 }
 
 .heading {
   margin-block-end: var(--space-2);
-  font-size: var(--font-size-lg);
+  color: var(--fg-3);
+  letter-spacing: var(--tracking-mono);
 }
 
 .section ul {
-  margin: 0;
-  padding: 0;
-  font-size: var(--font-size-base);
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-  list-style: none;
+  padding-inline-start: var(--space-5);
 }
 
 .more {
-  border-block-start: 1px solid var(--color-rule);
+  border-block-start: 1px solid var(--rule);
 }
 
 .more summary {
-  min-block-size: 3rem;
+  min-block-size: 2.75rem;
   padding-block: var(--space-3);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-accent);
+  color: var(--fg-accent);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
-}
-
-@media (min-width: 768px) {
-  .sheet {
-    padding: var(--space-10);
-  }
-
-  .sections {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

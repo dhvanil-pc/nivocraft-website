@@ -1,18 +1,12 @@
 .hero {
-  padding-block: calc(var(--nav-height-mobile) + var(--space-12)) var(--space-18);
-  background: var(--color-bg-hero);
-}
-
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
+  padding-block: var(--space-8) var(--section-block-tight);
 }
 
 .grid {
   display: grid;
   gap: var(--space-12);
   align-items: center;
+  margin-block-start: var(--space-8);
 }
 
 .copy {
@@ -20,31 +14,17 @@
 }
 
 .eyebrow {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.3;
-  color: var(--color-text-meta);
+  margin-block-end: var(--space-4);
+  color: var(--fg-3);
 }
 
+/* Tracks the narrow column so long words never overflow at 320px. */
 .title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.06;
-  letter-spacing: var(--letter-spacing-display);
-  color: var(--color-text);
-  text-wrap: balance;
+  font-size: clamp(2rem, 10vw, 2.4rem);
 }
 
 .lead {
-  max-inline-size: 31em;
-  margin: var(--space-6) 0 0;
-  font-size: var(--font-size-lead);
-  line-height: 1.55;
-  color: var(--color-text-secondary);
-  text-wrap: pretty;
+  margin-block-start: var(--space-5);
 }
 
 .ctas {
@@ -52,56 +32,85 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4) var(--space-8);
-  margin-block-start: var(--space-10);
+  margin-block-start: var(--space-8);
 }
 
-/* The reassurance sits under a hairline, as a plain line of text. */
 .assurances {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-6);
-  margin: var(--space-8) 0 0;
+  margin-block-start: var(--space-8);
   padding: var(--space-4) 0 0;
-  border-block-start: var(--border-width) solid var(--color-rule);
+  border-block-start: 1px solid var(--rule);
+  color: var(--fg-3);
   list-style: none;
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
-  color: var(--color-text-secondary);
 }
 
 .visual {
   position: relative;
   min-inline-size: 0;
+  max-inline-size: 30rem;
 }
 
 .photo {
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 10 / 11;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  object-position: 70% 22%;
-  border-radius: var(--radius-lg);
-  background: var(--color-placeholder);
+  object-position: 72% 18%;
+  border-radius: var(--radius-card);
+  background: var(--color-sand);
 }
 
-/* The conversation card overlaps the photo's lower-left corner, clear of the receptionist's face. */
+/* The conversation window overlaps the photo's lower edge, clear of the receptionist's face. */
 .notification {
-  position: absolute;
-  inset-inline-start: calc(var(--space-8) * -1);
-  inset-block-end: calc(var(--space-8) * -1);
-  inline-size: 17rem;
+  position: relative;
+  inline-size: min(19rem, 100% - var(--space-6));
+  margin: calc(var(--space-10) * -1) auto 0;
 }
 
-@media (min-width: 768px) {
-  .hero {
-    padding-block-start: calc(var(--nav-height-desktop) + var(--space-14));
+@media (max-width: 639px) {
+  .ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .ctas > a:last-child {
+    align-self: center;
+  }
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: var(--text-display);
+  }
+
+  .photo {
+    aspect-ratio: 10 / 11;
+    object-position: 70% 22%;
+  }
+
+  .notification {
+    position: absolute;
+    inset-block-end: calc(var(--space-6) * -1);
+    inset-inline-start: calc(var(--space-6) * -1);
+    inline-size: 20.5rem;
+    margin: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .visual {
+    margin-inline-start: var(--space-6);
+    margin-block-end: var(--space-6);
   }
 }
 
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--space-6);
+    column-gap: var(--grid-gap);
   }
 
   .copy {
@@ -110,75 +119,26 @@
 
   /* Two columns: a smaller display size keeps the headline to four lines or fewer. */
   .title {
-    font-size: clamp(2.75rem, 4.2vw, 3.5rem);
+    font-size: clamp(2.75rem, 4.6vw, 4.1rem);
   }
 
   .visual {
     grid-column: 8 / span 5;
-    inline-size: 100%;
-    max-inline-size: 30rem;
     justify-self: end;
-    margin-inline-start: var(--space-8);
+    inline-size: calc(100% - var(--space-6));
   }
 }
 
-@media (max-width: 1023px) {
-  .grid {
-    row-gap: var(--space-12);
-  }
-
-  .visual {
-    max-inline-size: 30rem;
-  }
-
-  .notification {
-    inset-inline-start: var(--space-4);
-    inset-block-end: var(--space-4);
-  }
-}
-
-@media (max-width: 767px) {
-  .hero {
-    padding-block: calc(var(--nav-height-mobile) + var(--space-8)) var(--space-12);
-  }
-
-  .grid {
-    row-gap: var(--space-8);
-  }
-
-  /* Tracks the narrow column so long words never overflow at 320px. */
-  .title {
-    font-size: clamp(1.625rem, 8.2vw, 2.375rem);
-  }
-
-  .lead {
-    margin-block-start: var(--space-4);
-  }
-
-  .ctas {
-    flex-direction: column;
-    align-items: stretch;
-    margin-block-start: var(--space-7);
-    gap: var(--space-3);
-  }
-
-  .ctas > a:last-child {
-    align-self: center;
-  }
-
-  .assurances {
-    margin-block-start: var(--space-5);
-  }
-
-  .photo {
-    aspect-ratio: 3 / 2;
-    object-position: 72% 18%;
-  }
-
+/* The photo column is narrow here, so the window hangs below it instead of covering the face. */
+@media (min-width: 1024px) and (max-width: 1279px) {
   .notification {
     position: relative;
     inset: auto;
-    inline-size: min(17rem, 100% - var(--space-6));
-    margin: calc(var(--space-16) * -1) auto 0;
+    inline-size: min(20.5rem, 100% - var(--space-6));
+    margin: calc(var(--space-10) * -1) auto 0;
+  }
+
+  .photo {
+    aspect-ratio: 1;
   }
 }

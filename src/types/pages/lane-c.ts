@@ -25,7 +25,7 @@ export interface ServiceRow {
 }
 
 export interface ServicesIndexContent extends LedgerPage {
-  catalog: { label: string; rows: ServiceRow[]; combine: string };
+  catalog: { label: string; chooseHeadline: string; rows: ServiceRow[]; combine: string };
   faq: FaqContent;
 }
 
@@ -60,15 +60,21 @@ export interface ConsultingContent extends LedgerPage {
   hero: PageIntroContent & { primaryCta: CtaContent; secondaryCta: LinkItem };
   sample: SampleReviewContent;
   engagements: { headline: string; description: string; items: Engagement[] };
+  process: {
+    headline: string;
+    label: string;
+    steps: { label: string; title: string; detail: string }[];
+  };
   fit: { headline: string; fit: FitColumn; notFit: FitColumn };
   build: { lead: string; links: [LinkItem, LinkItem] };
   faq: FaqContent;
 }
 
 export interface AboutLedgerContent extends LedgerPage {
-  /** First-person note from the founder, shown beside the portrait. */
+  /** First-person note from the founder, under its own heading. */
+  letterHeadline: string;
   letter: string[];
-  story: { headline: string; paragraphs: string[] };
+  story: { headline: string; paragraphs: string[]; link?: LinkItem };
   facts: { term: string; value: string }[];
   principles: { headline: string; items: { title: string; description: string }[] };
 }

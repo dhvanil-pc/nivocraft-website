@@ -1,17 +1,18 @@
+/* The hidden state is set by Reveal's script only, so content is never hidden without JS. */
 .reveal[data-state='pending'] {
   opacity: 0;
 }
 
 .reveal[data-state='pending'].rise {
-  transform: translateY(var(--space-4));
+  transform: translateY(12px);
 }
 
 .reveal[data-state='shown'] {
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--duration-slow) var(--ease-standard),
-    transform var(--duration-slow) var(--ease-standard);
+    opacity var(--duration-reveal) ease-out,
+    transform var(--duration-reveal) ease-out;
   transition-delay: var(--reveal-delay, 0ms);
 }
 

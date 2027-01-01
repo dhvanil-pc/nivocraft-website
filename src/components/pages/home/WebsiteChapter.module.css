@@ -1,0 +1,58 @@
+.workLabel {
+  margin-block-end: var(--space-4);
+  color: var(--fg-3);
+}
+
+.caption {
+  margin-block-start: var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--text-small);
+}
+
+.group {
+  margin-block-start: var(--space-16);
+}
+
+.build,
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.build li,
+.how li {
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--rule);
+}
+
+.build p,
+.how p {
+  margin-block-start: var(--space-1);
+  color: var(--fg-2);
+}
+
+@media (max-width: 639px) {
+  .group {
+    margin-block-start: var(--space-10);
+  }
+
+  .build li,
+  .how li {
+    padding-block: var(--space-3);
+  }
+}
+
+@media (min-width: 768px) {
+  .build {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+
+  .how {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+}

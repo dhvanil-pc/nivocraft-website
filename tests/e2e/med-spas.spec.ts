@@ -59,23 +59,20 @@ test.describe('med spa page sections', () => {
 });
 
 test.describe('navbar scroll behavior', () => {
-  test('stays visible and compacts after scrolling past 100px', async ({ page }) => {
+  test('stays visible after scrolling, with the strategy call button', async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto(PAGE);
     const bar = page.getByRole('navigation', { name: 'Main' });
-    const expandedHeight = (await bar.boundingBox())?.height ?? 0;
-
     await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
-    await expect
-      .poll(async () => (await bar.boundingBox())?.height ?? 0)
-      .toBeLessThan(expandedHeight);
 
-    const box = await bar.boundingBox();
-    expect(Math.round(box?.y ?? -1)).toBe(0);
+    await expect.poll(async () => Math.round((await bar.boundingBox())?.y ?? -1)).toBe(0);
     await expect(page.getByRole('link', { name: 'NivoCraft home' })).toBeVisible();
-    if ((page.viewportSize()?.width ?? 0) < 1024) {
+    if (isMobile) {
       await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
     } else {
-      await expect(bar.getByRole('button', { name: 'Services' })).toBeVisible();
+      await expect(bar.getByRole('link', { name: 'Book a Free Strategy Call' })).toBeVisible();
     }
   });
 
@@ -307,7 +304,8 @@ test.describe('solutions scroll pin', () => {
     const selectedAt = async (offset: number) => {
       await page.evaluate((delta) => {
         const el = document.querySelector('#solutions [class*="pinned"]')!;
-        const start = window.scrollY + el.getBoundingClientRect().top - 76;
+        const header = document.querySelector('header')!.getBoundingClientRect().height;
+        const start = window.scrollY + el.getBoundingClientRect().top - header;
         window.scrollTo({ top: start + delta, behavior: 'instant' });
       }, offset);
       await expect(page.locator('#solutions [class*="pinFrame"]')).toBeAttached();
@@ -323,7 +321,10 @@ test.describe('solutions scroll pin', () => {
     const frameTop = await page
       .locator('#solutions [class*="pinFrame"]')
       .evaluate((element) => Math.round(element.getBoundingClientRect().top));
-    expect(frameTop).toBe(76);
+    const headerHeight = await page
+      .locator('header')
+      .evaluate((element) => Math.round(element.getBoundingClientRect().height));
+    expect(frameTop).toBe(headerHeight);
   });
 });
 

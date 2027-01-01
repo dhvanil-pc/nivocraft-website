@@ -1,36 +1,19 @@
 .section {
-  padding-block: clamp(4.5rem, 9vw, 8rem);
-  background: var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+  padding-block: var(--section-block-tight) var(--section-block);
 }
 
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
-}
-
-.copy {
-  max-inline-size: 52rem;
+.panel {
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-night);
 }
 
 .title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.06;
-  letter-spacing: var(--letter-spacing-display);
-  color: var(--color-text-inverse);
-  text-wrap: balance;
+  max-inline-size: 22ch;
 }
 
 .description {
-  max-inline-size: 38rem;
-  margin: var(--space-6) 0 0;
-  font-size: var(--font-size-lead);
-  line-height: 1.55;
-  color: var(--color-text-inverse-secondary);
+  margin-block-start: var(--space-5);
 }
 
 .actions {
@@ -38,49 +21,34 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4) var(--space-8);
-  margin-block-start: var(--space-10);
+  margin-block-start: var(--space-8);
 }
 
 .email {
-  margin: 0;
-  font-size: var(--font-size-body);
-  color: var(--color-text-inverse-secondary);
-}
-
-.email a {
-  color: var(--color-text-inverse);
+  color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: var(--color-mint);
-  text-underline-offset: 0.25em;
-}
-
-.email a:hover {
-  color: var(--color-mint);
+  text-decoration-color: var(--fg-mark);
+  overflow-wrap: anywhere;
 }
 
 .reassurance {
-  margin: var(--space-8) 0 0;
+  margin-block-start: var(--space-8);
   padding-block-start: var(--space-5);
-  border-block-start: 1px solid rgb(255 255 255 / 0.16);
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
-  color: var(--color-text-inverse-secondary);
-}
-
-@media (max-width: 767px) {
-  .actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .actions > a {
-    inline-size: 100%;
-  }
+  border-block-start: 1px solid var(--rule);
+  color: var(--fg-3);
+  font-size: var(--text-small);
 }
 
 .tools {
-  margin: var(--space-3) 0 0;
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
-  color: var(--color-text-inverse-secondary);
+  margin-block-start: var(--space-3);
+  color: var(--fg-3);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 639px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
 }

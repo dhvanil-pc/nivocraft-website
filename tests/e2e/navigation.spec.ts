@@ -37,13 +37,19 @@ test('the skip link moves focus to the content', async ({ page, isMobile }) => {
 test.describe('desktop header', () => {
   test.skip(({ isMobile }) => isMobile, 'Large screens only.');
 
-  test('menu links lead to their pages', async ({ page }) => {
+  test('the header has six direct links and no dropdown', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Services' }).click();
-    await page
-      .locator('#menu-services')
-      .getByRole('link', { name: 'AI Consulting', exact: true })
-      .click();
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav.getByRole('listitem')).toHaveText([
+      'AI Automation',
+      'Websites',
+      'AI Consulting',
+      'Med Spas',
+      'Work',
+      'About',
+    ]);
+    await expect(nav.getByRole('button')).toHaveCount(0);
+    await nav.getByRole('link', { name: 'AI Consulting', exact: true }).click();
     await expect(page).toHaveURL(/\/services\/ai-consulting\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Know where AI fits');
   });
@@ -72,7 +78,7 @@ test.describe('mobile menu', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.locator('#site-menu');
-    await expect(menu.getByRole('link', { name: 'About Us' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'About', exact: true })).toBeVisible();
     await expect(menu.getByRole('link', { name: CTA })).toHaveAttribute('href', BOOKING_URL);
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
@@ -80,52 +86,31 @@ test.describe('mobile menu', () => {
   });
 });
 
-test('the services page compares the three services on the same four points', async ({ page }) => {
+test('the services page compares the three services and says which to start with', async ({
+  page,
+}) => {
   await page.goto('/services/');
+  const guide = page.locator('#which-first');
   for (const [name, id] of [
     ['AI Automation', 'ai-automation'],
     ['Website Development', 'website-development'],
     ['AI Consulting', 'ai-consulting'],
   ] as const) {
-    const column = page.locator(`#${id}`);
-    await expect(column.getByRole('heading', { level: 2, name })).toBeVisible();
-    await expect(column.locator('dt')).toHaveText([
-      'Start here if',
+    const chapter = page.locator(`article#${id}`);
+    await expect(chapter.getByRole('heading', { level: 3, name })).toBeVisible();
+    await expect(chapter.locator('dl[data-facts] dt')).toHaveText([
       'You receive',
       'Your time',
       'Afterwards',
     ]);
-    await expect(column.getByRole('link', { name: `${name} in detail` })).toHaveAttribute(
+    await expect(chapter.getByRole('link', { name: `${name} in detail` })).toHaveAttribute(
       'href',
       `/services/${id}/`,
     );
-  }
-});
-
-test('each comparison label lines up with its values on wide screens', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, 'Phones stack each service with its own labels.');
-  for (const width of [900, 1200, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/services/');
-    const top = (selector: string) =>
-      page.locator(selector).evaluate((element) => element.getBoundingClientRect().top);
-    for (const [index, term] of [
-      'Start here if',
-      'You receive',
-      'Your time',
-      'Afterwards',
-    ].entries()) {
-      const label = page.locator('#service-list [aria-hidden="true"] > span').nth(index);
-      await expect(label).toHaveText(term);
-      const labelTop = await label.evaluate((element) => element.getBoundingClientRect().top);
-      for (const id of ['ai-automation', 'website-development', 'ai-consulting']) {
-        const valueTop = await top(`#${id} dl > div:nth-child(${index + 1})`);
-        expect(Math.abs(valueTop - labelTop), `${term}, ${id}, ${width}px`).toBeLessThan(1);
-      }
-    }
+    await expect(guide.getByRole('link', { name, exact: true })).toHaveAttribute(
+      'href',
+      `/services/${id}/`,
+    );
   }
 });
 

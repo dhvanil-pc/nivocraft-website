@@ -1,0 +1,30 @@
+.title {
+  margin-block-end: var(--space-3);
+  font-size: 1.125rem;
+}
+
+.entries {
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.entry {
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+}
+
+.entry:last-child {
+  padding-block-end: 0;
+}
+
+.stamp {
+  margin-block-end: var(--space-1);
+  color: var(--fg-3);
+}
+
+.outcome {
+  color: var(--fg-accent);
+  font-weight: var(--weight-semibold);
+}

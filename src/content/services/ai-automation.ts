@@ -186,32 +186,6 @@ export const AI_AUTOMATION: AutomationPage = {
               'Stops as soon as someone replies, books or opts out',
               'Consent and opt-out built in for text messages',
             ],
-            visual: {
-              type: 'flow',
-              title: 'Follow-up sequence',
-              steps: [
-                {
-                  icon: 'MessageCircle',
-                  title: 'Monday, 2:10 PM',
-                  detail: 'Lead asks for a price. Reply sent.',
-                },
-                {
-                  icon: 'Clock',
-                  title: 'Wednesday, 10:00 AM',
-                  detail: 'No answer yet. A short check-in goes out.',
-                },
-                {
-                  icon: 'CalendarCheck',
-                  title: 'Wednesday, 10:26 AM',
-                  detail: 'Lead replies and picks Friday, 3:00 PM.',
-                },
-                {
-                  icon: 'ListChecks',
-                  title: 'Sequence ends',
-                  detail: 'No more follow-ups are sent.',
-                },
-              ],
-            },
           },
           {
             id: 'customer-reactivation',
@@ -278,6 +252,32 @@ export const AI_AUTOMATION: AutomationPage = {
       },
     ],
   },
+  workflow: {
+    headline: 'Follow-up sequence',
+    label: 'Example workflow with sample data',
+    steps: [
+      {
+        icon: 'MessageCircle',
+        title: 'Monday, 2:10 PM',
+        detail: 'Lead asks for a price. Reply sent.',
+      },
+      {
+        icon: 'Clock',
+        title: 'Wednesday, 10:00 AM',
+        detail: 'No answer yet. A short check-in goes out.',
+      },
+      {
+        icon: 'CalendarCheck',
+        title: 'Wednesday, 10:26 AM',
+        detail: 'Lead replies and picks Friday, 3:00 PM.',
+      },
+      {
+        icon: 'ListChecks',
+        title: 'Sequence ends',
+        detail: 'No more follow-ups are sent.',
+      },
+    ],
+  },
   humanLine: {
     headline: 'We set the limits with you before launch',
     columns: [
@@ -303,7 +303,7 @@ export const AI_AUTOMATION: AutomationPage = {
     note: 'If the steps change every time, we’ll suggest fixing the process first, sometimes with no new software at all. Some platforms and plans limit automated messages, so we check your accounts before quoting and tell you in writing what will connect.',
   },
   proof: {
-    label: 'Client project',
+    label: 'Case study',
     headline: 'An inquiry inbox for a client',
     description:
       'For Shubh Global Trade, quote requests are emailed to the owner and listed in one inbox with a status and follow-up date.',

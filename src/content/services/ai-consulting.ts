@@ -132,6 +132,23 @@ export const AI_CONSULTING: ConsultingContent = {
       },
     ],
   },
+  process: {
+    headline: 'How a review runs',
+    label: 'AI opportunity review',
+    steps: [
+      {
+        label: 'Step 1',
+        title: 'Working session',
+        detail: 'About how your business runs today.',
+      },
+      {
+        label: 'Step 2',
+        title: 'Written review',
+        detail: 'Where AI could help, ranked by value and effort, and what isn’t worth doing yet.',
+      },
+      { label: 'Step 3', title: 'Meeting', detail: 'We go through the review with you.' },
+    ],
+  },
   fit: {
     headline: 'Who AI consulting suits',
     fit: {

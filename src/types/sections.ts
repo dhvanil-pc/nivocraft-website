@@ -5,7 +5,6 @@ import {
   type LinkItem,
   type SeoMeta,
 } from './content';
-import { type IndustrySlug, type ServiceSlug } from '@/config/routes';
 
 /** A piece of a heading. Accent segments render in the design's highlight colour. */
 export interface HeadlineSegment {
@@ -296,42 +295,6 @@ export type OfferingVisualContent =
     }
   | { type: 'checklist'; title: string; meta: string; rows: ChecklistRow[] };
 
-export interface OfferingDetail {
-  /** Offering id from the service catalog; becomes the section anchor. */
-  id: string;
-  headline: string;
-  description: string;
-  /** A plain example from a business the reader will recognize. */
-  example: string;
-  includes: string[];
-  visual: OfferingVisualContent;
-}
-
-export interface OfferingsContent extends SectionIntro {
-  indexLabel: string;
-  items: OfferingDetail[];
-}
-
-/** Situations an owner recognizes, each with what it costs and what we do about it. */
-export interface ProblemsContent extends SectionIntro {
-  items: { icon: string; problem: string; detail: string; fix: string }[];
-}
-
-export interface JourneyContent extends SectionIntro {
-  /** Marks the story as made up. */
-  disclosure: string;
-  steps: { time: string; title: string; description: string; icon: string }[];
-}
-
-/** Short statements with a check mark. */
-export interface ChecklistContent extends SectionIntro {
-  items: string[];
-}
-
-export interface RelatedPagesContent extends SectionIntro {
-  items: (IconItem & { href: string })[];
-}
-
 export interface WebsiteFeatureContent extends SectionIntro {
   site: SitePreviewContent;
   items: { title: string; description: string }[];
@@ -344,60 +307,7 @@ export interface CaseStudiesIntro extends SectionIntro {
   link?: LinkItem;
 }
 
-export interface ServicesOverviewContent extends SectionIntro {
-  lanes: {
-    slug: ServiceSlug;
-    title: string;
-    description: string;
-    points: string[];
-    linkLabel: string;
-    visual: OfferingVisualContent;
-  }[];
-}
-
-export interface ServiceCatalogContent extends SectionIntro {
-  lanes: { slug: ServiceSlug; title: string; description: string; benefit: string }[];
-}
-
-/** A comparison table. Every row has one cell per column. */
-export interface CompareContent extends SectionIntro {
-  caption: string;
-  columns: { label: string; href?: string }[];
-  rows: { label: string; cells: string[] }[];
-}
-
-export interface IndustriesOverviewContent extends SectionIntro {
-  panels: {
-    slug: IndustrySlug;
-    title: string;
-    description: string;
-    points: string[];
-    linkLabel: string;
-  }[];
-}
-
-export interface TechStackContent {
-  title: string;
-  description: string;
-  items: { name: string; why: string }[];
-}
-
-/** Ways to hire us for advice. The first one is the suggested start. */
-export interface EngagementsContent extends SectionIntro {
-  items: (IconItem & { id: string; meta: string })[];
-}
-
-/** The written document a consulting client receives, shown as an outline. */
-export interface DeliverableContent extends SectionIntro {
-  outline: { title: string; sections: { heading: string; text: string }[]; note: string };
-}
-
-export interface FitContent extends SectionIntro {
-  fit: { title: string; items: string[] };
-  notFit: { title: string; items: string[] };
-}
-
-/* ---------- One type per page ---------- */
+/* ---------- Page types ---------- */
 
 interface PageContent {
   seo: SeoMeta;
@@ -405,70 +315,6 @@ interface PageContent {
   finalCta: FinalCtaContent;
 }
 
-/** Name and type used in the page's Service structured data. */
-interface ServicePageContent extends PageContent {
-  service: { name: string; type: string };
-  faq: FaqContent;
-}
-
-export interface HomePageContent extends PageContent {
-  problems: ProblemsContent;
-  services: ServicesOverviewContent;
-  journey: JourneyContent;
-  industries: IndustriesOverviewContent;
-  caseStudies: CaseStudiesIntro;
-  howItWorks: HowItWorksContent;
-  about: AboutContent;
-  faq: FaqContent;
-}
-
-export interface ServicesPageContent extends PageContent {
-  catalog: ServiceCatalogContent;
-  compare: CompareContent;
-  together: SecurityContent;
-  faq: FaqContent;
-}
-
-export interface AiAutomationPageContent extends ServicePageContent {
-  offerings: OfferingsContent;
-  journey: JourneyContent;
-  included: ChecklistContent;
-  tools: SectionIntro & ToolsContent;
-  caseStudies: CaseStudiesIntro;
-  limits: SecurityContent;
-  related: RelatedPagesContent;
-}
-
-export interface WebsitePageContent extends ServicePageContent {
-  offerings: OfferingsContent;
-  included: ChecklistContent;
-  howItWorks: HowItWorksContent;
-  caseStudies: CaseStudiesIntro;
-  stack: TechStackContent;
-}
-
-export interface ConsultingPageContent extends ServicePageContent {
-  questions: { title: string; items: string[] };
-  problems: ProblemsContent;
-  engagements: EngagementsContent;
-  deliverable: DeliverableContent;
-  howItWorks: HowItWorksContent;
-  compare: CompareContent;
-  fit: FitContent;
-}
-
-export interface IndustriesPageContent extends PageContent {
-  overview: IndustriesOverviewContent;
-  other: SectionIntro & { text: string };
-}
-
 export interface CaseStudiesPageContent extends PageContent {
   note: SectionIntro & { text: string };
-}
-
-export interface AboutPageContent extends PageContent {
-  facts: { term: string; value: string }[];
-  story: SectionIntro & { paragraphs: string[] };
-  principles: SecurityContent;
-  founder: SectionIntro & { paragraphs: string[] };
 }

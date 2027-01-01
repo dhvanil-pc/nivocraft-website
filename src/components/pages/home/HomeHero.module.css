@@ -1,92 +1,138 @@
-.section {
-  padding-block: calc(var(--nav-height-mobile) + var(--space-10))
-    clamp(var(--space-7), 4vw, var(--space-12));
+.hero {
+  padding-block: var(--space-10) var(--section-block-tight);
 }
 
-.grid {
+.layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-10);
+  gap: var(--space-12);
+  align-items: center;
 }
 
+/* Smaller than the inner-page display size: this headline is long and shares the row. */
 .title {
   max-inline-size: 18ch;
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.9rem);
+  line-height: 1.04;
 }
 
 .lead {
-  max-inline-size: 36rem;
-  margin-block-start: var(--space-6);
-  font-size: var(--font-size-lead);
-  line-height: 1.55;
-  color: var(--color-text-secondary);
+  margin-block-start: var(--space-5);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-4) var(--space-6);
   margin-block-start: var(--space-8);
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
-  margin-block-start: var(--space-6);
-  padding: 0;
-  list-style: none;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.facts li:not(:last-child)::after {
-  content: '·';
-  margin-inline-start: var(--space-2);
+.monoLine {
+  margin-block-start: var(--space-8);
+  color: var(--fg-3);
 }
 
 .visual {
-  max-inline-size: 40rem;
+  min-inline-size: 0;
 }
 
-@media (min-width: 768px) {
-  .section {
-    padding-block-start: calc(var(--nav-height-desktop) + var(--space-12));
+.browser {
+  margin-inline-end: var(--space-4);
+}
+
+.site {
+  padding: var(--space-5) var(--space-5) var(--space-16);
+}
+
+.siteHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--color-line);
+}
+
+.brand {
+  font-weight: var(--weight-heading);
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-sand);
+  color: var(--color-ink-2);
+}
+
+.siteTitle {
+  max-inline-size: 16ch;
+  margin-block-start: var(--space-6);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+}
+
+.siteButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+}
+
+.siteButton {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.siteButton:first-child {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.tiles li {
+  padding: var(--space-3) var(--space-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* The chat overlaps the empty foot of the example website. */
+.chat {
+  position: relative;
+  inline-size: min(100%, 21rem);
+  margin-block-start: calc(-1 * var(--space-10));
+  margin-inline-start: auto;
+}
+
+@media (min-width: 640px) {
+  .site {
+    padding: var(--space-8) var(--space-8) var(--space-20);
   }
 }
 
 @media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-    align-items: center;
+  .hero {
+    padding-block-start: var(--space-16);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-12);
-  }
-
-  /* Under half the width: capped so the headline stays within four lines. */
-  .title {
-    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
-  }
-
-  .visual {
-    max-inline-size: none;
-    --pair-inset: 0%;
-  }
-}
-
-/* The narrowest phones: a size down keeps single words off their own line. */
-@media (max-width: 359px) {
-  .title {
-    font-size: var(--font-size-3xl);
-  }
-}
-
-/* Where the facts stack, a trailing dot would dangle. */
-@media (max-width: 479px) {
-  .facts {
-    flex-direction: column;
-  }
-
-  .facts li:not(:last-child)::after {
-    content: none;
   }
 }

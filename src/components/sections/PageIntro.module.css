@@ -1,0 +1,56 @@
+.intro {
+  padding-block: var(--space-8) var(--section-block-tight);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.copy {
+  min-inline-size: 0;
+  max-inline-size: 56rem;
+}
+
+.eyebrow {
+  margin-block-end: var(--space-4);
+  color: var(--fg-3);
+}
+
+.title {
+  overflow-wrap: break-word;
+}
+
+.lead {
+  margin-block-start: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-block-start: var(--space-8);
+}
+
+.artifact {
+  min-inline-size: 0;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-12);
+  }
+
+  /* Beside an artifact the display size would break a sentence into four uneven lines. */
+  .split .title {
+    font-size: clamp(2.75rem, 1.4rem + 2.8vw, 3.9rem);
+  }
+}
+
+.start {
+  align-items: start;
+}

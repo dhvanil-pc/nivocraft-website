@@ -63,7 +63,12 @@ test.describe('case study', () => {
   }) => {
     await page.goto(STUDY);
     const links = page.locator('article figcaption a');
-    await expect(links).toHaveCount(await page.locator('article figure').count());
+    await expect(links).toHaveCount(
+      await page
+        .locator('article figure')
+        .filter({ has: page.locator('> figcaption') })
+        .count(),
+    );
     const href = (await links.first().getAttribute('href'))!;
     expect((await request.get(href)).headers()['content-type']).toContain('image/');
   });
@@ -92,7 +97,11 @@ test.describe('case study', () => {
     await page.goto(STUDY);
     await expect(page.getByRole('tab')).toHaveCount(0);
     for (const name of ['home page', 'admin Dashboard']) {
-      await expect(page.locator('header figcaption').filter({ hasText: name })).toBeVisible();
+      await expect(
+        page
+          .locator('section[aria-label="Screens from the finished work"] figcaption')
+          .filter({ hasText: name }),
+      ).toBeVisible();
     }
     await context.close();
   });

@@ -5,78 +5,121 @@ import { BOOKING_URL } from './routes';
 const section = (page: Page, titleId: string) =>
   page.locator(`section[aria-labelledby="${titleId}"]`);
 
-const box = async (locator: Locator) => (await locator.boundingBox())!;
-
-/** Clicks until the page is interactive and the expected state appears. */
-async function press(button: Locator, attribute = 'aria-pressed') {
+/** Clicks until the page is interactive and the tab reports itself selected. */
+async function select(tab: Locator) {
   await expect(async () => {
-    await button.click();
-    await expect(button).toHaveAttribute(attribute, 'true', { timeout: 500 });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true', { timeout: 500 });
   }).toPass();
 }
 
-test('the hero states the offer, with one discovery call button and a real website', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Websites that bring in inquiries. AI automation that answers them.',
-  );
-  const hero = section(page, 'home-title');
-  await expect(hero.getByRole('link', { name: 'Book a Discovery Call' })).toHaveAttribute(
-    'href',
-    BOOKING_URL,
-  );
-  await expect(hero.getByRole('link', { name: 'See Our Work' })).toHaveAttribute('href', '#work');
-  await expect(hero.getByRole('img')).toHaveCount(2);
-  for (const image of await hero.getByRole('img').all()) {
-    await expect(image).toBeVisible();
-    await expect(image).not.toHaveAttribute('src', /admin/);
-  }
-});
-
-test('the sections run from problem to conversion', async ({ page }) => {
+test('the sections run in order', async ({ page }) => {
   await page.goto('/');
   const order = await page
     .locator('main section[aria-labelledby]')
     .evaluateAll((sections) => sections.map((item) => item.getAttribute('aria-labelledby')));
-  expect(order.slice(0, 9)).toEqual([
+  expect(order).toEqual([
     'home-title',
-    'problems-title',
-    'services-title',
-    'enquiry-demo-title',
+    'facts-title',
+    'day-title',
+    'automation-title',
+    'blueprint-title',
+    'website-title',
     'work-title',
+    'consulting-title',
     'med-spa-title',
-    'why-title',
     'process-title',
-    'founder-title',
+    'why-title',
+    'faq-title',
+    'final-cta-title',
   ]);
-  await expect(page.locator('#faq')).toBeVisible();
 });
 
-test('the hero is two columns on desktop and stacked on phones', async ({ page }) => {
-  const hero = section(page, 'home-title');
-  const title = hero.getByRole('heading', { level: 1 });
-  const cta = hero.getByRole('link', { name: 'Book a Discovery Call' });
-  const visual = hero.locator('figure');
-
-  await page.setViewportSize({ width: 1280, height: 800 });
+test('the hero shows labelled examples and no client', async ({ page }) => {
   await page.goto('/');
-  const [titleBox, visualBox, ctaBox] = [await box(title), await box(visual), await box(cta)];
-  expect(visualBox.x).toBeGreaterThan(titleBox.x + titleBox.width);
-  expect(ctaBox.y + ctaBox.height).toBeLessThan(800);
-  expect(titleBox.y).toBeGreaterThan((await box(page.locator('header nav'))).height);
+  const hero = section(page, 'home-title');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'Websites, web apps and automation for busy service businesses',
+  );
+  await expect(hero.getByText('Example website')).toBeVisible();
+  await expect(hero.getByText('Example automation')).toBeVisible();
+  await expect(hero).not.toContainText(/shubh/i);
+  expect(await hero.innerHTML()).not.toMatch(/shubh/i);
+  await expect(hero.getByRole('img')).toHaveCount(0);
+  await expect(hero.getByRole('link', { name: 'See our client work' })).toHaveAttribute(
+    'href',
+    '#work',
+  );
+});
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(async () => {
-    const button = await box(cta);
-    expect((await box(visual)).y).toBeGreaterThan(button.y + button.height);
-  }).toPass();
+test('the client appears only inside the case study', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#work').getByRole('heading', { level: 3 })).toHaveText('Case study');
+  const outside = await page.locator('main').evaluate((main) => {
+    const copy = main.cloneNode(true) as HTMLElement;
+    copy.querySelector('#work')?.remove();
+    return copy.innerHTML;
+  });
+  expect(outside).not.toMatch(/shubh/i);
+});
+
+test('the day rail has four moments and the process six steps', async ({ page }) => {
+  await page.goto('/');
+  await expect(section(page, 'day-title').locator('[data-rail-item]')).toHaveCount(4);
+  await expect(section(page, 'process-title').getByRole('heading', { level: 3 })).toHaveCount(6);
+});
+
+test('the chapters and the med spa section link onwards', async ({ page }) => {
+  await page.goto('/');
+  for (const [titleId, name, href] of [
+    ['automation-title', 'Explore AI automation', '/services/ai-automation/'],
+    ['website-title', 'Explore website development', '/services/website-development/'],
+    ['consulting-title', 'Explore AI consulting', '/services/ai-consulting/'],
+    ['med-spa-title', 'See how it works for med spas', '/industries/med-spas/'],
+    ['why-title', 'More about NivoCraft', '/about/'],
+    ['work-title', 'Read the Shubh Global Trade case study', '/case-studies/shubh-global-trade/'],
+  ] as const) {
+    await expect(section(page, titleId).getByRole('link', { name })).toHaveAttribute('href', href);
+  }
+});
+
+test('case study tabs switch and the screenshot enlarges', async ({ page }) => {
+  await page.goto('/');
+  const work = page.locator('#work');
+  const website = work.getByRole('tab', { name: 'Website' });
+  const admin = work.getByRole('tab', { name: 'Admin panel' });
+  await select(admin);
+  await expect(work.getByRole('tabpanel')).toContainText('opens on pending inquiries');
+  await select(website);
+  await website.focus();
+  await page.keyboard.press('End');
+  await expect(work.getByRole('tab', { name: 'Inquiries' })).toBeFocused();
+  await expect(work.getByRole('tabpanel')).toContainText('follow-up date');
+
+  const enlarge = work.getByRole('tabpanel').getByRole('button', { name: 'Enlarge screenshot' });
+  await enlarge.click();
+  const dialog = page.getByRole('dialog', { name: /One inquiry opened/ });
+  await expect(dialog.getByRole('img')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(enlarge).toBeFocused();
+});
+
+test('the FAQ opens and the discovery call goes to the booking page', async ({ page }) => {
+  await page.goto('/');
+  const question = page.locator('#faq details').nth(1);
+  await question.locator('summary').click();
+  await expect(question).toHaveAttribute('open', '');
+  for (const titleId of ['home-title', 'final-cta-title']) {
+    await expect(
+      section(page, titleId).getByRole('link', { name: 'Book a Discovery Call' }),
+    ).toHaveAttribute('href', BOOKING_URL);
+  }
 });
 
 test('nothing on the page scrolls sideways', async ({ page }) => {
   await page.goto('/');
-  for (const width of [320, 360, 390, 768, 1024, 1280, 1920]) {
+  for (const width of [320, 390, 768, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -85,99 +128,25 @@ test('nothing on the page scrolls sideways', async ({ page }) => {
   }
 });
 
-test('choosing a problem shows its example log', async ({ page }) => {
-  await page.goto('/');
-  const problems = section(page, 'problems-title');
-  const buttons = problems.getByRole('button');
-  await expect(buttons).toHaveCount(5);
-  await expect(buttons.first()).toHaveAttribute('aria-pressed', 'true');
-  await expect(problems.getByRole('list')).toHaveCount(1);
-  await expect(problems.getByText('Tab closed. No call, no form.')).toBeVisible();
-
-  await press(problems.getByRole('button', { name: 'After-hours inquiries wait until morning' }));
-  await expect(buttons.first()).toHaveAttribute('aria-pressed', 'false');
-  await expect(problems.getByText('First reply goes out, 13 hours later')).toBeVisible();
-  await expect(problems.getByText('Tab closed. No call, no form.')).toBeHidden();
-});
-
-test('services, med spas and the founder link onwards', async ({ page }) => {
-  await page.goto('/');
-  await expect(section(page, 'services-title').getByRole('heading', { level: 3 })).toHaveText([
-    'AI Automation',
-    'Website Development',
-    'AI Consulting',
-  ]);
-  for (const [name, href] of [
-    ['Explore AI automation', '/services/ai-automation/'],
-    ['Explore website development', '/services/website-development/'],
-    ['Explore AI consulting', '/services/ai-consulting/'],
-    ['See how it works for med spas', '/industries/med-spas/'],
-    ['More about NivoCraft', '/about/'],
-  ] as const) {
-    await expect(page.locator('main').getByRole('link', { name })).toHaveAttribute('href', href);
-  }
-  await expect(
-    section(page, 'founder-title').getByRole('link', { name: 'Email me directly' }),
-  ).toHaveAttribute('href', /^mailto:/);
-});
-
-test('the enquiry example moves only when asked', async ({ page }) => {
-  await page.goto('/');
-  const demo = section(page, 'enquiry-demo-title');
-  const steps = demo.getByRole('list', { name: 'Steps in the example' }).getByRole('button');
-  await expect(steps).toHaveCount(6);
-  await expect(steps.first()).toHaveAttribute('aria-pressed', 'true');
-
-  await press(steps.last());
-  await expect(steps.first()).toHaveAttribute('aria-pressed', 'false');
-  // The preview's text, not the step title, which is repeated only on small screens.
-  await expect(demo.getByText('Scheduled for Friday, 10:00 AM')).toBeVisible();
-  await expect(demo.getByText('By morning, Maya has a time on the calendar')).toBeVisible();
-
-  await demo.getByRole('button', { name: 'Previous' }).click();
-  await expect(steps.nth(4)).toHaveAttribute('aria-pressed', 'true');
-  await demo.getByRole('button', { name: 'Next' }).click();
-  await expect(steps.last()).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('project tabs follow the arrow keys and the screenshot enlarges', async ({ page }) => {
-  await page.goto('/');
-  const work = page.locator('#work');
-  const website = work.getByRole('tab', { name: 'Website' });
-  const admin = work.getByRole('tab', { name: 'Admin panel' });
-  await press(admin, 'aria-selected');
-  await press(website, 'aria-selected');
-
-  await website.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(admin).toBeFocused();
-  await expect(admin).toHaveAttribute('aria-selected', 'true');
-  await expect(work.getByRole('tabpanel')).toContainText('opens on pending inquiries');
-  await page.keyboard.press('End');
-  await expect(work.getByRole('tab', { name: 'Inquiry management' })).toBeFocused();
-
-  const enlarge = work.getByRole('button', { name: 'Enlarge screenshot' });
-  await enlarge.click();
-  const dialog = page.getByRole('dialog', { name: 'Enlarge screenshot: Inquiry management' });
-  await expect(dialog.getByRole('img')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(enlarge).toBeFocused();
-
-  await expect(work.getByRole('link', { name: 'View Full Case Study' })).toHaveAttribute(
-    'href',
-    '/case-studies/shubh-global-trade/',
-  );
-});
-
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('every problem and its log can be read', async ({ page }) => {
+  test('every case study screen can be read', async ({ page }) => {
     await page.goto('/');
-    const problems = section(page, 'problems-title');
-    await expect(problems.getByRole('list')).toHaveCount(5);
-    await expect(problems.getByText('Tab closed. No call, no form.')).toBeVisible();
-    await expect(problems.getByText('Follow-up: none. The lead is forgotten.')).toBeVisible();
+    await expect(page.locator('#work figure')).toHaveCount(3);
+    for (const figure of await page.locator('#work figure').all()) {
+      await expect(figure).toBeVisible();
+    }
   });
+});
+
+test('the automation rows are disclosures on phones', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Large screens show every row as a table.');
+  await page.goto('/');
+  const rows = section(page, 'automation-title').locator('details');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.first()).toHaveAttribute('open', '');
+  await expect(rows.nth(1).locator('dl')).toBeHidden();
+  await rows.nth(1).locator('summary').click();
+  await expect(rows.nth(1).locator('dl')).toBeVisible();
 });

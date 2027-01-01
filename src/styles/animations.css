@@ -11,7 +11,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(var(--space-4));
+    transform: translateY(var(--space-3));
   }
   to {
     opacity: 1;
@@ -19,11 +19,10 @@
   }
 }
 
-/* Load-time entrance for content already on screen when the page opens (the hero). Same
-   duration, easing and distance as Reveal, which handles everything further down. */
+/* Load-time entrance for content already on screen; Reveal handles everything further down. */
 .enter-rise,
 .enter-fade {
-  animation: rise-in var(--duration-slow) var(--ease-standard) both;
+  animation: rise-in var(--duration-reveal) var(--ease-out) both;
   animation-delay: var(--enter-delay, 0ms);
 }
 
@@ -39,5 +38,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .enter-rise {
+    animation-name: fade-in;
   }
 }

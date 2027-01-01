@@ -1,10 +1,14 @@
 import { Plus } from 'lucide-react';
-import Link from 'next/link';
 import { type ReactNode } from 'react';
 
+import { Ledger } from '@/components/patterns/Ledger';
+import { PageIntro } from '@/components/sections/PageIntro';
 import { SolutionPreview } from '@/components/sections/SolutionPreview';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
+import { Chip } from '@/components/ui/Chip';
+import { Section, type SectionTone } from '@/components/ui/Section';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { TextLink } from '@/components/ui/TextLink';
 import { LumenPreview } from '@/components/visuals/LumenPreview';
 import { ROUTES } from '@/config/routes';
 import { getCaseStudyLayout, getCaseStudyServices } from '@/content/case-studies/layouts';
@@ -17,22 +21,28 @@ import { Figure } from './Figure';
 import { ViewSwitch } from './ViewSwitch';
 
 /** A part of the story: its heading above its content. */
-function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Part({
+  id,
+  title,
+  tone,
+  children,
+}: {
+  id: string;
+  title: string;
+  tone?: SectionTone;
+  children: ReactNode;
+}) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={styles.section}>
-      <div className={styles.container}>
-        <h2 id={`${id}-title`} className={styles.heading}>
-          {title}
-        </h2>
-        {children}
-      </div>
-    </section>
+    <Section id={id} tone={tone} tight labelledBy={`${id}-title`}>
+      <SectionHeading id={`${id}-title`} headline={title} className={styles.heading} />
+      {children}
+    </Section>
   );
 }
 
-/** The main picture: the website and admin panel views, one screenshot or an illustration. */
+/** The main pictures: the website and admin panel views, one screenshot or an illustration. */
 function Lead({ study }: { study: CaseStudy }) {
-  const { views: pictures = [], crops } = getCaseStudyLayout(study);
+  const { views: pictures = [], crops, phoneViews, domain } = getCaseStudyLayout(study);
   const views = pictures.flatMap((view, index) => {
     // The featured picture has no caption of its own, so its description stands in for one.
     const featured = 'image' in study.featured ? study.featured.image : undefined;
@@ -43,7 +53,15 @@ function Lead({ study }: { study: CaseStudy }) {
       ? [
           {
             label: view.label,
-            content: <Figure shot={shot} crop={crops?.[shot.src]} preload={index === 0} />,
+            content: (
+              <Figure
+                shot={shot}
+                crop={crops?.[shot.src]}
+                mobile={phoneViews?.[shot.src]}
+                domain={domain}
+                priority={index === 0}
+              />
+            ),
           },
         ]
       : [];
@@ -51,56 +69,67 @@ function Lead({ study }: { study: CaseStudy }) {
 
   if (views.length > 1) return <ViewSwitch label="Which side to show" views={views} />;
   if ('illustration' in study.featured) return <LumenPreview />;
-  return <Figure shot={{ ...study.featured.image, caption: study.title }} preload />;
+  return <Figure shot={{ ...study.featured.image, caption: study.title }} priority />;
 }
 
 /** Reusable case study template, laid out as an article. Parts without content are left out. */
 export function CaseStudyArticle({ study }: { study: CaseStudy }) {
-  const [name, subtitle] = study.title.split(': ');
+  const [name, subject] = study.title.split(': ');
   const { groups, crops } = getCaseStudyLayout(study);
   const gallery = study.screenshots.filter((shot) => shot.illustrates === undefined);
   const facts = [
     { term: 'Client', value: name ?? study.title },
     { term: 'Industry', value: study.industry },
     { term: 'Services', value: getCaseStudyServices(study) },
-    { term: 'Tools', value: study.tools.join(', ') },
   ];
+  /* Screens are numbered in the order the story shows them. */
+  const screens = groups
+    .flatMap((group) => group.parts)
+    .flatMap((index) => study.screenshots.filter((shot) => shot.illustrates === index))
+    .map(({ src }) => src);
 
   return (
     <article>
-      <header className={styles.hero}>
-        <div className={styles.container}>
-          <Breadcrumbs
-            items={[
-              { name: 'Case Studies', path: ROUTES.caseStudies },
-              { name: name ?? study.title, path: ROUTES.caseStudy(study.slug) },
-            ]}
-          />
-          <p className={styles.label}>{study.label}</p>
-          <h1 className={styles.title}>{subtitle ? `${name}: ${subtitle}` : study.title}</h1>
-          <p className={styles.lead}>{study.summary}</p>
-          <div className={styles.actions}>
-            <Button href={DISCOVERY_CTA.href} arrow>
-              {DISCOVERY_CTA.label}
-            </Button>
-            <a href="#solution" className={styles.jump}>
-              See what we built
-            </a>
+      <PageIntro
+        content={{ headline: study.title, description: study.summary }}
+        title={
+          subject && (
+            <>
+              <span className={styles.client}>{name}:</span> {subject}
+            </>
+          )
+        }
+        eyebrow={study.label}
+        className={styles.intro}
+        breadcrumbs={[
+          { name: 'Case Studies', path: ROUTES.caseStudies },
+          { name: name ?? study.title, path: ROUTES.caseStudy(study.slug) },
+        ]}
+        artifact={
+          <div className={styles.factSheet}>
+            <dl>
+              {facts.map((fact) => (
+                <div key={fact.term}>
+                  <dt className="mono">{fact.term}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>{study.disclosure}</p>
           </div>
-          <div className={styles.picture}>
-            <Lead study={study} />
-          </div>
-          <dl className={styles.facts}>
-            {facts.map((fact) => (
-              <div key={fact.term}>
-                <dt>{fact.term}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className={styles.disclosure}>{study.disclosure}</p>
+        }
+      >
+        <Button href={DISCOVERY_CTA.href} arrow>
+          {DISCOVERY_CTA.label}
+        </Button>
+        <TextLink href="#solution">See what we built</TextLink>
+      </PageIntro>
+
+      <section className={styles.lead} aria-label="Screens from the finished work">
+        <div className="container">
+          <Lead study={study} />
         </div>
-      </header>
+      </section>
 
       <Part id="overview" title="Overview">
         <div className={styles.prose}>
@@ -110,27 +139,47 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
         </div>
       </Part>
 
-      <Part id="challenges" title="What had to be solved">
-        <ul className={styles.problems}>
-          {study.challenges.map((challenge) => {
-            const fix =
-              challenge.solvedBy === undefined ? undefined : study.solution[challenge.solvedBy];
-            return (
-              <li key={challenge.title}>
-                <div>
-                  <h3>{challenge.title}</h3>
-                  <p>{challenge.detail}</p>
-                </div>
-                {fix && (
-                  <p className={styles.fix}>
-                    <span>Solved by</span>
-                    <a href={`#solution-${challenge.solvedBy}`}>{fix.title}</a>
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+      <Part id="challenges" title="What had to be solved" tone="sand">
+        {/* Roles are explicit because phones restack the rows, which can drop table semantics. */}
+        <table className={styles.problems} role="table" aria-labelledby="challenges-title">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col" className="mono">
+                Problem
+              </th>
+              <th role="columnheader" scope="col" className="mono">
+                Why it mattered
+              </th>
+              <th role="columnheader" scope="col" className="mono">
+                Solved by
+              </th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {study.challenges.map((challenge) => {
+              const fix =
+                challenge.solvedBy === undefined ? undefined : study.solution[challenge.solvedBy];
+              return (
+                <tr role="row" key={challenge.title}>
+                  <th role="rowheader" scope="row">
+                    {challenge.title}
+                  </th>
+                  <td role="cell">{challenge.detail}</td>
+                  <td role="cell">
+                    {fix && (
+                      <>
+                        <span className={`mono ${styles.cellLabel}`} aria-hidden="true">
+                          Solved by
+                        </span>
+                        <a href={`#solution-${challenge.solvedBy}`}>{fix.title}</a>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </Part>
 
       <Part id="solution" title="What we built">
@@ -150,9 +199,21 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
                         <PartHeading className={styles.partTitle}>{part.title}</PartHeading>
                         <p>{part.description}</p>
                       </div>
-                      {shots.map((shot) => (
-                        <Figure key={shot.src} shot={shot} crop={crops?.[shot.src]} />
-                      ))}
+                      {shots.map((shot) => {
+                        const screen = screens.indexOf(shot.src) + 1;
+                        return (
+                          <div key={shot.src} className={styles.screen}>
+                            <p className={`mono ${styles.screenNumber}`}>
+                              Screen {String(screen).padStart(2, '0')}
+                            </p>
+                            <Figure
+                              shot={shot}
+                              crop={crops?.[shot.src]}
+                              sizes="(min-width: 1024px) 896px, 92vw"
+                            />
+                          </div>
+                        );
+                      })}
                     </div>
                   );
                 })}
@@ -188,15 +249,16 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
         </Part>
       )}
 
-      <Part id="implementation" title="How it was done">
-        <ol className={styles.steps}>
-          {study.implementation.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
+      <Part id="implementation" title="How it was done" tone="night">
+        <div className={styles.steps}>
+          <Ledger
+            titleAs="h3"
+            rows={study.implementation.map((step) => ({
+              title: step.title,
+              detail: <p>{step.description}</p>,
+            }))}
+          />
+        </div>
         {/* Phones get the same steps closed, to keep the page short. CSS shows one list. */}
         <div className={styles.stepsCompact}>
           {study.implementation.map((step) => (
@@ -209,19 +271,29 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             </details>
           ))}
         </div>
+        <div className={styles.stack}>
+          <p className={`mono ${styles.stackLabel}`} id="stack-label">
+            Built with
+          </p>
+          <ul aria-labelledby="stack-label">
+            {study.tools.map((tool) => (
+              <li key={tool}>
+                <Chip>{tool}</Chip>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Part>
 
       {study.outcomes.length > 0 && (
         <Part id="outcomes" title="Measured results">
           {study.outcomesNote && <p className={styles.prose}>{study.outcomesNote}</p>}
-          <dl className={styles.facts}>
-            {study.outcomes.map((outcome) => (
-              <div key={outcome.label}>
-                <dt>{outcome.label}</dt>
-                <dd>{outcome.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <Ledger
+            rows={study.outcomes.map((outcome) => ({
+              meta: outcome.label,
+              title: outcome.value,
+            }))}
+          />
         </Part>
       )}
 
@@ -230,7 +302,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
           {study.relatedServices.flatMap(({ service, offeringIds }) =>
             getOfferings(service, offeringIds).map((offering) => (
               <li key={offering.id}>
-                <Link href={ROUTES.service(service, offering.id)}>{offering.name}</Link>
+                <TextLink href={ROUTES.service(service, offering.id)}>{offering.name}</TextLink>
               </li>
             )),
           )}

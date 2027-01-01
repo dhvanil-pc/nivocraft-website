@@ -1,33 +1,31 @@
 .tabs {
   display: flex;
-  gap: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-block-end: var(--space-5);
-  border-block-end: var(--border-width) solid var(--color-rule);
 }
 
 .tab {
-  min-block-size: 44px;
-  padding: var(--space-2) 0;
-  border: 0;
-  border-block-end: 2px solid transparent;
-  background: none;
-  color: var(--color-text-secondary);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-5);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--fg);
+  font-weight: var(--weight-semibold);
+}
+
+.tab:hover {
+  border-color: var(--fg);
 }
 
 .tab[aria-selected='true'] {
-  border-block-end-color: var(--color-accent);
-  color: var(--color-text);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-surface);
 }
 
-.tab:focus-visible {
-  outline: 3px solid var(--color-focus-ring);
-  outline-offset: 2px;
-}
-
-.panel + .panel:not([hidden]) {
-  margin-block-start: var(--space-8);
+/* Stacked before the tabs can respond. */
+.panel + .panel {
+  margin-block-start: var(--space-10);
 }

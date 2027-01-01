@@ -1,9 +1,9 @@
 /* Base typography. Element defaults only; components style variants in CSS Modules. */
 body {
   font-family: var(--font-sans);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-normal);
-  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -12,32 +12,31 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
+  color: var(--fg);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.06;
-  letter-spacing: var(--letter-spacing-display);
+  font-size: var(--text-display);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
 }
+
 h2 {
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-size: var(--text-h2);
+  line-height: 1.08;
 }
+
 h3 {
-  font-size: var(--font-size-xl);
-  line-height: var(--line-height-snug);
+  font-size: var(--text-h3);
+  line-height: 1.2;
 }
+
 h4 {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-snug);
+  font-size: 1.125rem;
+  line-height: 1.3;
 }
 
 p {
@@ -45,15 +44,15 @@ p {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--fg-accent);
   text-underline-offset: 0.2em;
-  transition: var(--transition-colors);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 a:hover {
-  color: var(--color-accent-strong);
+  color: var(--fg-mark);
 }
 
 strong {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--weight-semibold);
 }

@@ -15,6 +15,7 @@ export const SERVICES_PAGE: ServicesIndexContent = {
   },
   catalog: {
     label: 'Our services',
+    chooseHeadline: 'Which to start with',
     rows: [
       {
         slug: 'ai-automation',

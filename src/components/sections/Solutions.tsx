@@ -276,18 +276,17 @@ export function Solutions({ content }: SolutionsProps) {
   return (
     <section
       id="solutions"
-      className={cx(styles.section, pinned && styles.sectionPinned)}
+      className={cx('on-night', styles.section, pinned && styles.sectionPinned)}
       aria-labelledby="solutions-title"
     >
       <div ref={trackRef} className={cx(pinned && styles.pinned)}>
         <div ref={frameRef} className={styles.pinFrame}>
-          <div className={styles.container}>
+          <div className="container">
             <div ref={layoutRef} className={styles.layout}>
               <SectionHeading
                 id="solutions-title"
-                tone="dark"
                 headline={content.headline}
-                description={content.subtitle}
+                lead={content.subtitle}
                 className={styles.heading}
               />
 

@@ -1,0 +1,84 @@
+.screenshot {
+  min-inline-size: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--crop-ratio);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-window);
+}
+
+.image {
+  position: absolute;
+  inset-block-start: var(--crop-y);
+  inset-inline-start: var(--crop-x);
+  inline-size: var(--crop-size);
+  max-inline-size: none;
+  block-size: auto;
+}
+
+@media (max-width: 639px) {
+  .frame {
+    aspect-ratio: var(--phone-ratio);
+  }
+
+  .image {
+    inset-block-start: var(--phone-y);
+    inset-inline-start: var(--phone-x);
+    inline-size: var(--phone-size);
+  }
+}
+
+.enlarge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.enlarge:hover {
+  text-decoration: underline;
+}
+
+.dialog {
+  inline-size: min(80rem, 95vw);
+  max-inline-size: none;
+  max-block-size: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.dialog::backdrop {
+  background: rgb(22 24 47 / 0.7);
+}
+
+.dialogBody {
+  padding: var(--space-4);
+}
+
+.dialogBody img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.closeRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* The dialog is always white, even when its button sits on the night band. */
+.closeRow .enlarge {
+  color: var(--color-ink);
+}

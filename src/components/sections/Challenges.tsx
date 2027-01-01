@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Reveal } from '@/components/ui/Reveal';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Section } from '@/components/ui/Section';
 import { type ChallengesContent } from '@/types/sections';
 
 import { ChallengeList } from './ChallengeList';
@@ -15,40 +15,36 @@ export interface ChallengesProps {
 /** Six operational gaps that cost bookings, with an example of an unanswered inquiry. */
 export function Challenges({ content }: ChallengesProps) {
   return (
-    <section id="challenges" className={styles.section} aria-labelledby="challenges-title">
-      <div className={styles.container}>
-        <Reveal>
-          <SectionHeading
-            id="challenges-title"
-            eyebrow={content.eyebrow}
-            headline={content.headline}
-            description={content.subtitle}
-          />
-        </Reveal>
+    <Section
+      id="challenges"
+      intro={{
+        eyebrow: content.eyebrow,
+        headline: content.headline,
+        description: content.subtitle,
+      }}
+    >
+      <div className={styles.grid}>
+        <figure className={styles.shot}>
+          <Reveal variant="fade">
+            <Image
+              src={content.image.src}
+              alt={content.image.alt}
+              width={content.image.width}
+              height={content.image.height}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className={styles.image}
+              style={content.image.focus ? { objectPosition: content.image.focus } : undefined}
+            />
+          </Reveal>
+          <Reveal variant="rise" delay={150} className={styles.noteWrap}>
+            <ChallengeNote content={content.note} />
+          </Reveal>
+        </figure>
 
-        <div className={styles.grid}>
-          <figure className={styles.shot}>
-            <Reveal variant="fade">
-              <Image
-                src={content.image.src}
-                alt={content.image.alt}
-                width={content.image.width}
-                height={content.image.height}
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className={styles.image}
-                style={content.image.focus ? { objectPosition: content.image.focus } : undefined}
-              />
-            </Reveal>
-            <Reveal variant="rise" delay={150} className={styles.noteWrap}>
-              <ChallengeNote content={content.note} />
-            </Reveal>
-          </figure>
-
-          <div className={styles.challenges}>
-            <ChallengeList items={content.items} toggle={content.toggle} />
-          </div>
+        <div className={styles.challenges}>
+          <ChallengeList items={content.items} toggle={content.toggle} />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

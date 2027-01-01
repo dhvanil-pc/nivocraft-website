@@ -1,0 +1,39 @@
+.pair {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+}
+
+/* The bottom padding is the room the phone hangs below the browser window. */
+.withPhone {
+  padding-block-end: 12%;
+}
+
+.withPhone .browser {
+  margin-inline-end: 6%;
+}
+
+.screen {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.phone {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 28%;
+  overflow: hidden;
+  border: var(--space-1) solid var(--color-ink);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-window);
+}
+
+.caption {
+  margin-block-start: var(--space-3);
+  color: var(--fg-3);
+}

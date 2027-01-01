@@ -13,7 +13,7 @@ import { MidCta } from '@/components/sections/MidCta';
 import { Security } from '@/components/sections/Security';
 import { Solutions } from '@/components/sections/Solutions';
 import { WebsiteFeature } from '@/components/sections/WebsiteFeature';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+import { Breadcrumbs } from '@/components/sections/Breadcrumbs';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { ROUTES } from '@/config/routes';
 import { PRIMARY_CTA } from '@/content/cta';

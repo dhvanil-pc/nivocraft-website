@@ -1,9 +1,0 @@
-.note {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding: var(--section-padding-tight) var(--container-padding-inline) 0;
-}
-
-.note p {
-  font-size: var(--font-size-lead);
-}

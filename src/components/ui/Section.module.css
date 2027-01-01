@@ -1,67 +1,41 @@
 .section {
-  padding-block: var(--section-padding-block);
+  padding-block: var(--section-block);
 }
 
-.white {
-  background: var(--color-bg);
+.tight {
+  padding-block: var(--section-block-tight);
 }
 
-.tint {
-  background: var(--color-bg-subtle);
+.canvas {
+  background: var(--color-canvas);
 }
 
-.mint {
-  background: var(--color-surface-tint);
+.sand {
+  background: var(--color-sand);
+  /* Sand chips would vanish on sand. */
+  --chip: var(--color-surface);
 }
 
-.navy {
-  background: var(--glow-section-bottom), var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+.night {
+  background: var(--color-night);
 }
 
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
+.intro {
+  margin-block-end: var(--space-12);
 }
 
-.head {
-  position: relative;
-}
-
-.content {
-  min-inline-size: 0;
-}
-
-.split .splitHeading {
-  margin-block-end: 0;
-}
-
-.split {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.aside {
-  margin-block-start: var(--space-5);
-}
-
-/* Editorial variant: a hairline and wide headline above full-width content (no side column). */
-.split .head {
-  padding-block-start: var(--space-6);
-  border-block-start: var(--border-width) solid var(--color-border-strong);
-}
-
-.navy .split .head {
-  border-color: var(--color-border-dark);
-}
-
-@media (min-width: 1024px) {
-  .split {
-    gap: var(--space-10);
+@media (max-width: 639px) {
+  .section {
+    padding-block: var(--space-12);
   }
 
-  .split .head > div {
-    max-inline-size: 56rem;
+  .tight {
+    padding-block: var(--space-8);
   }
+}
+
+/* Same-tone neighbours read as one surface, so only the first one's padding separates them. */
+:where(.canvas) + .canvas,
+:where(.sand) + .sand {
+  padding-block-start: var(--space-4);
 }

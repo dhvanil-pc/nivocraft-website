@@ -1,0 +1,50 @@
+.calendar {
+  font-size: var(--text-small);
+}
+
+.day {
+  margin-block-end: var(--space-3);
+  color: var(--fg-3);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  padding: var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-input);
+  color: var(--fg);
+  text-align: center;
+}
+
+.open {
+  background: var(--panel);
+}
+
+.taken {
+  border-color: var(--rule);
+  color: var(--fg-3);
+  text-decoration: line-through;
+}
+
+.selected {
+  border-color: var(--color-ember);
+  background: var(--color-ember-soft);
+  color: var(--color-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  color: var(--color-signal);
+  font-weight: var(--weight-semibold);
+}

@@ -3,78 +3,48 @@ import { expect, test } from '@playwright/test';
 import { BOOKING_URL } from './routes';
 
 /**
- * The header, footer and menus that every page shares, tested on the Med Spas page, which has its
- * own booking label. See navigation.spec.ts for the other pages.
+ * The header, footer and mobile menu that every page shares, tested on the Med Spas page, which has
+ * its own booking label. See navigation.spec.ts for the other pages.
  */
 const MED_SPAS = '/industries/med-spas/';
+const CTA = 'Book a Free Strategy Call';
 
-test.describe('desktop menus', () => {
+test.describe('desktop header', () => {
   test.skip(({ isMobile }) => isMobile, 'Large screens only.');
 
-  test('Services opens with the keyboard, closes on Escape and returns focus', async ({ page }) => {
+  test('the keyboard moves through the links to the booking button', async ({ page }) => {
     await page.goto(MED_SPAS);
-    const button = page.getByRole('button', { name: 'Services' });
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await button.focus();
-    await page.keyboard.press('Enter');
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-
-    const menu = page.locator('#menu-services');
-    await expect(menu.getByRole('link')).toHaveCount(22);
+    const header = page.locator('header');
+    await header.getByRole('link', { name: 'NivoCraft home' }).focus();
+    for (const name of [
+      'AI Automation',
+      'Websites',
+      'AI Consulting',
+      'Med Spas',
+      'Work',
+      'About',
+    ]) {
+      await page.keyboard.press('Tab');
+      await expect(header.getByRole('link', { name, exact: true })).toBeFocused();
+    }
     await page.keyboard.press('Tab');
-    await expect(menu.getByRole('link', { name: 'AI & Automation' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(button).toBeFocused();
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(menu).toBeHidden();
-  });
-
-  test('closed menus are skipped by the keyboard, and leaving a menu closes it', async ({
-    page,
-  }) => {
-    await page.goto(MED_SPAS);
-    await page.getByRole('button', { name: 'Services' }).focus();
-    await page.keyboard.press('Tab');
-    const nav = page.getByRole('navigation', { name: 'Main' });
-    await expect(nav.getByRole('link', { name: 'Med Spas', exact: true })).toBeFocused();
-    await page.getByRole('button', { name: 'Services' }).focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#menu-services')).toBeVisible();
-    await page.locator('#menu-services').getByRole('link').last().focus();
-    await page.keyboard.press('Tab');
-    await expect(nav.getByRole('link', { name: 'Med Spas', exact: true })).toBeFocused();
-    await expect(page.locator('#menu-services')).toBeHidden();
-  });
-
-  test('a mouse opens a menu by pointing, and a click elsewhere closes it', async ({ page }) => {
-    await page.goto(MED_SPAS);
-    await page.getByRole('button', { name: 'Services' }).hover();
-    await expect(page.locator('#menu-services')).toBeVisible();
-    await page.getByRole('button', { name: 'Services' }).click();
-    await expect(page.locator('#menu-services')).toBeVisible();
-    await page.mouse.click(5, 700);
-    await expect(page.locator('#menu-services')).toBeHidden();
-  });
-
-  test('a service link opens its section below the header', async ({ page }) => {
-    await page.goto(MED_SPAS);
-    await page.getByRole('button', { name: 'Services' }).click();
-    await page.locator('#menu-services').getByRole('link', { name: 'CRM Automation' }).click();
-    await expect(page).toHaveURL(/\/services\/ai-automation\/#crm-automation$/);
-    await expect(page.locator('#menu-services')).toBeHidden();
-    const heading = page.locator('#crm-automation').getByRole('heading').first();
-    await expect(heading).toBeInViewport();
-    await expect.poll(async () => (await heading.boundingBox())!.y).toBeGreaterThan(60);
+    await expect(header.getByRole('link', { name: CTA })).toBeFocused();
+    await expect(header.getByRole('link', { name: CTA })).toHaveAttribute('href', BOOKING_URL);
   });
 
   test('the current area is marked', async ({ page }) => {
     await page.goto(MED_SPAS);
-    const link = page
-      .getByRole('navigation', { name: 'Main' })
-      .getByRole('link', { name: 'Med Spas', exact: true });
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    const link = nav.getByRole('link', { name: 'Med Spas', exact: true });
     await expect(link).toHaveAttribute('data-active', 'true');
     await expect(link).toHaveAttribute('aria-current', 'page');
-    await expect(page.getByRole('button', { name: 'Services' })).not.toHaveAttribute('data-active');
+    await expect(nav.locator('[data-active]')).toHaveCount(1);
+  });
+
+  test('the header stays in view while scrolling', async ({ page }) => {
+    await page.goto(MED_SPAS);
+    await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+    await expect(page.locator('header')).toBeInViewport();
   });
 });
 
@@ -85,11 +55,9 @@ test.describe('mobile menu', () => {
     await page.goto(MED_SPAS);
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.locator('#site-menu');
-    await expect(menu.getByRole('link', { name: 'About Us' })).toBeVisible();
-    await expect(menu.getByRole('link', { name: 'Book a Free Strategy Call' })).toHaveAttribute(
-      'href',
-      BOOKING_URL,
-    );
+    await expect(menu.getByRole('link', { name: 'About', exact: true })).toBeVisible();
+    await expect(menu.getByRole('link', { name: CTA })).toHaveAttribute('href', BOOKING_URL);
+    await expect(menu.getByRole('link', { name: CTA })).toBeInViewport();
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
@@ -98,7 +66,7 @@ test.describe('mobile menu', () => {
   test('focus starts in the menu and cannot reach the page behind it', async ({ page }) => {
     await page.goto(MED_SPAS);
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await expect(page.locator('#site-menu summary').first()).toBeFocused();
+    await expect(page.locator('#site-menu a').first()).toBeFocused();
     await expect(page.locator('main')).toHaveJSProperty('inert', true);
     await page.keyboard.press('Escape');
     await expect(page.locator('main')).toHaveJSProperty('inert', false);
@@ -114,42 +82,39 @@ test.describe('mobile menu', () => {
     expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 
-  test('accordions open one at a time and lead to a service', async ({ page }) => {
+  test('a menu link opens its page and closes the menu', async ({ page }) => {
     await page.goto(MED_SPAS);
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.locator('#site-menu');
-    await expect(menu.getByRole('link', { name: 'Med Spas', exact: true })).toBeVisible();
-    await menu.locator('summary').filter({ hasText: 'Services' }).click();
-
-    await menu.getByRole('link', { name: 'Website Audit' }).click();
-    await expect(page).toHaveURL(/\/services\/website-development\/#website-audit$/);
+    await menu.getByRole('link', { name: 'Websites', exact: true }).click();
+    await expect(page).toHaveURL(/\/services\/website-development\/$/);
     await expect(menu).toHaveCount(0);
-    await expect(page.locator('#website-audit').getByRole('heading').first()).toBeInViewport();
   });
 
   test('menu targets are at least 44px tall', async ({ page }) => {
     await page.goto(MED_SPAS);
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await page.locator('#site-menu summary').first().click();
-    for (const target of await page.locator('#site-menu a:visible, #site-menu summary').all()) {
+    for (const target of await page.locator('#site-menu a').all()) {
       expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
   });
 });
 
-test('the original footer lists every service, including AI Consulting', async ({ page }) => {
+test('the footer lists every service and page', async ({ page }) => {
   await page.goto(MED_SPAS);
   const footer = page.locator('footer');
   for (const [name, href] of [
-    ['AI & Automation', '/services/ai-automation/'],
-    ['Website Development', '/services/website-development/'],
+    ['AI Automation', '/services/ai-automation/'],
+    ['Websites', '/services/website-development/'],
     ['AI Consulting', '/services/ai-consulting/'],
-    ['All Services', '/services/'],
+    ['All services', '/services/'],
     ['Med Spas', '/industries/med-spas/'],
-    ['About Us', '/about/'],
-    ['Case Studies', '/case-studies/'],
-    ['Contact Us', '/contact/'],
-    ['Book a Free Strategy Call', BOOKING_URL],
+    ['Work', '/case-studies/'],
+    ['About', '/about/'],
+    ['Contact', '/contact/'],
+    ['Cookie Policy', '/cookie-policy/'],
+    ['hello@nivocraft.com', 'mailto:hello@nivocraft.com'],
+    [CTA, BOOKING_URL],
   ] as const) {
     await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
   }

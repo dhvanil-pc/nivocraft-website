@@ -1,19 +1,11 @@
 .section {
-  /* The frame adds its own block padding, so the total stays 88px. */
-  padding-block: calc(88px - var(--space-6));
-  background: var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+  padding-block: var(--section-block-tight);
+  background: var(--color-night);
 }
 
-/* The pinned frame carries the glow instead, so it stays in view for the whole scroll. */
+/* The pinned frame carries the block padding while the section is pinned. */
 .sectionPinned {
   padding-block: 0;
-}
-
-.container {
-  max-inline-size: var(--container-xl);
-  margin-inline: auto;
-  padding-inline: var(--container-padding-inline);
 }
 
 .heading {
@@ -24,7 +16,7 @@
 /* One sticky container holds the heading, the options and the preview. When it fits the window
    it is exactly the window below the navbar, so there is no blank space under the content. */
 .pinFrame {
-  inset-block-start: var(--nav-height-desktop);
+  inset-block-start: var(--header-height);
   padding-block: var(--space-6);
 }
 
@@ -32,7 +24,7 @@
   position: sticky;
   display: grid;
   align-content: center;
-  block-size: calc(100svh - var(--nav-height-desktop));
+  block-size: calc(100svh - var(--header-height));
 }
 
 .layout {
@@ -49,7 +41,7 @@
   grid-area: tabs;
   display: flex;
   flex-direction: column;
-  border-block-end: var(--border-width) solid var(--color-line-dark);
+  border-block-end: 1px solid var(--rule);
 }
 
 .tab {
@@ -57,37 +49,29 @@
   inline-size: 100%;
   padding: var(--space-4);
   border: 0;
-  border-block-start: var(--border-width) solid var(--color-line-dark);
-  border-inline-start: 2px solid transparent;
+  border-block-start: 1px solid var(--rule);
+  border-inline-start: 2px solid var(--rule);
   background: none;
-  color: var(--color-text-inverse-dim);
+  color: var(--fg-2);
   text-align: start;
   cursor: pointer;
-  transition: var(--transition-colors);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .tab:not(.tabSelected):hover {
-  color: var(--color-text-inverse);
-  background: color-mix(in srgb, var(--color-mint) 5%, transparent);
-}
-
-.tab:focus-visible,
-.control:focus-visible,
-.solvesLink:focus-visible {
-  outline: 2px solid var(--color-mint);
-  outline-offset: 2px;
+  color: var(--fg);
+  background: var(--panel);
 }
 
 .tabSelected {
-  color: var(--color-text-inverse);
-  border-inline-start-color: var(--color-mint);
+  color: var(--fg);
+  border-inline-start-color: var(--fg-mark);
 }
 
 .tabTitle {
   display: block;
-  font-family: var(--font-heading);
   font-size: 1.1875rem;
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
@@ -104,9 +88,9 @@
   visibility: hidden;
   opacity: 0;
   transition:
-    grid-template-rows 450ms var(--ease-standard),
-    opacity 200ms var(--ease-standard),
-    visibility 0s 450ms;
+    grid-template-rows 300ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    visibility 0s 300ms;
 }
 
 .tabSelected .tabDescription {
@@ -114,17 +98,17 @@
   visibility: visible;
   opacity: 1;
   transition:
-    grid-template-rows 450ms var(--ease-standard),
-    opacity 350ms 100ms var(--ease-standard),
+    grid-template-rows 300ms var(--ease-out),
+    opacity 350ms 100ms var(--ease-out),
     visibility 0s;
 }
 
 .tabDescriptionText {
   overflow: hidden;
   min-block-size: 0;
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.5;
-  color: var(--color-text-inverse-secondary);
+  color: var(--fg-2);
   text-wrap: pretty;
 }
 
@@ -152,16 +136,14 @@
   inline-size: 2.75rem;
   block-size: 2.75rem;
   padding: 0;
-  border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--color-text-inverse);
-  cursor: pointer;
-  transition: var(--transition-colors);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-night);
+  color: var(--fg);
 }
 
 .control:hover {
-  border-color: var(--color-mint);
+  border-color: var(--fg-mark);
 }
 
 .panels {
@@ -176,7 +158,7 @@
   grid-template-rows: subgrid;
   min-inline-size: 0;
   visibility: hidden;
-  transition: visibility 0s 450ms;
+  transition: visibility 0s 300ms;
 }
 
 /* Each card is as tall as its content; the cell keeps the tallest height, so nothing shifts. */
@@ -188,7 +170,7 @@
 /* Fades only once the new card covers it, for the part of a taller card left showing. */
 .panel:not(.panelSelected) > :last-child {
   opacity: 0;
-  transition: opacity 200ms 250ms var(--ease-standard);
+  transition: opacity 200ms 250ms var(--ease-out);
 }
 
 /* The new preview fades in over the old one, which stays solid beneath it, so nothing flashes. */
@@ -196,12 +178,12 @@
   z-index: 1;
   visibility: visible;
   transition: none;
-  animation: reveal 450ms var(--ease-standard);
+  animation: reveal 300ms var(--ease-out);
 }
 
 .panel:not(.panelSelected) > :not(:last-child) {
   opacity: 0;
-  transition: opacity 150ms var(--ease-standard);
+  transition: opacity 150ms var(--ease-out);
 }
 
 @keyframes reveal {
@@ -217,8 +199,7 @@
   margin: 0;
   padding-inline-end: 3.75rem;
   line-height: 1.5;
-  color: var(--color-text-inverse);
-  text-wrap: pretty;
+  color: var(--fg);
 }
 
 .solves {
@@ -229,18 +210,13 @@
   min-block-size: 2.75rem;
   margin-block-end: var(--space-4);
   padding-inline-end: 3.75rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-text-inverse-soft);
-}
-
-/* Matches the links' padding so the label shares their baseline. */
-.solves > span {
-  padding-block: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--fg-3);
 }
 
 .solvesList {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin: 0;
@@ -249,18 +225,11 @@
 }
 
 .solvesLink {
-  display: inline-block;
-  padding-block: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
   padding-inline-end: var(--space-2);
-  color: var(--color-mint);
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.solvesLink:hover {
-  color: var(--color-mint-hover);
+  color: var(--fg-accent);
 }
 
 /* The list sits above the preview here, so a one-line description must not move it. */
@@ -276,7 +245,7 @@
     grid-template-areas:
       'heading heading'
       'tabs stage';
-    column-gap: 72px;
+    column-gap: var(--space-16);
   }
 
   /* Pinned, the heading moves into the left column so heading, options and preview all fit in
@@ -291,19 +260,13 @@
   .pinned .heading h2 {
     font-size: clamp(1.75rem, 0.9rem + 1.5vw, 2.375rem);
   }
-}
 
-@media (max-width: 1023px) {
-  .section {
-    padding-block: calc(var(--section-padding-block) - var(--space-8));
+  .pinned .heading p {
+    font-size: var(--text-body);
   }
 }
 
 @media (max-width: 767px) {
-  .section {
-    padding-block: calc(56px - var(--space-6));
-  }
-
   .layout {
     gap: var(--space-5);
   }
@@ -312,12 +275,12 @@
   .tabs {
     flex-direction: row;
     gap: var(--space-2);
-    margin-inline: calc(var(--container-padding-inline) * -1);
-    padding: 2px var(--container-padding-inline);
+    margin-inline: calc(var(--container-pad) * -1);
+    padding: 2px var(--container-pad);
     border: 0;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--container-padding-inline);
+    scroll-padding-inline: var(--container-pad);
     scrollbar-width: none;
     mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
   }
@@ -333,13 +296,13 @@
     min-block-size: 2.75rem;
     padding: var(--space-2) var(--space-3);
     border: 0;
-    border-block-end: 2px solid var(--color-border-dark);
+    border-block-end: 2px solid var(--rule-strong);
     white-space: nowrap;
     scroll-snap-align: start;
   }
 
   .tabSelected {
-    border-block-end-color: var(--color-mint);
+    border-block-end-color: var(--fg-mark);
   }
 
   .tabDescription {
@@ -347,9 +310,7 @@
   }
 
   .tabTitle {
-    font-family: var(--font-sans);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-small);
     letter-spacing: 0;
   }
 
@@ -359,17 +320,13 @@
     margin-block-end: var(--space-5);
     padding-block: var(--space-4);
     padding-inline-end: calc(2.75rem + var(--space-5));
-    border-block-end: var(--border-width) solid var(--color-line-dark);
-    font-size: var(--font-size-body);
-    line-height: 1.5;
-    color: var(--color-text-inverse);
+    border-block-end: 1px solid var(--rule);
   }
 
   /* The pause button sits inside the panel's top corner. */
   .control {
     inset-block-start: var(--space-3);
     inset-inline-end: var(--space-3);
-    background: var(--color-bg-inverse);
   }
 
   /* The description already says what each automation fixes, so phones skip the chips. */

@@ -1,0 +1,99 @@
+.rail {
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  padding-inline-start: var(--space-8);
+  padding-block-end: var(--space-10);
+}
+
+.item:last-child {
+  padding-block-end: 0;
+}
+
+/* The 2px rail segment from this dot to the next. */
+.item::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.35rem -0.35rem;
+  inset-inline-start: 4px;
+  inline-size: 2px;
+  background: var(--rule-strong);
+}
+
+.item:last-child::before {
+  display: none;
+}
+
+.item[data-active]::before {
+  background: var(--fg-mark);
+}
+
+.dot {
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: 0;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.item[data-active] .dot {
+  background: var(--fg-mark);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.stamp {
+  margin-block-end: var(--space-3);
+  color: var(--fg-3);
+}
+
+.title {
+  max-inline-size: 24ch;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: var(--width-reading);
+  margin-block-start: var(--space-3);
+  color: var(--fg-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+}
+
+.artifact {
+  min-inline-size: 0;
+}
+
+@media (min-width: 1024px) {
+  .item {
+    padding-inline-start: var(--space-12);
+    padding-block-end: var(--space-16);
+  }
+
+  /* An artifact narrower than its column ends on the grid edge. */
+  .artifact > * {
+    margin-inline-start: auto;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-16);
+  }
+}

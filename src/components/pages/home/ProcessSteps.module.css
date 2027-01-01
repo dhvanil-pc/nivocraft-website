@@ -1,0 +1,112 @@
+.heading {
+  margin-block-end: var(--space-12);
+}
+
+.steps {
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-8);
+  padding-block-end: var(--space-6);
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.35rem -0.35rem;
+  inset-inline-start: 4px;
+  inline-size: 2px;
+  background: var(--rule-strong);
+}
+
+.step::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: 0;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+}
+
+.step:last-child {
+  padding-block-end: 0;
+}
+
+.step:last-child::before {
+  display: none;
+}
+
+.number {
+  color: var(--fg-3);
+}
+
+.title {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.description {
+  color: var(--fg-2);
+  font-size: var(--text-small);
+}
+
+.receive {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.receiveLabel {
+  display: block;
+  color: var(--fg-3);
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-10) 0;
+  }
+
+  .step {
+    padding: var(--space-8) var(--space-6) 0 0;
+  }
+
+  /* The rail turns on its side: a line along the top with a dot at each step. */
+  .step::before,
+  .step:last-child::before {
+    display: block;
+    inset-block: 4px auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: 2px;
+  }
+
+  .step::after {
+    inset-block-start: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .step {
+    padding-inline-end: var(--space-4);
+  }
+}
+
+@media (max-width: 639px) {
+  .receiveLabel {
+    display: inline;
+    margin-inline-end: var(--space-2);
+  }
+}

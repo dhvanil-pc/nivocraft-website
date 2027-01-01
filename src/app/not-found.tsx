@@ -10,20 +10,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
+const LINKS = [
+  { label: 'Home', href: ROUTES.home },
+  { label: 'Services', href: ROUTES.services },
+  { label: 'Case studies', href: ROUTES.caseStudies },
+  { label: 'Contact Us', href: ROUTES.contact },
+];
+
 export default function NotFound() {
   return (
-    <PageFrame endsOn="light">
-      <MessagePage title="We couldn’t find that page">
+    <PageFrame>
+      <MessagePage eyebrow="Error 404" title="We couldn’t find that page">
+        <p>The address may be wrong, or the page may have moved. These are good places to go.</p>
         <ul>
-          <li>
-            <TextLink href={ROUTES.home}>Home</TextLink>
-          </li>
-          <li>
-            <TextLink href={ROUTES.services}>Services</TextLink>
-          </li>
-          <li>
-            <TextLink href={ROUTES.contact}>Contact Us</TextLink>
-          </li>
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <TextLink href={link.href}>{link.label}</TextLink>
+            </li>
+          ))}
         </ul>
       </MessagePage>
     </PageFrame>

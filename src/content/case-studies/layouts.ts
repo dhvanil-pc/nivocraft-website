@@ -17,12 +17,22 @@ const LAYOUTS: Record<string, CaseStudyLayout> = {
       { title: 'Inquiries', parts: [2] },
       { title: 'Admin panel', parts: [3, 4, 5] },
     ],
+    domain: 'shubhglobaltrade.com',
+    phoneViews: {
+      [`${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp`]: {
+        src: `${SHUBH_IMAGES}/website-home-mobile.webp`,
+        alt: 'Shubh Global Trade home page on a phone, with Request a quote and Call us buttons',
+        width: 780,
+        height: 1180,
+      },
+    },
     views: [
       { label: 'Website', src: `${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp` },
       { label: 'Admin panel', src: `${SHUBH_IMAGES}/admin-dashboard-enquiries.webp` },
     ],
-    // Each region is complete on its own: no cut buttons, columns or lines of text. The editor
-    // shows its live preview card and the search settings one result, so both stay readable.
+    // Each region keeps its buttons and lines of text whole. The editor shows the name and AI
+    // writing fields (only the empty end of the input box is cut), and the search settings two page
+    // titles in full.
     crops: {
       [`${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp`]: crop(60, 170, 560, 520),
       [`${SHUBH_IMAGES}/website-commercial-ro-product-page.webp`]: {
@@ -32,8 +42,8 @@ const LAYOUTS: Record<string, CaseStudyLayout> = {
       [`${SHUBH_IMAGES}/website-quote-request-form.webp`]: crop(60, 230, 730, 670),
       [`${SHUBH_IMAGES}/admin-dashboard-enquiries.webp`]: crop(276, 242, 414, 364),
       [`${SHUBH_IMAGES}/admin-enquiry-inbox.webp`]: crop(270, 10, 500, 390),
-      [`${SHUBH_IMAGES}/admin-product-editor-live-preview.webp`]: crop(1043, 598, 354, 234),
-      [`${SHUBH_IMAGES}/admin-seo-settings.webp`]: crop(514, 392, 466, 55),
+      [`${SHUBH_IMAGES}/admin-product-editor-live-preview.webp`]: crop(285, 190, 535, 210),
+      [`${SHUBH_IMAGES}/admin-seo-settings.webp`]: crop(515, 170, 525, 218),
     },
   },
 };

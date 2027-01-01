@@ -1,5 +1,5 @@
-import { type HeadlineSegment } from '@/types/sections';
 import { cx } from '@/lib/utils/cx';
+import { type HeadlineSegment } from '@/types/sections';
 
 import { Headline } from './Headline';
 
@@ -9,30 +9,33 @@ export interface SectionHeadingProps {
   /** Id for the heading, used by aria-labelledby on the parent section. */
   id: string;
   eyebrow?: string;
-  headline: HeadlineSegment[];
+  headline: string | HeadlineSegment[];
+  lead?: string;
+  /** Older name for `lead`. */
   description?: string;
-  tone?: 'light' | 'dark';
+  /** Only needed to force night colours; inside a night Section it is automatic. */
+  tone?: 'light' | 'night' | 'dark';
   className?: string;
 }
 
-/** Eyebrow, h2 and optional lead paragraph shared by every section. */
+/** Optional mono eyebrow, h2 and lead, stacked above the section's content. */
 export function SectionHeading({
   id,
   eyebrow,
   headline,
+  lead,
   description,
-  tone = 'light',
+  tone,
   className,
 }: SectionHeadingProps) {
+  const text = lead ?? description;
   return (
-    <div className={cx(styles.heading, tone === 'dark' && styles.dark, className)}>
-      {eyebrow && (
-        <p className={cx(styles.eyebrow, tone === 'dark' && styles.eyebrowDark)}>{eyebrow}</p>
-      )}
-      <h2 id={id} className={styles.title}>
-        <Headline segments={headline} />
-      </h2>
-      {description && <p className={styles.description}>{description}</p>}
+    <div
+      className={cx(styles.heading, (tone === 'night' || tone === 'dark') && 'on-night', className)}
+    >
+      {eyebrow && <p className={cx('mono', styles.eyebrow)}>{eyebrow}</p>}
+      <h2 id={id}>{typeof headline === 'string' ? headline : <Headline segments={headline} />}</h2>
+      {text && <p className={cx('lead', styles.lead)}>{text}</p>}
     </div>
   );
 }

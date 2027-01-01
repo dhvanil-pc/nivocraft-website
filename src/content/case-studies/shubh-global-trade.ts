@@ -35,7 +35,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
     {
       title: 'Buyers shop by capacity',
       detail:
-        'Customers compare systems by capacity (LPH), and a vague product list loses them to a competitor.',
+        'Customers compare systems by capacity (LPH), and a vague product list can lose them to a competitor.',
       solvedBy: 0,
     },
     {
@@ -57,7 +57,7 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
     },
     {
       title: 'Visitors on phones',
-      detail: 'Most visitors arrive on a phone, often on a slow connection.',
+      detail: 'The site has to work well on a phone.',
       solvedBy: 1,
     },
   ],

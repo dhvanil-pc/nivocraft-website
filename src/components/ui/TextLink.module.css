@@ -3,8 +3,8 @@
   align-items: center;
   gap: var(--space-2);
   min-block-size: 2.75rem;
-  color: var(--color-accent);
-  font-weight: var(--font-weight-semibold);
+  color: var(--fg-accent);
+  font-weight: var(--weight-semibold);
   line-height: 1.35;
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -12,25 +12,25 @@
 }
 
 .link:hover {
+  color: var(--fg-accent);
   text-decoration-color: currentColor;
 }
 
 .link svg {
   flex: none;
-  transition: transform var(--duration-fast) var(--ease-standard);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .link:hover svg {
-  transform: translateX(3px);
+  transform: translateX(2px);
 }
 
-.dark,
-.dark:hover {
-  color: var(--color-mint);
-}
+@media (prefers-reduced-motion: reduce) {
+  .link svg {
+    transition: none;
+  }
 
-.dark:focus-visible {
-  outline: 2px solid var(--color-mint);
-  outline-offset: 3px;
-  box-shadow: none;
+  .link:hover svg {
+    transform: none;
+  }
 }

@@ -1,3 +1,4 @@
+import { Window } from '@/components/patterns/Window';
 import { Icon } from '@/components/ui/Icon';
 
 import styles from './LumenPreview.module.css';
@@ -12,11 +13,7 @@ const STEPS = [
 /** The demonstration clinic's activity log, using its fictional patient. */
 export function LumenPreview() {
   return (
-    <div className={styles.frame}>
-      <p className={styles.head}>
-        <b className={styles.brand}>Lumen Aesthetics</b>
-        <span>Fictional clinic</span>
-      </p>
+    <Window title="Lumen Aesthetics" tool="Fictional clinic">
       <ul className={styles.steps}>
         {STEPS.map((step) => (
           <li key={step.text} className={styles.step}>
@@ -24,11 +21,11 @@ export function LumenPreview() {
               <Icon name={step.icon} size={20} />
             </span>
             <span className={styles.text}>{step.text}</span>
-            <span className={styles.time}>{step.time}</span>
+            <span className={`mono ${styles.time}`}>{step.time}</span>
           </li>
         ))}
       </ul>
       <p className={styles.foot}>The clinic closed at 6:00 PM.</p>
-    </div>
+    </Window>
   );
 }
