@@ -10,7 +10,6 @@
 }
 
 .grid {
-  /* No row gap: the heading carries its own space below. */
   display: grid;
   align-items: start;
 }
@@ -47,7 +46,6 @@
   display: none;
 }
 
-.heading,
 .challenges {
   min-inline-size: 0;
 }
@@ -161,38 +159,16 @@
 }
 
 @media (min-width: 1024px) {
-  /* A jump here lands with the photo at its pinned position, so the card is never cut off. */
-  .section {
-    /* The page already scrolls 80px below the top (scroll-padding) and the section has 112px of padding. */
-    scroll-margin-block-start: calc(
-      var(--nav-height-desktop) + var(--space-6) - 112px - var(--space-20)
-    );
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'shot heading'
-      'shot challenges';
-    grid-template-rows: auto 1fr;
     column-gap: 88px;
   }
 
-  .heading {
-    grid-area: heading;
-  }
-
   .shot {
-    grid-area: shot;
-    /* Top-aligned with the eyebrow so the photo starts level with the heading. */
     align-self: start;
     /* Photo (10:11, as in the hero) plus the card hanging below it must fit the window under the navbar, so a tall
        window leaves the photo at the column width and a short one narrows it, never clipping the card. */
     max-inline-size: max(17rem, calc((100svh - 190px) * 0.909));
-  }
-
-  .challenges {
-    grid-area: challenges;
   }
 
   /* A taller list gives the pinned photo room to hold while the rows scroll past, as in the FAQ. */
@@ -218,7 +194,7 @@
 @media (min-width: 1024px) and (min-height: 620px) {
   .shot {
     position: sticky;
-    inset-block: calc(var(--nav-height-desktop) + var(--space-6)) var(--space-6);
+    inset-block: calc(var(--nav-height-desktop) + var(--space-6)) var(--space-8);
   }
 }
 

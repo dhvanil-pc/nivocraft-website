@@ -141,6 +141,26 @@
   container: preview / inline-size;
 }
 
+@media (max-width: 767px) {
+  .index {
+    margin-block-end: var(--space-8);
+  }
+
+  .item {
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+
+  .example,
+  .includes {
+    margin-block-start: var(--space-3);
+  }
+
+  .visual {
+    padding: var(--space-3);
+  }
+}
+
 @media (min-width: 768px) {
   .item {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

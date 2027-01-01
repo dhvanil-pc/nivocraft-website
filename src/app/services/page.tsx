@@ -18,7 +18,7 @@ export default function ServicesPage() {
         content={SERVICES_PAGE.hero}
         breadcrumbs={[{ name: 'Services', path: ROUTES.services }]}
       />
-      <ServiceCatalog content={SERVICES_PAGE.catalog} />
+      <ServiceCatalog content={SERVICES_PAGE.catalog} startHere={SERVICES_PAGE.compare.rows[0]} />
       <CompareTable content={SERVICES_PAGE.compare} tone="tint" />
       <Security content={SERVICES_PAGE.together} id="together" />
       <Faq content={SERVICES_PAGE.faq} />

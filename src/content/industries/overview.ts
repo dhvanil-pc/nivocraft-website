@@ -2,6 +2,20 @@ import { ROUTES } from '@/config/routes';
 import { type IndustriesPageContent } from '@/types/sections';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from '../cta';
+import { MED_SPAS } from './med-spas';
+
+/** Pairs a med spa challenge with the solution that solves it, in the approved Med Spas words. */
+function problemRow(challenge: string, solution: string) {
+  const problem = MED_SPAS.challenges.items.find((item) => item.title === challenge);
+  const fix = MED_SPAS.solutions.tabs.find((tab) => tab.title === solution);
+  if (!problem || !fix) throw new Error(`Missing med spa copy: ${challenge} / ${solution}`);
+  return {
+    icon: problem.icon,
+    problem: problem.title,
+    detail: problem.description,
+    fix: fix.description,
+  };
+}
 
 export const INDUSTRIES_PAGE: IndustriesPageContent = {
   seo: {
@@ -14,6 +28,17 @@ export const INDUSTRIES_PAGE: IndustriesPageContent = {
     description:
       'Med spas can lose customers to slow replies, often after hours. We start with med spas so our examples, wording and integrations fit how you work.',
     primaryCta: DISCOVERY_CTA,
+  },
+  problems: {
+    eyebrow: MED_SPAS.challenges.eyebrow,
+    headline: MED_SPAS.challenges.headline,
+    description: MED_SPAS.challenges.subtitle,
+    items: [
+      problemRow('After-hours inquiries', 'AI front desk'),
+      problemRow('Missed follow-ups', 'Lead follow-up'),
+      problemRow('No-shows', 'Appointment reminders'),
+      problemRow('Missed rebookings', 'No-show and rebooking recovery'),
+    ],
   },
   overview: {
     eyebrow: 'Industries we serve',

@@ -12,6 +12,7 @@
   display: grid;
   gap: var(--space-10);
   max-inline-size: 52rem;
+  margin-inline: auto;
 }
 
 .heading {

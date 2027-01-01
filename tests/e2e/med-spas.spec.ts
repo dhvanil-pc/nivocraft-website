@@ -120,12 +120,17 @@ test.describe('challenges section', () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(`${PAGE}#challenges`);
     const card = page.getByRole('group', { name: /inquiry left unanswered/ });
-    await expect(card).toBeInViewport({ ratio: 1 });
 
     const rows = page.locator('#challenges ul > li');
     await expect(rows).toHaveCount(6);
+    // The heading sits above both columns, so the photo pins once the list reaches the navbar.
     for (const row of await rows.all()) {
-      await row.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+      await row.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const centered = box.top + box.height / 2 - window.innerHeight / 2;
+        const pinned = element.parentElement!.getBoundingClientRect().top - 96;
+        window.scrollBy({ top: Math.max(centered, pinned), behavior: 'instant' });
+      });
       await expect(card).toBeInViewport({ ratio: 1 });
       const navBottom = await page
         .getByRole('navigation', { name: 'Main' })
@@ -134,14 +139,15 @@ test.describe('challenges section', () => {
     }
   });
 
-  test('the photo block starts level with the heading on desktop', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'Alignment is for the two-column layout.');
+  test('the heading sits above both columns on desktop', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Two-column layout only.');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 1400 });
     await page.goto(`${PAGE}#challenges`);
     const figure = await page.locator('#challenges figure').boundingBox();
-    const eyebrow = await page.locator('#challenges h2').locator('xpath=..').boundingBox();
-    expect(Math.abs(figure!.y - eyebrow!.y)).toBeLessThanOrEqual(24);
+    const list = await page.locator('#challenges ul').boundingBox();
+    const heading = await page.locator('#challenges h2').locator('xpath=..').boundingBox();
+    expect(heading!.y + heading!.height).toBeLessThanOrEqual(Math.min(figure!.y, list!.y));
   });
 
   test('reads as heading, photo, then list on mobile without sticking', async ({

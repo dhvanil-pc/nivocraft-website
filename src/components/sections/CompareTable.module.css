@@ -28,6 +28,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .table tbody tr + tr {
@@ -81,6 +82,7 @@
   .table tr,
   .table tbody tr {
     display: table-row;
+    box-shadow: none;
   }
 
   .table td,

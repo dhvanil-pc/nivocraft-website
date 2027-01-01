@@ -6,18 +6,30 @@ import { Section } from '@/components/ui/Section';
 import { TextLink } from '@/components/ui/TextLink';
 import { ROUTES } from '@/config/routes';
 import { getService } from '@/content/services';
-import { type ServiceCatalogContent } from '@/types/sections';
+import { type CompareContent, type ServiceCatalogContent } from '@/types/sections';
 
 import styles from './ServiceCatalog.module.css';
 
 /** Every service with every offering, as a directory. */
-export function ServiceCatalog({ content }: { content: ServiceCatalogContent }) {
+export function ServiceCatalog({
+  content,
+  startHere,
+}: {
+  content: ServiceCatalogContent;
+  /** Comparison row that says when each service is the place to start; cells follow lane order. */
+  startHere?: CompareContent['rows'][number];
+}) {
   return (
     <Section id="service-list" intro={content}>
       <div className={styles.lanes}>
         {content.lanes.map((lane, index) => (
           <Reveal key={lane.slug} delay={index * 90} className={styles.lane}>
             <h3 className={styles.title}>{lane.title}</h3>
+            {startHere && (
+              <p className={styles.start}>
+                <strong>{startHere.label}</strong> {startHere.cells[index]}
+              </p>
+            )}
             <p className={styles.benefit}>{lane.benefit}</p>
             <p className={styles.text}>{lane.description}</p>
             <ul className={styles.list}>

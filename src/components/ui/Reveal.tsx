@@ -56,7 +56,7 @@ export function Reveal({
     const element = ref.current;
     if (!element) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (element.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    if (element.getBoundingClientRect().top < window.innerHeight * 1.1) return;
 
     setState('pending');
     const observer = new IntersectionObserver(
@@ -65,7 +65,8 @@ export function Reveal({
         setState('shown');
         observer.disconnect();
       },
-      { threshold: 0.15 },
+      // Starts just below the fold, so fast scrolling never lands on blank content.
+      { threshold: 0.05, rootMargin: '0px 0px 10% 0px' },
     );
     observer.observe(element);
     return () => observer.disconnect();

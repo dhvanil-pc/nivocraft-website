@@ -31,18 +31,18 @@ export function AboutFounder({
             <br />
             {founder.role}
           </span>
-          <span className={styles.contacts}>
-            <a href={`mailto:${founder.email}`}>
-              <Mail aria-hidden="true" width={18} height={18} strokeWidth={1.75} />
-              {founder.email}
+        </div>
+        <div className={styles.contacts}>
+          <a href={`mailto:${founder.email}`}>
+            <Mail aria-hidden="true" width={18} height={18} strokeWidth={1.75} />
+            {founder.email}
+          </a>
+          {founder.linkedin && (
+            <a href={founder.linkedin.href} target="_blank" rel="noopener noreferrer">
+              {founder.linkedin.label}
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
-            {founder.linkedin && (
-              <a href={founder.linkedin.href} target="_blank" rel="noopener noreferrer">
-                {founder.linkedin.label}
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            )}
-          </span>
+          )}
         </div>
       </div>
       <p className={styles.eyebrow}>{content.eyebrow}</p>

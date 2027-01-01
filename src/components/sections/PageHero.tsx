@@ -43,7 +43,7 @@ export function PageHero({ content, breadcrumbs, tone = 'mint', visual, children
           <h1 id="page-title" className={cx(styles.title, 'enter-rise')}>
             {named ? (
               <>
-                <span className={styles.name}>{name?.text}</span>
+                <span className={styles.name}>{name?.text.replace(/: $/, '')}</span>
                 <span className={cx(styles.subtitle, subtitle?.accent && styles.accent)}>
                   {subtitle?.text}
                 </span>

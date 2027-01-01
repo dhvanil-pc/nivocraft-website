@@ -4,7 +4,6 @@ import { PageFrame } from '@/components/layout/PageFrame';
 import { ContactForm } from '@/components/pages/ContactForm';
 import { PageHero } from '@/components/sections/PageHero';
 import { Button } from '@/components/ui/Button';
-import { TextLink } from '@/components/ui/TextLink';
 import { BUSINESS } from '@/config/business';
 import { ROUTES } from '@/config/routes';
 import { CONTACT } from '@/content/contact';
@@ -20,9 +19,11 @@ export default function ContactPage() {
   return (
     <PageFrame endsOn="light">
       <PageHero content={hero} breadcrumbs={[{ name: 'Contact Us', path: ROUTES.contact }]}>
-        <p className={styles.jump}>
-          <TextLink href="#book">Or book a 20-minute call</TextLink>
-        </p>
+        <div className={styles.jump}>
+          <Button href="#book" variant="outline" className={styles.jumpButton}>
+            Or book a 20-minute call
+          </Button>
+        </div>
       </PageHero>
       <div className={styles.section}>
         <div className={styles.grid}>

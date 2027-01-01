@@ -49,6 +49,15 @@ export function About({ content }: AboutProps) {
     <section id="about-nivocraft" className={styles.section} aria-labelledby="about-title">
       <Curves />
       <div className={styles.container}>
+        <Reveal>
+          <SectionHeading
+            id="about-title"
+            eyebrow={content.eyebrow}
+            headline={content.headline}
+            tone="dark"
+            className={styles.heading}
+          />
+        </Reveal>
         <div className={styles.grid}>
           <Reveal variant="fade" className={styles.founder}>
             <figure className={styles.photoFigure}>
@@ -95,15 +104,6 @@ export function About({ content }: AboutProps) {
           </Reveal>
 
           <div className={styles.copy}>
-            <Reveal>
-              <SectionHeading
-                id="about-title"
-                eyebrow={content.eyebrow}
-                headline={content.headline}
-                tone="dark"
-                className={styles.heading}
-              />
-            </Reveal>
             <Reveal delay={100}>
               <p className={styles.body}>{content.body}</p>
             </Reveal>

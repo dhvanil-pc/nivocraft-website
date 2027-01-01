@@ -79,12 +79,22 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: var(--space-5);
   margin: 0;
   padding: 0;
   color: var(--color-text-inverse-secondary);
   list-style: none;
+}
+
+/* Two columns at most, so an odd last step spans the row instead of leaving a hole. */
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .steps li {

@@ -32,7 +32,6 @@
   min-inline-size: 0;
   color: var(--color-text-secondary);
   font-size: 0.9375rem;
-  overflow-wrap: anywhere;
 }
 
 .caption strong {
@@ -60,6 +59,7 @@
 
 .contacts {
   display: grid;
+  grid-column: 1 / -1;
 }
 
 .contacts a {

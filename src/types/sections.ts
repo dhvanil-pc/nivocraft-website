@@ -458,6 +458,7 @@ export interface ConsultingPageContent extends ServicePageContent {
 }
 
 export interface IndustriesPageContent extends PageContent {
+  problems: ProblemsContent;
   overview: IndustriesOverviewContent;
   other: SectionIntro & { text: string; link?: LinkItem };
 }

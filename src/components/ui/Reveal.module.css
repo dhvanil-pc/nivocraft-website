@@ -21,3 +21,10 @@
     transform: none;
   }
 }
+
+@media print {
+  .reveal[data-state='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+}
