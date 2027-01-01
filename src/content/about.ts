@@ -7,15 +7,15 @@ export const ABOUT: AboutPageContent = {
   seo: {
     title: 'About NivoCraft: AI Automation & Website Studio',
     description:
-      'NivoCraft builds websites, admin panels and AI automation that bring in enquiries and cut admin for service businesses. See how we work and who leads it.',
+      'NivoCraft builds websites, admin panels and AI automation for service businesses. See how we work and who leads your project.',
   },
   hero: {
     headline: [
-      { text: 'We build the systems that ' },
-      { text: 'bring in work and keep it moving', accent: true },
+      { text: 'We build websites and automation ' },
+      { text: 'that make work easier', accent: true },
     ],
     description:
-      'NivoCraft builds websites, custom admin panels and AI automation for service businesses: pages that turn searches into enquiries, and workflows that answer, book and follow up so fewer customers slip away.',
+      'NivoCraft builds websites and custom admin panels that help customers find and contact you. Separately, we build AI automation for routine work, from booking and reminders to data entry and reports.',
     primaryCta: DISCOVERY_CTA,
   },
   facts: [

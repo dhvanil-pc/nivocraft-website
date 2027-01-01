@@ -163,3 +163,50 @@
     inset-inline: calc(var(--space-10) * -1) auto;
   }
 }
+
+/* Home hero: two separate examples, stacked with a gap so neither reads as part of the other. */
+.home {
+  display: grid;
+  gap: var(--space-6);
+  padding-block-end: 0;
+}
+
+.homeItem {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.homeAuto {
+  justify-self: end;
+  inline-size: min(100%, 24rem);
+}
+
+.homeAuto .trail {
+  position: static;
+  inline-size: auto;
+  max-inline-size: none;
+}
+
+.serviceTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
+@media (max-width: 639px) {
+  .home {
+    padding-block-end: 0;
+  }
+
+  .homeAuto {
+    justify-self: stretch;
+    inline-size: auto;
+  }
+}

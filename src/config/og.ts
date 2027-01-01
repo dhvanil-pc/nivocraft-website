@@ -6,8 +6,8 @@ import { type ImageAsset } from '@/types/content';
  */
 export const OG_CARDS = {
   default: {
-    label: 'AI automation, websites and AI consulting',
-    title: 'Automations and websites that answer, book and follow up.',
+    label: 'Websites, AI automation and AI consulting',
+    title: 'Websites that win trust. AI automation that cuts busywork.',
   },
   'ai-automation': {
     label: 'AI Automation',

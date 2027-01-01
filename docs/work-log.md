@@ -164,3 +164,8 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 
 - Owner found the icon tiles and "Problem 1" labels generic. Cards now share one style (tokens `--card-*`: hairline, layered shadow, hover lift); icons are small teal marks beside titles. Case study problems have short titles and a "Solved by" link to the part of the solution that answers them, following the TechAvidus "Client Needs" pattern (title, then explanation). Applied to home problems, Med Spas challenges and steps, AI Consulting engagements, related pages, and the navy Security and About lists.
 - Checks: npm run test passed; e2e 161 passed, 35 skipped; no overflow at 9 widths; Lighthouse mobile home, case study, Med Spas: accessibility 100, performance 99 to 100.
+
+## 2027-01-01: Separate website and automation messaging
+
+- Owner asked that websites and AI automation read as two separate services for the whole business, not one lead-capture story. The copywriter rewrote the home page (hero, problems, services, example workflow, about, FAQ, closing call), the services overview, the AI Automation hero and SEO, the About hero and the default social card. The home hero visual now shows two separate labeled examples (a website, and an automation doing routine work) instead of a site handing off to an automation. Automation copy now covers reminders, CRM updates, data entry, internal workflows and reports; no new claims or metrics.
+- Checks: npm run test passed; e2e 161 passed, 35 skipped; no overflow at 9 widths; Lighthouse mobile home, services, about: accessibility 100, performance 99 to 100.

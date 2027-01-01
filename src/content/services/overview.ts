@@ -11,11 +11,11 @@ export const SERVICES_PAGE: ServicesPageContent = {
   },
   hero: {
     headline: [
-      { text: 'AI automation, websites and AI consulting ' },
+      { text: 'Websites, AI automation and AI consulting ' },
       { text: 'for service businesses', accent: true },
     ],
     description:
-      'Pick the one that matches your problem today. If you’re not sure, the discovery call is where we work it out together.',
+      'Three separate services: a better website, less routine work or clear advice on AI. Not sure which you need? We’ll work it out on the discovery call.',
     primaryCta: DISCOVERY_CTA,
     secondaryCta: { label: 'Compare the Three', href: '#compare' },
   },
@@ -28,14 +28,14 @@ export const SERVICES_PAGE: ServicesPageContent = {
         title: 'AI Automation',
         benefit: 'You get working workflows',
         description:
-          'We build systems that reply to inquiries, book appointments, follow up with leads and keep records up to date.',
+          'We build systems that handle routine work: replies, booking, reminders, follow-up, CRM updates, internal workflows and simple reports.',
       },
       {
         slug: 'website-development',
         title: 'Website Development',
         benefit: 'You get a live website',
         description:
-          'We plan, write, design and build fast websites that turn visits into calls, bookings and quote requests.',
+          'We plan, write, design and build fast websites, redesigns, landing pages and admin panels, and can care for them after launch.',
       },
       {
         slug: 'ai-consulting',
@@ -59,7 +59,7 @@ export const SERVICES_PAGE: ServicesPageContent = {
       {
         label: 'Start here if',
         cells: [
-          'Inquiries come in but replies, bookings or follow-ups slip',
+          'Replies, reminders, data entry or reports take too much of your team’s time',
           'People can’t find you, or what they find doesn’t convince them',
           'You know AI could help but not where, or you’re comparing quotes',
         ],
@@ -93,7 +93,7 @@ export const SERVICES_PAGE: ServicesPageContent = {
   together: {
     eyebrow: 'How they connect',
     headline: [{ text: 'How the services ' }, { text: 'work together', accent: true }],
-    description: 'Each one stands on its own. Combined, they are planned as one system.',
+    description: 'Each one stands on its own. Combine them only when it helps.',
     items: [
       {
         icon: 'ClipboardList',
@@ -103,9 +103,9 @@ export const SERVICES_PAGE: ServicesPageContent = {
       },
       {
         icon: 'Link2',
-        title: 'A website that hands off cleanly',
+        title: 'Connected only if you want it',
         description:
-          'When we build the site and the automation together, the contact form, booking link and CRM are planned as one system instead of three.',
+          'A website or an automation can be built on its own. If you want your forms, calendar or CRM connected, we can plan that too.',
       },
       {
         icon: 'UserCheck',

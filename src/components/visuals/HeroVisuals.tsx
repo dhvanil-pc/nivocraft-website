@@ -15,8 +15,8 @@ const HOME_SITE: SitePreviewContent = {
   domain: 'yourbusiness.example',
   brand: 'Your Business',
   nav: ['Services', 'About', 'Contact'],
-  title: 'Get a quote without the phone tag',
-  text: 'Tell us what you need. We’ll take it from there.',
+  title: 'Clear answers before you call',
+  text: 'See our services, service areas and recent work.',
   button: 'Request a quote',
   art: 'house',
   form: {
@@ -26,29 +26,43 @@ const HOME_SITE: SitePreviewContent = {
   },
 };
 
-/** Home page: a website brings in a request, and the automation behind it takes over. */
+const HOME_ROUTINE = [
+  { icon: 'BellRing', text: 'Appointment reminders sent', time: '8:00 AM' },
+  { icon: 'Contact', text: 'CRM record updated', time: '11:20 AM' },
+  { icon: 'ClipboardList', text: 'Weekly report to owner', time: 'Fri 5 PM' },
+];
+
+/** Home page: the two main services as two separate examples, a website and an automation. */
 export function HomeHeroVisual() {
   return (
     <div className={styles.home}>
-      <SitePreview site={HOME_SITE} />
-      <div className={cx(styles.trail, 'enter-rise')} style={delay(420)}>
-        <p className={styles.trailHead}>
-          <b>After they press send</b>
-          <span>Example</span>
+      <div className={styles.homeItem}>
+        <p className={styles.serviceTag}>
+          <Icon name="AppWindow" size={16} />
+          Website
         </p>
-        <ol className={styles.trailList}>
-          {[
-            { icon: 'MessageCircle', text: 'Reply sent', time: '7:42 PM' },
-            { icon: 'CalendarCheck', text: 'Visit booked, Thu 10:00 AM', time: '7:45 PM' },
-            { icon: 'Contact', text: 'Saved to your CRM', time: '7:45 PM' },
-          ].map((step) => (
-            <li key={step.text}>
-              <Icon name={step.icon} size={18} />
-              <span>{step.text}</span>
-              <span className={styles.time}>{step.time}</span>
-            </li>
-          ))}
-        </ol>
+        <SitePreview site={HOME_SITE} />
+      </div>
+      <div className={cx(styles.homeItem, styles.homeAuto, 'enter-rise')} style={delay(420)}>
+        <p className={styles.serviceTag}>
+          <Icon name="Workflow" size={16} />
+          AI automation
+        </p>
+        <div className={styles.trail}>
+          <p className={styles.trailHead}>
+            <b>Routine work, handled</b>
+            <span>Example</span>
+          </p>
+          <ol className={styles.trailList}>
+            {HOME_ROUTINE.map((step) => (
+              <li key={step.text}>
+                <Icon name={step.icon} size={18} />
+                <span>{step.text}</span>
+                <span className={styles.time}>{step.time}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );

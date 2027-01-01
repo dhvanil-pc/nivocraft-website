@@ -20,11 +20,11 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   seo: {
     title: 'AI Automation Services for Small Businesses',
     description:
-      'AI automation for U.S. service businesses: missed-call text back, AI receptionists, booking, lead follow-up and CRM workflows, built around your tools.',
+      'AI automation for U.S. service businesses: AI receptionists, missed-call text back, booking, reminders, CRM updates, internal workflows and reports.',
     openGraph: {
       title: 'AI Automation Services for Small Businesses | NivoCraft',
       description:
-        'Reply to every inquiry, book appointments and follow up without adding to your team’s day.',
+        'Take routine work off your team: replies, booking, reminders, CRM updates and reports.',
     },
   },
   service: {
@@ -34,7 +34,7 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
   hero: {
     headline: [{ text: 'AI automation services ' }, { text: 'for small businesses', accent: true }],
     description:
-      'We build systems that answer new inquiries in minutes, offer open times, remind people of appointments, follow up with leads who go quiet and keep your records current. Your team handles the conversations that need a person.',
+      'We build systems that take routine work off your team: booking, reminders, follow-up, CRM updates, data moving between tools and simple reports. People handle what needs judgment.',
     primaryCta: DISCOVERY_CTA,
     secondaryCta: { label: 'See What We Automate', href: '#offerings' },
     assurances: ['You approve every message', 'Works with your current tools where supported'],
