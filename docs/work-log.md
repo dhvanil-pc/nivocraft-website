@@ -179,3 +179,10 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Review: two independent design rounds (old 4.5/10; round 1 6.5; round 2 7, with its [must] items fixed afterwards). Phone heights at 390px: home 15,213 to 9,303px, AI Automation 15,818 to 11,784px, case study 12,953 to 10,286px, Med Spas 13,871 to 12,492px.
 - Checks: npm run test, npm run build; e2e 195 passed, 35 skipped; no overflow and one h1 on 12 pages at 13 widths (320 to 1920); no broken internal links, images or console errors; Lighthouse mobile 96 to 100 performance and 100 accessibility, best practices and SEO on all 10 main pages.
 - Owner to confirm: the first-person founder letter (About) and the two-sentence note (Home), new service-row and consulting wording, and any verified result or client quote for the case study.
+
+## 2027-01-01: Homepage journey redesign
+
+- Owner asked for a homepage built around problem, solution, demonstration, proof, trust and conversion, with the earlier split hero restored and no dashboard under it. New order: hero, business problems, three services, six-step inquiry demo, Shubh Global Trade project, med spas, why NivoCraft, process, founder, FAQ, closing call.
+- Hero shows the real Shubh Global Trade site in a browser with the same page on a phone. Phone captures of the live client site were added; the desktop crop leaves out the client's own stats bar so its figures don't read as NivoCraft's. The admin dashboard moved into the project section's Website / Admin panel / Inquiry management tabs with an enlarge view.
+- Research: 13 sites from the earlier browser captures (Firecrawl out of credits). Ideas used: browser-and-phone proof (Buildplatform), problems as situations (Luhhu, Keragon), captioned admin screens (TechAvidus, AY), founder close to the top (OptiWork).
+- Owner to confirm: the founder section's first-person text, the "Why work with NivoCraft" practices (direct contact with the founder, written scope, accounts in the client's name), and the med spa photo reuse on the homepage.

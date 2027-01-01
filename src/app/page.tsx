@@ -1,11 +1,13 @@
 import { PageFrame } from '@/components/layout/PageFrame';
 import { EnquiryDemo } from '@/components/pages/home/EnquiryDemo';
-import { FounderNote } from '@/components/pages/home/FounderNote';
+import { FounderFeature } from '@/components/pages/home/FounderFeature';
 import { HomeHero } from '@/components/pages/home/HomeHero';
-import { MedSpaNote } from '@/components/pages/home/MedSpaNote';
+import { MedSpaFeature } from '@/components/pages/home/MedSpaFeature';
+import { ProblemExplorer } from '@/components/pages/home/ProblemExplorer';
 import { ProcessLine } from '@/components/pages/home/ProcessLine';
 import { ProjectFeature } from '@/components/pages/home/ProjectFeature';
-import { ServiceLedger } from '@/components/pages/home/ServiceLedger';
+import { ServiceShowcase } from '@/components/pages/home/ServiceShowcase';
+import { WhyNivoCraft } from '@/components/pages/home/WhyNivoCraft';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { JsonLd } from '@/components/shared/JsonLd';
@@ -23,12 +25,14 @@ export default function HomePage() {
     <PageFrame>
       <JsonLd data={personJsonLd({ name: FOUNDER.name, jobTitle: FOUNDER.role })} />
       <HomeHero content={HOME.hero} />
-      <ServiceLedger content={HOME.services} />
+      <ProblemExplorer content={HOME.problems} />
+      <ServiceShowcase content={HOME.services} problems={HOME.problems} />
       <EnquiryDemo content={HOME.demo} />
       <ProjectFeature content={HOME.project} />
-      <MedSpaNote content={HOME.medSpa} />
-      <FounderNote content={HOME.founder} />
+      <MedSpaFeature content={HOME.medSpa} />
+      <WhyNivoCraft content={HOME.why} />
       <ProcessLine content={HOME.process} />
+      <FounderFeature content={HOME.founder} />
       <Faq content={HOME.faq} />
       <FinalCta content={HOME.finalCta} />
     </PageFrame>

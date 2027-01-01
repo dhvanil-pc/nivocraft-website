@@ -31,7 +31,7 @@
   list-style: none;
   cursor: pointer;
   font-family: var(--font-heading);
-  font-size: 1.1875rem;
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-tight);
   line-height: 1.3;
@@ -53,6 +53,9 @@
 
 .toggle {
   flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.625rem;
   color: var(--color-accent);
   transition: transform var(--duration-base) var(--ease-standard);
 }
@@ -62,8 +65,9 @@
 }
 
 .answer {
-  max-inline-size: var(--measure);
+  max-inline-size: 68ch;
   margin: 0;
+  font-size: var(--font-size-body);
   padding-block-end: var(--space-6);
   color: var(--color-text-secondary);
 }
@@ -100,7 +104,6 @@
     min-block-size: 4rem;
     padding-block: var(--space-4);
     gap: var(--space-4);
-    font-size: 1.0625rem;
   }
 }
 
