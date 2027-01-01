@@ -185,80 +185,102 @@
 }
 
 .problemCard {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  border: var(--border-width) solid rgb(11 31 42 / 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow:
-    0 1px 2px rgb(11 31 42 / 0.06),
-    0 12px 32px -8px rgb(11 31 42 / 0.14);
+  box-shadow: var(--card-shadow);
   transition:
-    translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease;
+    translate var(--card-ease),
+    box-shadow var(--card-ease),
+    border-color var(--card-ease);
 }
 
-.problemCard:hover {
-  translate: 0 -6px;
-  border-color: rgb(0 111 99 / 0.35);
-  box-shadow:
-    0 2px 4px rgb(11 31 42 / 0.06),
-    0 24px 48px -12px rgb(11 31 42 / 0.24);
+.problemCard:hover,
+.problemCard:focus-within {
+  translate: 0 -4px;
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
 }
 
-.problemCard p {
-  grid-column: 1 / -1;
+.problemTitle {
   margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  padding: var(--space-6) var(--space-6) 0;
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--color-text);
 }
 
-/* Number badge in navy, not red: the brand has no alarm color. */
-.problemLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.02em;
-  color: var(--color-challenge-icon);
+.problemText {
+  flex: 1;
+  margin: var(--space-3) 0 0;
+  padding: 0 var(--space-6) var(--space-6);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text-body);
 }
 
-.problemNum {
+/* The part of the solution that answers this problem, linked to its place further down. */
+.problemFix {
   display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: var(--radius-md);
-  background: var(--color-challenge-icon-bg);
-  color: var(--color-challenge-icon);
-  font-size: 0.9375rem;
-  font-weight: var(--font-weight-bold);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  border-block-start: var(--border-width) solid var(--color-success-border);
+  background: var(--color-success-soft);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color var(--card-ease);
 }
 
-.problemCard:hover .problemNum {
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+.problemFix:hover {
+  background: var(--color-mint-pressed-soft);
 }
 
-.problemCard:hover .problemLabel {
+.problemFix:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--color-focus-ring);
+}
+
+.problemFixLabel {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-accent-strong);
 }
 
+.problemFixTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.problemFixTitle svg {
+  flex: none;
+  color: var(--color-accent);
+  transition: translate var(--card-ease);
+}
+
+.problemFix:hover .problemFixTitle svg {
+  translate: 3px 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .problemCard {
+  .problemCard,
+  .problemFixTitle svg {
     transition: none;
   }
 
-  .problemCard:hover {
+  .problemCard:hover,
+  .problemCard:focus-within,
+  .problemFix:hover .problemFixTitle svg {
     translate: none;
   }
 }

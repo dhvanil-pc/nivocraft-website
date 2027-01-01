@@ -118,6 +118,12 @@
   --shadow-nav: 0 8px 32px rgb(11 31 42 / 0.14);
   --shadow-hover: 0 10px 28px rgb(11 31 42 / 0.08);
   --shadow-dark: 0 8px 24px rgb(0 0 0 / 0.18);
+  /* Cards: one hairline, a tight contact shadow and a soft lift shadow; deeper on hover. */
+  --card-border: rgb(11 31 42 / 0.08);
+  --card-border-hover: rgb(0 111 99 / 0.32);
+  --card-shadow: 0 1px 2px rgb(11 31 42 / 0.06), 0 12px 32px -10px rgb(11 31 42 / 0.16);
+  --card-shadow-hover: 0 2px 4px rgb(11 31 42 / 0.06), 0 24px 48px -14px rgb(11 31 42 / 0.26);
+  --card-ease: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-focus-ring);
 
   /* Motion */

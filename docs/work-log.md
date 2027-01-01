@@ -159,3 +159,8 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Owner found the serif headlines hard to read and the centered text out of line with the logo. Headlines now use Poppins (600/700) with the accent in teal (mint on navy); Inter stays for body text. All text starts on the container's left edge.
 - Problems shown as cards with a layered shadow and hover lift, on a tinted band; no red. Home cards pair each problem with a labeled "What we do" answer. The case study gained hero buttons, problem cards and a call-to-action band after the solution, following the TechAvidus case study order (Overview, Needs, Solution, Impact, CTA).
 - Checks: npm run test passed; e2e 161 passed, 35 skipped; no overflow at 9 widths; Lighthouse mobile on home, case study, Med Spas and About: accessibility 100, performance 97 to 100.
+
+## 2027-01-01: V3 card pass
+
+- Owner found the icon tiles and "Problem 1" labels generic. Cards now share one style (tokens `--card-*`: hairline, layered shadow, hover lift); icons are small teal marks beside titles. Case study problems have short titles and a "Solved by" link to the part of the solution that answers them, following the TechAvidus "Client Needs" pattern (title, then explanation). Applied to home problems, Med Spas challenges and steps, AI Consulting engagements, related pages, and the navy Security and About lists.
+- Checks: npm run test passed; e2e 161 passed, 35 skipped; no overflow at 9 widths; Lighthouse mobile home, case study, Med Spas: accessibility 100, performance 99 to 100.

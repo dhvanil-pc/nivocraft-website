@@ -87,7 +87,8 @@ export interface CaseStudy {
   /** A screenshot or photo, or the key of an illustration drawn in the component layer. */
   featured: { image: ImageAsset } | { illustration: 'lumen' };
   overview: string[];
-  challenges: string[];
+  /** `solvedBy` is the index of the `solution` item that answers this problem, when one does. */
+  challenges: { title: string; detail: string; solvedBy?: number }[];
   solution: { title: string; description: string }[];
   implementation: { title: string; description: string }[];
   tools: string[];

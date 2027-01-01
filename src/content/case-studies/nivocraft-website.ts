@@ -28,10 +28,26 @@ export const NIVOCRAFT_WEBSITE: CaseStudy = {
     'We needed a site that explains each service (two at first, three after the redesign), speaks to two industries in their own terms and leaves room to grow, while keeping the original page’s speed.',
   ],
   challenges: [
-    'One page was trying to be a home page, a service page and an industry page.',
-    'A visitor who needed a website had no reason to stay.',
-    'Adding pages usually makes a site slower and harder to navigate.',
-    'With no client results to publish yet, trust had to come from honesty and visible work.',
+    {
+      title: 'One page doing three jobs',
+      detail: 'One page was trying to be a home page, a service page and an industry page.',
+      solvedBy: 0,
+    },
+    {
+      title: 'No reason to stay',
+      detail: 'A visitor who needed a website had no reason to stay.',
+    },
+    {
+      title: 'More pages, more clutter',
+      detail: 'Adding pages usually makes a site slower and harder to navigate.',
+      solvedBy: 1,
+    },
+    {
+      title: 'Trust without results',
+      detail:
+        'With no client results to publish yet, trust had to come from honesty and visible work.',
+      solvedBy: 2,
+    },
   ],
   solution: [
     {

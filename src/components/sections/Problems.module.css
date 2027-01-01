@@ -16,49 +16,24 @@
 }
 
 .item {
-  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--border-width) solid rgb(11 31 42 / 0.08);
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow:
-    0 1px 2px rgb(11 31 42 / 0.06),
-    0 12px 32px -8px rgb(11 31 42 / 0.14);
+  box-shadow: var(--card-shadow);
   transition:
-    translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease;
+    translate var(--card-ease),
+    box-shadow var(--card-ease),
+    border-color var(--card-ease);
 }
 
 .item:hover,
 .item:focus-within {
-  translate: 0 -6px;
-  border-color: rgb(0 111 99 / 0.35);
-  box-shadow:
-    0 2px 4px rgb(11 31 42 / 0.06),
-    0 24px 48px -12px rgb(11 31 42 / 0.24);
-}
-
-.icon {
-  display: grid;
-  place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
-  margin: var(--space-6) var(--space-6) 0;
-  border-radius: var(--radius-md);
-  background: var(--color-challenge-icon-bg);
-  color: var(--color-challenge-icon);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-.item:hover .icon,
-.item:focus-within .icon {
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+  translate: 0 -4px;
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .body {
@@ -67,19 +42,32 @@
   flex-direction: column;
 }
 
+/* The icon is a small mark on the title's first line, not a tile above it. */
 .problem {
-  margin: var(--space-5) var(--space-6) 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-6) var(--space-6) 0;
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.01em;
   line-height: 1.35;
   color: var(--color-text);
 }
 
+.icon {
+  display: inline-flex;
+  flex: none;
+  margin-block-start: 0.15em;
+  color: var(--color-accent);
+}
+
 .detail {
   flex: 1;
-  margin: var(--space-3) var(--space-6) var(--space-6);
+  margin: 0;
+  padding: var(--space-3) var(--space-6) var(--space-6);
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--color-text-body);
@@ -92,32 +80,41 @@
   padding: var(--space-5) var(--space-6) var(--space-6);
   border-block-start: var(--border-width) solid var(--color-success-border);
   background: var(--color-success-soft);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--color-text);
+  transition: background-color var(--card-ease);
+}
+
+.item:hover .fix,
+.item:focus-within .fix {
+  background: var(--color-mint-pressed-soft);
 }
 
 .fixLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.875rem;
-  font-weight: var(--font-weight-bold);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-accent-strong);
 }
 
-.fixLabel svg {
-  padding: 2px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+.fixText {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.fixText svg {
+  flex: none;
+  margin-block-start: 0.2em;
+  color: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .item,
-  .icon {
+  .fix {
     transition: none;
   }
 

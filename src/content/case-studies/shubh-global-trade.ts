@@ -34,11 +34,33 @@ export const SHUBH_GLOBAL_TRADE: CaseStudy = {
     'The owner also needed to run it alone: see every enquiry in one place, follow up on time, and change products, photos, opening hours and search text without waiting for a developer.',
   ],
   challenges: [
-    'Customers compare systems by capacity (LPH), and a vague product list loses them to a competitor.',
-    'Enquiries came by phone, WhatsApp and email, with no single list of who had been called back.',
-    'Every small change, such as a new photo or opening hours, needed a developer.',
-    'Local search for Gandhinagar and Ahmedabad is competitive, so each page needed its own clear title, description and structured data.',
-    'Most visitors arrive on a phone, often on a slow connection.',
+    {
+      title: 'Buyers shop by capacity',
+      detail:
+        'Customers compare systems by capacity (LPH), and a vague product list loses them to a competitor.',
+      solvedBy: 0,
+    },
+    {
+      title: 'Enquiries scattered everywhere',
+      detail:
+        'Enquiries came by phone, WhatsApp and email, with no single list of who had been called back.',
+      solvedBy: 2,
+    },
+    {
+      title: 'A developer for every change',
+      detail: 'Every small change, such as a new photo or opening hours, needed a developer.',
+      solvedBy: 3,
+    },
+    {
+      title: 'Crowded local search',
+      detail:
+        'Local search for Gandhinagar and Ahmedabad is competitive, so each page needed its own clear title, description and structured data.',
+      solvedBy: 4,
+    },
+    {
+      title: 'Visitors on phones',
+      detail: 'Most visitors arrive on a phone, often on a slow connection.',
+    },
   ],
   solution: [
     {

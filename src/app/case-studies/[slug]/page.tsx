@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type Metadata } from 'next';
@@ -200,17 +201,30 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         >
           <div className={styles.wide}>
             <ol className={styles.problems}>
-              {study.challenges.map((challenge, index) => (
-                <li key={challenge} className={styles.problemCard}>
-                  <span className={styles.problemLabel}>
-                    <span className={styles.problemNum} aria-hidden="true">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    Problem {index + 1}
-                  </span>
-                  <p>{challenge}</p>
-                </li>
-              ))}
+              {study.challenges.map((challenge) => {
+                const fix =
+                  challenge.solvedBy === undefined ? undefined : study.solution[challenge.solvedBy];
+                return (
+                  <li key={challenge.title} className={styles.problemCard}>
+                    <h3 className={styles.problemTitle}>{challenge.title}</h3>
+                    <p className={styles.problemText}>{challenge.detail}</p>
+                    {fix && (
+                      <a href={`#solution-${challenge.solvedBy}`} className={styles.problemFix}>
+                        <span className={styles.problemFixLabel}>Solved by</span>
+                        <span className={styles.problemFixTitle}>
+                          {fix.title}
+                          <ArrowRight
+                            aria-hidden="true"
+                            width={16}
+                            height={16}
+                            strokeWidth={2.25}
+                          />
+                        </span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </Chapter>
@@ -225,7 +239,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {study.solution.map((part, index) => {
               const shots = study.screenshots.filter((shot) => shot.illustrates === index);
               return (
-                <div key={part.title} className={styles.part}>
+                <div key={part.title} id={`solution-${index}`} className={styles.part}>
                   <div className={styles.column}>
                     <h3 className={styles.partTitle}>
                       <span className={styles.partNumber} aria-hidden="true">

@@ -18,10 +18,26 @@ export const LUMEN_AESTHETICS: CaseStudy = {
     'Lumen Aesthetics has services, approved prices, opening hours, a calendar and a patient list, all fictional. The automation runs against them the way it would in a real clinic, which lets us show each step and test the difficult cases.',
   ],
   challenges: [
-    'Messages arrive after closing, when nobody is at the front desk.',
-    'Interested patients ask one question and then go quiet.',
-    'Missed appointments leave gaps that are hard to fill.',
-    'Clinical questions must reach licensed staff, never an automated answer.',
+    {
+      title: 'Messages after closing',
+      detail: 'Messages arrive after closing, when nobody is at the front desk.',
+      solvedBy: 0,
+    },
+    {
+      title: 'Patients who go quiet',
+      detail: 'Interested patients ask one question and then go quiet.',
+      solvedBy: 1,
+    },
+    {
+      title: 'Missed appointments',
+      detail: 'Missed appointments leave gaps that are hard to fill.',
+      solvedBy: 2,
+    },
+    {
+      title: 'Clinical questions',
+      detail: 'Clinical questions must reach licensed staff, never an automated answer.',
+      solvedBy: 3,
+    },
   ],
   solution: [
     {

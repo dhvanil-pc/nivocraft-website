@@ -316,3 +316,34 @@
     border-radius: var(--radius-xs);
   }
 }
+
+/* V3 cards: shared card shadow, and the icon as a plain mark instead of a tinted tile. */
+.item {
+  grid-template-columns: auto minmax(0, 1fr);
+  border: var(--border-width) solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+}
+
+.iconWrap {
+  inline-size: auto;
+  block-size: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background: var(--color-surface);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .item:hover .iconWrap {
+    background: transparent;
+  }
+}
+
+.item:target .iconWrap {
+  background: transparent;
+}

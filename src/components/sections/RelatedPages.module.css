@@ -52,3 +52,28 @@
     grid-auto-flow: column;
   }
 }
+
+/* V3 cards: shared shadow and lift. */
+.link {
+  border: var(--border-width) solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+  transition:
+    translate var(--card-ease),
+    box-shadow var(--card-ease),
+    border-color var(--card-ease);
+}
+
+.link:hover {
+  translate: 0 -4px;
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+    translate: none;
+  }
+}

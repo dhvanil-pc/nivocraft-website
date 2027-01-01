@@ -462,3 +462,51 @@
     background: var(--color-bg-subtle);
   }
 }
+
+/* V3 cards: each step is a white card with the shared shadow; the icon is a plain teal mark. */
+.card,
+.final {
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+  transition:
+    translate var(--card-ease),
+    box-shadow var(--card-ease),
+    border-color var(--card-ease);
+}
+
+.final {
+  border-color: var(--card-border-hover);
+}
+
+.iconBox,
+.final .iconBox {
+  inline-size: auto;
+  block-size: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: 0 -4px;
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .card:hover .iconBox {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .final {
+    transition: none;
+    translate: none;
+  }
+}
