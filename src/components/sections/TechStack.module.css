@@ -13,8 +13,10 @@
   display: grid;
   gap: var(--space-8);
   padding: clamp(var(--space-6), 4vw, var(--space-10));
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
   background: var(--color-surface-tint);
+  box-shadow: var(--shadow-sm);
 }
 
 .title {
@@ -22,6 +24,7 @@
 }
 
 .text {
+  max-inline-size: var(--measure);
   margin-block-start: var(--space-3);
   color: var(--color-text-secondary);
 }
@@ -49,8 +52,7 @@
 }
 
 @media (min-width: 1024px) {
-  .panel {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-14);
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

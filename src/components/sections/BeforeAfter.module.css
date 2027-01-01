@@ -42,15 +42,11 @@
 }
 
 .before {
-  --card-border: color-mix(in srgb, var(--color-danger) 20%, var(--color-border));
-  --chip-bg: color-mix(in srgb, var(--color-danger) 12%, var(--color-bg));
-  --chip-fg: var(--color-danger);
+  --card-border: var(--color-border-strong);
+  --chip-bg: var(--color-bg-muted);
+  --chip-fg: var(--color-text-muted);
 
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-danger) 6%, var(--color-bg)),
-    var(--color-bg) 85%
-  );
+  background: var(--color-bg-subtle);
 }
 
 .after {
@@ -74,7 +70,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--chip-bg);
-  font-size: var(--font-size-xs);
+  font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
@@ -82,7 +78,7 @@
 }
 
 .before .pill {
-  border-color: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  border-color: var(--color-border-strong);
 }
 
 .after .pill {

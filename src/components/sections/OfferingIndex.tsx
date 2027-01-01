@@ -14,19 +14,24 @@ export function OfferingIndex({ label, items }: OfferingIndexProps) {
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
-    // An offering is current once it reaches the band just below the header.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find(({ isIntersecting }) => isIntersecting);
-        if (entry) setActive(entry.target.id);
-      },
-      { rootMargin: '-20% 0px -70% 0px' },
-    );
-    for (const { id } of items) {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
+    // Current is the last offering whose top has passed the reading line, so a jump in either
+    // direction lands on the right one.
+    function sync() {
+      const line = window.innerHeight * 0.3;
+      let current = items[0]?.id;
+      for (const { id } of items) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= line) current = id;
+      }
+      setActive(current);
     }
-    return () => observer.disconnect();
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
   }, [items]);
 
   return (

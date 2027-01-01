@@ -29,7 +29,7 @@
 
 /* Quiet text: it labels the scenario without competing with the conversation. */
 .disclosure {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
 
@@ -48,7 +48,7 @@
 /* Like a phone thread: centered time, then the patient's own messages on the right. */
 .stamp {
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
@@ -68,7 +68,7 @@
 .delivery {
   justify-self: end;
   padding-inline-end: var(--space-1);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
 
@@ -78,7 +78,7 @@
   justify-content: center;
   gap: var(--space-2);
   margin-block: var(--space-1);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
 
@@ -90,12 +90,12 @@
   background: var(--color-border-soft);
 }
 
-/* The waiting time is the point of the card, so it carries the warm color and the weight. */
+/* The waiting time is the point of the card, so it carries the weight. */
 .wait {
   display: inline-grid;
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
-  color: var(--color-lost-text);
+  color: var(--color-text);
 }
 
 .wait > * {
@@ -114,10 +114,10 @@
   margin-block-start: 0.75rem;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
-  background: var(--color-lost-bg);
+  background: var(--color-bg-muted);
   font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
-  color: var(--color-lost-text);
+  color: var(--color-text);
 }
 
 .outcome svg {

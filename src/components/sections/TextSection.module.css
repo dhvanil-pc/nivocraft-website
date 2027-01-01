@@ -1,6 +1,7 @@
 .text {
   display: grid;
   justify-items: start;
+  max-inline-size: var(--measure);
   gap: var(--space-5);
   color: var(--color-text-body);
   font-size: var(--font-size-lg);

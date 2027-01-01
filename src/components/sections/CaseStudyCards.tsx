@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { type ReactNode } from 'react';
 
 import { LumenPreview } from '@/components/visuals/LumenPreview';
 import { Reveal } from '@/components/ui/Reveal';
@@ -57,7 +58,16 @@ export function CaseStudyCard({
 }
 
 /** Featured studies on another page. Renders nothing if none of them is published. */
-export function CaseStudies({ content, tone }: { content: CaseStudiesIntro; tone?: SectionTone }) {
+export function CaseStudies({
+  content,
+  tone,
+  children,
+}: {
+  content: CaseStudiesIntro;
+  tone?: SectionTone;
+  /** Shown beneath the cards, in the same section. */
+  children?: ReactNode;
+}) {
   const studies = getCaseStudies(content.slugs);
   if (studies.length === 0) return null;
 
@@ -75,6 +85,7 @@ export function CaseStudies({ content, tone }: { content: CaseStudiesIntro; tone
           <TextLink href={content.link.href}>{content.link.label}</TextLink>
         </p>
       )}
+      {children}
     </Section>
   );
 }

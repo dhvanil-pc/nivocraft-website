@@ -80,7 +80,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           eyebrow: 'Overview',
           headline: [{ text: 'Why this ' }, { text: 'project exists', accent: true }],
         }}
-        layout="split"
       >
         <div className={styles.prose}>
           {study.overview.map((paragraph) => (
@@ -164,7 +163,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <Image
                   {...image}
                   alt={image.alt}
-                  sizes="(min-width: 900px) 580px, 100vw"
+                  sizes="(min-width: 768px) 580px, 100vw"
                   className={styles.screenshot}
                 />
                 <p className={styles.caption}>{caption}</p>
@@ -181,7 +180,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           headline: [{ text: 'The steps ' }, { text: 'we took', accent: true }],
         }}
         tone="navy"
-        layout="split"
       >
         <ol className={styles.steps}>
           {study.implementation.map((step) => (

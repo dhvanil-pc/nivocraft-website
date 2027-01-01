@@ -27,6 +27,9 @@ const enter = (delay: number) => ({ '--enter-delay': `${delay}ms` }) as CSSPrope
 export function PageHero({ content, breadcrumbs, tone = 'mint', visual, children }: PageHeroProps) {
   const { eyebrow, headline, description, primaryCta, secondaryCta, assurances } = content;
   const dark = tone === 'navy';
+  // "Client name: what it is" keeps the name whole and gives the rest its own smaller line.
+  const [name, subtitle] = headline;
+  const named = Boolean(subtitle) && name?.text.endsWith(': ');
 
   return (
     <section
@@ -38,7 +41,16 @@ export function PageHero({ content, breadcrumbs, tone = 'mint', visual, children
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} tone={dark ? 'dark' : 'light'} />}
           {eyebrow && <p className={cx(styles.eyebrow, 'enter-rise')}>{eyebrow}</p>}
           <h1 id="page-title" className={cx(styles.title, 'enter-rise')}>
-            <Headline segments={headline} accentClassName={styles.accent} />
+            {named ? (
+              <>
+                <span className={styles.name}>{name?.text}</span>
+                <span className={cx(styles.subtitle, subtitle?.accent && styles.accent)}>
+                  {subtitle?.text}
+                </span>
+              </>
+            ) : (
+              <Headline segments={headline} accentClassName={styles.accent} />
+            )}
           </h1>
           <p className={cx(styles.lead, 'enter-rise')} style={enter(90)}>
             {description}

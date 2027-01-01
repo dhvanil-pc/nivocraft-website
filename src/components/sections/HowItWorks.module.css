@@ -11,97 +11,63 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-8);
+  gap: var(--space-10);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The li only handles the entrance; hover lives on .card so it never inherits the stagger delay. */
+/* The li handles the entrance, draws the line and places the arrow on it. */
 .step {
   position: relative;
-  display: flex;
+}
+
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: 3rem calc(var(--space-10) * -1);
+  inset-inline-start: calc(1.5rem - 1px);
+  inline-size: 2px;
+  background: var(--color-mint-border);
 }
 
 .card {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: var(--space-4);
-  border: 1px solid var(--color-mint-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform var(--duration-base) var(--ease-standard),
-    box-shadow var(--duration-base) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
+  position: relative;
+  padding-inline-start: 4.5rem;
 }
 
-/* Final step: a soft mint tint to show the automation is live. */
-.final {
-  border-color: color-mix(in srgb, var(--color-mint-pressed) 45%, var(--color-border));
-  background: var(--color-surface-mint);
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.count {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-  line-height: 1;
-}
-
-.countLabel {
-  margin-inline-end: -0.12em;
-  font-size: 0.75rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.number {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: var(--font-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--brand-soft-teal);
-}
-
-.iconBox {
+.marker {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1;
   display: grid;
   place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  border: 1px solid var(--color-mint-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-mint);
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-surface);
   color: var(--color-accent);
-  transition: background-color var(--duration-base) var(--ease-standard);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
 }
 
-.final .iconBox {
-  background: var(--color-mint-pressed-soft);
+/* Final step: filled, to show the automation is live. */
+.final .marker {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
 }
 
 @media (hover: hover) {
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-mint-pressed);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-accent) 14%, transparent);
-  }
-
-  .card:hover .iconBox {
-    background: var(--color-mint-pressed-soft);
+  .step:hover .marker {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
   }
 
   .step:hover .arrow svg {
@@ -110,7 +76,8 @@
 }
 
 .title {
-  margin: var(--space-3) 0 0;
+  margin: 0;
+  padding-block-start: var(--space-2);
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: var(--font-weight-heavy);
@@ -122,26 +89,24 @@
 
 .text {
   margin: var(--space-2) 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
 
+/* Sits on the line, halfway to the next step. */
 .arrow {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: calc(var(--space-8) / -2 - 1rem);
+  inset-block-end: calc(var(--space-10) / -2 - 0.75rem);
+  inset-inline-start: 0.75rem;
   z-index: 1;
-  display: none;
+  display: grid;
   place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
-  border: 1px solid var(--color-border);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--color-mint-border);
   border-radius: 50%;
   background: var(--color-surface);
-  color: var(--color-mint-pressed);
-  transform: translateY(-50%);
+  color: var(--color-accent);
   transition:
     background-color var(--duration-base) var(--ease-standard),
     border-color var(--duration-base) var(--ease-standard),
@@ -149,18 +114,19 @@
 }
 
 .arrow svg {
+  rotate: 90deg;
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 /* Each arrow lands just after its own card, reading left to right as progression. */
 .step[data-state='pending'] .arrow {
   opacity: 0;
-  transform: translate(-6px, -50%);
+  transform: translateX(-6px);
 }
 
 .step[data-state='shown'] .arrow {
   opacity: 1;
-  transform: translateY(-50%);
+  transform: none;
   transition:
     opacity 350ms var(--ease-standard) calc(var(--reveal-delay, 0ms) + 300ms),
     transform 350ms var(--ease-standard) calc(var(--reveal-delay, 0ms) + 300ms),
@@ -200,12 +166,8 @@
     --turn: 3;
   }
 
-  .steps[data-playing] .card {
-    animation: card-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
-  }
-
-  .steps[data-playing] .iconBox {
-    animation: icon-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
+  .steps[data-playing] .marker {
+    animation: marker-turn 1100ms var(--ease-standard) calc(900ms + var(--turn) * var(--beat));
   }
 
   .steps[data-playing] .arrow {
@@ -217,17 +179,11 @@
   }
 }
 
-@keyframes card-turn {
+@keyframes marker-turn {
   30%,
   65% {
-    border-color: var(--color-accent);
-  }
-}
-
-@keyframes icon-turn {
-  30%,
-  65% {
-    background: var(--color-mint-pressed-soft);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
   }
 }
 
@@ -281,6 +237,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
   font-size: 0.9375rem;
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
@@ -323,14 +280,35 @@
   box-shadow: 0 2px 6px color-mix(in srgb, var(--color-accent) 12%, transparent);
 }
 
-@media (min-width: 1200px) {
-  .arrow {
-    display: grid;
+/* Wide screens: the timeline runs across, with the arrows pointing right. */
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-8);
   }
 
-  /* Titles stay on one line here, so descriptions start level without reserved space. */
+  .step:not(:last-child)::before {
+    inset-block: calc(1.5rem - 1px) auto;
+    inset-inline: 3rem calc(var(--space-8) * -1);
+    inline-size: auto;
+    block-size: 2px;
+  }
+
+  .card {
+    padding: 4.25rem 0 0;
+  }
+
   .title {
-    white-space: nowrap;
+    padding-block-start: 0;
+  }
+
+  .arrow {
+    inset-block: 0.75rem auto;
+    inset-inline: auto calc(var(--space-8) * -1 + 1.25rem);
+  }
+
+  .arrow svg {
+    rotate: none;
   }
 }
 
@@ -338,27 +316,17 @@
   .section {
     padding-block: var(--section-padding-block);
   }
-}
 
-@media (max-width: 1199px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8) var(--space-6);
+  .step:has(+ .step[data-state='shown']) .arrow {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
   }
 }
 
 @media (max-width: 767px) {
   .section {
     padding-block: 64px;
-  }
-
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-
-  .card {
-    padding: var(--space-4);
   }
 
   .cta {
@@ -370,40 +338,20 @@
     max-inline-size: 22rem;
   }
 
-  /* Stacked cards enter one at a time, so no stagger delay is needed. */
+  /* Stacked steps enter one at a time, so no stagger delay is needed. */
   .steps .step[data-state='shown'] {
     transition-delay: 0ms;
-  }
-
-  /* Between stacked cards the arrow points down, and fills once the next step is reached. */
-  .arrow {
-    inset-block-start: calc(100% + var(--space-8) / 2);
-    inset-inline: calc(50% - 1rem) auto;
-    display: grid;
-  }
-
-  .arrow svg {
-    rotate: 90deg;
-  }
-
-  .step:has(+ .step[data-state='shown']) .arrow {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .number,
-  .iconBox,
+  .marker,
   .arrow,
   .arrow svg,
   .cta a {
     transition: none;
   }
 
-  .card:hover,
   .cta a:hover,
   .cta a:active,
   .step:hover .arrow svg {
@@ -412,6 +360,17 @@
 
   .step[data-state='pending'] .arrow {
     opacity: 1;
-    transform: translateY(-50%);
+    transform: none;
   }
+}
+
+/* Small label above each title; keeps the "Step" wording the Med Spas page has always shown. */
+.stepLabel {
+  display: block;
+  margin-block-end: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }

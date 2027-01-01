@@ -9,10 +9,10 @@ export interface DefinitionListProps {
   tone?: SectionTone;
 }
 
-/** Heading on the left, plain statements on the right. */
+/** Heading, then plain statements in a compact grid. */
 export function DefinitionList({ content, id, tone }: DefinitionListProps) {
   return (
-    <Section id={id} intro={content} tone={tone} layout="split">
+    <Section id={id} intro={content} tone={tone}>
       <ul className={styles.list}>
         {content.items.map((item) => (
           <li key={item.title} className={styles.item}>

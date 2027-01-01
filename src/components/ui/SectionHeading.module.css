@@ -9,7 +9,7 @@
   gap: var(--space-3);
   margin: 0 0 var(--space-4);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   line-height: 1;

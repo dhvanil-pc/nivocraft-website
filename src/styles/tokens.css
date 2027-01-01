@@ -41,7 +41,6 @@
   --color-focus-ring: var(--brand-midnight-navy);
   --color-success: #15803d;
   --color-warning: #92400e;
-  --color-danger: #b91c1c;
 
   /* Typography: Manrope for headings, Inter for body (loaded via next/font in layout.tsx) */
   --font-sans:
@@ -52,6 +51,8 @@
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
+  /* Running text: 17px. Captions are never smaller than --font-size-sm (14px). */
+  --font-size-body: 1.0625rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
   --font-size-2xl: 1.5rem;
@@ -69,7 +70,7 @@
   --line-height-normal: 1.6;
   --letter-spacing-tight: -0.02em;
   --letter-spacing-wide: 0.12em;
-  --measure: 65ch;
+  --measure: 68ch;
 
   /* Spacing scale (4px base) */
   --space-1: 0.25rem;
@@ -110,11 +111,12 @@
   /* Borders and shadows */
   --border-width: 1px;
   --border-default: var(--border-width) solid var(--color-border);
-  --shadow-sm: 0 2px 8px rgb(11 31 42 / 0.05);
-  --shadow-md: 0 8px 24px rgb(11 31 42 / 0.08);
-  --shadow-lg: 0 16px 40px rgb(11 31 42 / 0.12);
+  /* Card shadows: visible on white and on tinted bands. Cards pair them with a 1px border. */
+  --shadow-sm: 0 1px 2px rgb(15 30 60 / 0.06), 0 8px 24px -6px rgb(15 30 60 / 0.14);
+  --shadow-md: 0 2px 4px rgb(15 30 60 / 0.07), 0 14px 32px -8px rgb(15 30 60 / 0.18);
+  --shadow-lg: 0 4px 8px rgb(15 30 60 / 0.08), 0 24px 48px -12px rgb(15 30 60 / 0.24);
   --shadow-nav: 0 8px 32px rgb(11 31 42 / 0.14);
-  --shadow-hover: 0 12px 32px rgb(11 31 42 / 0.1);
+  --shadow-hover: 0 4px 8px rgb(15 30 60 / 0.08), 0 20px 40px -10px rgb(15 30 60 / 0.24);
   --shadow-dark: 0 8px 24px rgb(0 0 0 / 0.18);
   --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-focus-ring);
 

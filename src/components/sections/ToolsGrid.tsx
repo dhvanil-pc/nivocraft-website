@@ -8,7 +8,7 @@ import styles from './ToolsGrid.module.css';
 /** Channels and tools a build can use, with the conditions stated beside them. */
 export function ToolsGrid({ content }: { content: SectionIntro & ToolsContent }) {
   return (
-    <Section id="integrations" intro={content} tone="mint" layout="split">
+    <Section id="integrations" intro={content} tone="mint">
       <h3 className="visually-hidden">{content.label}</h3>
       <ul className={styles.list}>
         {content.items.map((tool) => (

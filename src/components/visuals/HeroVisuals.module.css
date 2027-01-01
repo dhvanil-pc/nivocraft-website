@@ -3,10 +3,6 @@
   position: relative;
 }
 
-.home {
-  padding-block-end: 5.5rem;
-}
-
 .trail {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -18,10 +14,10 @@
 }
 
 .trail {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: var(--space-4);
+  /* Below the browser, so it never covers the sample form. */
+  position: relative;
   max-inline-size: 23rem;
+  margin: var(--space-4) auto 0;
   padding: var(--space-4) var(--space-5);
 }
 
@@ -31,7 +27,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--font-size-sm);
 }
 
 .trailHead b {
@@ -62,7 +58,7 @@
 
 .time {
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -76,18 +72,4 @@
   inset-block-end: 0;
   inset-inline-end: 0;
   inline-size: 27%;
-}
-
-/* On phones the follow-up card sits below the sample form instead of over it. */
-@media (max-width: 639px) {
-  .home {
-    padding-block-end: 8.25rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .trail {
-    inset-inline: calc(var(--space-8) * -1) auto;
-    inline-size: 23rem;
-  }
 }

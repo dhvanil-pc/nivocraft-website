@@ -1,3 +1,4 @@
+import { ROUTES } from '@/config/routes';
 import { type AboutPageContent } from '@/types/sections';
 
 import { DISCOVERY_CTA, DISCOVERY_NOTE } from './cta';
@@ -33,8 +34,9 @@ export const ABOUT: AboutPageContent = {
     paragraphs: [
       'Larger companies have staff whose whole job is answering inquiries quickly, following up and keeping records clean. A med spa with two people at the front desk, or a local business where the owner still answers the phone, usually doesn’t.',
       'Good automation and a clear website close much of that gap, but only if they’re built around how the business really works. That’s the job NivoCraft takes on: start with the problem, build the smallest useful thing, and hand it over in a form the owner controls.',
-      'You can see it in our client work: for Shubh Global Trade we built a product website that brings in quote requests and an admin panel where the owner answers every enquiry and updates the site without a developer.',
+      'You can see it in our client work: for a water treatment supplier we built a product website that brings in quote requests and an admin panel where the owner answers every enquiry and updates the site without a developer.',
     ],
+    link: { label: 'Read the case study', href: ROUTES.caseStudy('shubh-global-trade') },
   },
   principles: {
     eyebrow: 'How we work',

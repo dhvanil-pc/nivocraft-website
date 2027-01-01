@@ -13,7 +13,7 @@ export interface SectionProps {
   id: string;
   intro: SectionIntro;
   tone?: SectionTone;
-  /** Heading above the content (default), or beside it on large screens. */
+  /** @deprecated Ignored: headings always sit above their content. */
   layout?: 'stack' | 'split';
   /** Extra content under the heading, such as a link or a label. */
   aside?: ReactNode;
@@ -22,30 +22,21 @@ export interface SectionProps {
 }
 
 /** Standard page section: background, container, heading and content. */
-export function Section({
-  id,
-  intro,
-  tone = 'white',
-  layout = 'stack',
-  aside,
-  children,
-  className,
-}: SectionProps) {
+export function Section({ id, intro, tone = 'white', aside, children, className }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
       className={cx(styles.section, styles[tone], className)}
     >
-      <div className={cx(styles.container, layout === 'split' && styles.split)}>
-        <Reveal className={styles.head}>
+      <div className={styles.container}>
+        <Reveal>
           <SectionHeading
             id={`${id}-title`}
             eyebrow={intro.eyebrow}
             headline={intro.headline}
             description={intro.description}
             tone={tone === 'navy' ? 'dark' : 'light'}
-            className={cx(layout === 'split' && styles.splitHeading)}
           />
           {aside && <div className={styles.aside}>{aside}</div>}
         </Reveal>

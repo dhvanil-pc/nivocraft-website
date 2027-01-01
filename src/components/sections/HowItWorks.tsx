@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { staggerDelay } from '@/lib/utils/stagger';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -15,7 +14,7 @@ export interface HowItWorksProps {
   content: HowItWorksContent;
 }
 
-/** Four steps from the strategy call to live automation, as cards joined by arrows. */
+/** Four steps from the strategy call to live automation, as one connected timeline. */
 export function HowItWorks({ content }: HowItWorksProps) {
   const lastIndex = content.steps.length - 1;
 
@@ -38,15 +37,12 @@ export function HowItWorks({ content }: HowItWorksProps) {
                 <div
                   className={index === lastIndex ? `${styles.card} ${styles.final}` : styles.card}
                 >
-                  <div className={styles.head}>
-                    <span className={styles.iconBox} aria-hidden="true">
-                      <Icon name={step.icon} size={28} strokeWidth={1.7} />
-                    </span>
-                    <span className={styles.count} aria-hidden="true">
-                      <span className={styles.countLabel}>Step</span>
-                      <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
-                    </span>
-                  </div>
+                  <span className={styles.marker} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={styles.stepLabel} aria-hidden="true">
+                    Step
+                  </span>
                   <h3 className={styles.title}>
                     <span className="visually-hidden">Step {index + 1}: </span>
                     {step.title}

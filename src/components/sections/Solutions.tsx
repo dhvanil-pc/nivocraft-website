@@ -119,11 +119,11 @@ export function Solutions({ content }: SolutionsProps) {
       const style = getComputedStyle(frame);
       const top = Number.parseFloat(style.top) || 0;
       const pad = Number.parseFloat(style.paddingBlockStart) || 0;
-      // Height of the pinned arrangement: heading above options in one column, preview beside.
+      // Height of the pinned arrangement: heading above, then options beside the preview.
       const [heading, tabs, stage] = Array.from(layout.children) as HTMLElement[];
       const gap = Number.parseFloat(getComputedStyle(layout).rowGap) || 0;
-      const column = (heading?.offsetHeight ?? 0) + gap + (tabs?.offsetHeight ?? 0);
-      tallest = Math.max(tallest, column, stage?.offsetHeight ?? 0);
+      const body = Math.max(tabs?.offsetHeight ?? 0, stage?.offsetHeight ?? 0);
+      tallest = Math.max(tallest, (heading?.offsetHeight ?? 0) + gap + body);
       const fitsNow = tallest <= window.innerHeight - top - pad * 2;
       const stuck = track.getBoundingClientRect().top < top - 1;
       setFits((previous) => (previous && stuck ? true : fitsNow));

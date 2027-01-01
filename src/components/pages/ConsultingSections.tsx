@@ -1,4 +1,4 @@
-import { Check, MessageCircle, Minus } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
 
 import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
@@ -20,10 +20,7 @@ export function QuestionCard({ content }: { content: ConsultingPageContent['ques
       <h2 className={styles.questionsTitle}>{content.title}</h2>
       <ul className={styles.questionList}>
         {content.items.map((question) => (
-          <li key={question}>
-            <MessageCircle aria-hidden="true" width={20} height={20} strokeWidth={1.75} />
-            {question}
-          </li>
+          <li key={question}>{question}</li>
         ))}
       </ul>
     </div>
@@ -56,7 +53,7 @@ export function Engagements({ content }: { content: EngagementsContent }) {
 export function Deliverable({ content }: { content: DeliverableContent }) {
   const { title, sections, note } = content.outline;
   return (
-    <Section id="deliverable" intro={content} tone="navy" layout="split">
+    <Section id="deliverable" intro={content} tone="navy">
       <figure className={styles.document}>
         <div className={styles.sheet}>
           <h3 className={styles.sheetTitle}>{title}</h3>

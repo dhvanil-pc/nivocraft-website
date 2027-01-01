@@ -26,12 +26,11 @@ export default function AboutPage() {
       <PageHero
         content={PAGE.hero}
         breadcrumbs={[{ name: 'About Us', path: ROUTES.about }]}
-        visual={<AboutFounder founder={FOUNDER} />}
+        visual={<AboutFounder founder={FOUNDER} content={PAGE.founder} />}
       />
       <AboutFacts items={PAGE.facts} />
       <TextSection id="story" content={PAGE.story} />
       <Security content={PAGE.principles} id="principles" />
-      <TextSection id="founder" content={PAGE.founder} tone="mint" />
       <FinalCta content={PAGE.finalCta} />
     </PageFrame>
   );

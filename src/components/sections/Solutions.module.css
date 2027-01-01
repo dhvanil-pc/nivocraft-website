@@ -273,7 +273,7 @@
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-accent) 18%, transparent);
   color: var(--color-mint);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
   text-decoration: none;
@@ -304,24 +304,28 @@
       'tabs stage';
     column-gap: 72px;
   }
+}
 
-  /* Pinned, the heading moves into the left column so heading, options and preview all fit in
-     the window below the navbar. Unpinned, it spans the top, which keeps the height steady
-     while the selected description changes. */
-  .pinned .layout {
-    grid-template-areas:
-      'heading stage'
-      'tabs stage';
-    row-gap: var(--space-8);
+/* Where pinning can happen (PIN_QUERY), the heading is set wider and tighter so heading, options and
+   preview fit in the window below the navbar. It applies before pinning too, because the fit is
+   measured from the unpinned layout. */
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .layout {
+    row-gap: var(--space-6);
   }
 
-  .pinned .stage {
-    align-self: center;
+  .heading {
+    max-inline-size: none;
+    margin-block-end: 0;
   }
 
-  /* The longer headline sits in the narrow left column, so it is set smaller to keep the pinned view in the window. */
-  .pinned .heading h2 {
+  .heading h2 {
     font-size: clamp(1.75rem, 0.9rem + 1.5vw, 2.375rem);
+  }
+
+  .heading p {
+    max-inline-size: none;
+    margin-block-start: var(--space-3);
   }
 }
 

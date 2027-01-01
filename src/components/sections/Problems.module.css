@@ -4,7 +4,6 @@
 
 .list {
   display: grid;
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -12,24 +11,10 @@
 
 .item {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid color-mix(in srgb, var(--color-border-item) 70%, transparent);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.icon {
-  display: grid;
-  align-self: start;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-challenge-icon-bg);
-  color: var(--color-challenge-icon);
+  align-items: center;
+  padding-block: var(--space-6);
+  border-block-start: 1px solid var(--color-border-item);
 }
 
 .problem {
@@ -40,28 +25,41 @@
 }
 
 .detail {
-  margin-block-start: var(--space-1);
+  margin-block-start: var(--space-2);
   color: var(--color-text-body);
 }
 
+/* The "after" side is the raised card. */
 .fix {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-2);
-  margin-block-start: var(--space-3);
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--color-border-soft);
-  color: var(--color-accent-strong);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
   font-weight: var(--font-weight-medium);
 }
 
-.fix svg {
-  margin-block-start: 0.25rem;
+.label {
+  margin-block-end: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cta {
+  display: flex;
+  margin-block-start: var(--space-8);
 }
 
 @media (max-width: 479px) {
+  .cta > * {
+    inline-size: 100%;
+  }
+}
+
+@media (min-width: 768px) {
   .item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10);
   }
 }

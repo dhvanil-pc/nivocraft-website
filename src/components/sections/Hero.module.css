@@ -24,7 +24,7 @@
   align-items: center;
   gap: var(--space-3);
   margin: 0 0 var(--space-5);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.16em;
   line-height: 1;
@@ -177,7 +177,7 @@
 
   .eyebrow {
     margin-block-end: var(--space-4);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   /* Tracks the narrow column so the headline holds three lines from 360px up. */

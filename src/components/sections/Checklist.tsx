@@ -14,10 +14,10 @@ export interface ChecklistProps {
   issues?: boolean;
 }
 
-/** What is included, or what had to be solved, as short statements beside the heading. */
+/** What is included, or what had to be solved, as short statements under the heading. */
 export function Checklist({ content, id, tone = 'mint', issues }: ChecklistProps) {
   return (
-    <Section id={id} intro={content} tone={tone} layout="split">
+    <Section id={id} intro={content} tone={tone}>
       <ul className={cx(styles.list, tone === 'navy' && styles.dark)}>
         {content.items.map((item) => (
           <li key={item}>

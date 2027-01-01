@@ -468,7 +468,7 @@ export interface CaseStudiesPageContent extends PageContent {
 
 export interface AboutPageContent extends PageContent {
   facts: { term: string; value: string }[];
-  story: SectionIntro & { paragraphs: string[] };
+  story: SectionIntro & { paragraphs: string[]; link?: LinkItem };
   principles: SecurityContent;
   founder: SectionIntro & { paragraphs: string[] };
 }

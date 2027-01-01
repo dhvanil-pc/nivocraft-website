@@ -70,7 +70,9 @@ export function Offerings({
                   </ul>
                 </div>
                 <Reveal variant="fade" className={styles.visual}>
-                  <OfferingVisual visual={item.visual} />
+                  <div className={styles.preview}>
+                    <OfferingVisual visual={item.visual} />
+                  </div>
                 </Reveal>
               </article>
             ))}

@@ -17,17 +17,19 @@
 .header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-2);
 }
 
 .context {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-inverse-secondary);
+  white-space: nowrap;
 }
 
 .context svg {
@@ -37,7 +39,8 @@
 
 /* Quiet disclosure: it labels the scenario without drawing the eye. */
 .label {
-  font-size: 0.75rem;
+  margin-inline-start: auto;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
   color: var(--color-text-inverse-soft);
 }
@@ -182,7 +185,7 @@
 }
 
 .outcomeDetail {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
   text-wrap: balance;
@@ -190,7 +193,7 @@
 
 .card .footer {
   margin-block-start: var(--space-3);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
   text-align: center;
   color: var(--color-mint);

@@ -196,19 +196,15 @@
 
 .item {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: 1.5rem minmax(0, 1fr);
   column-gap: var(--space-4);
   align-items: start;
 }
 
 .iconBox {
   display: grid;
-  place-items: center;
-  inline-size: 48px;
-  block-size: 48px;
-  border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-dark);
+  justify-items: center;
+  padding-block-start: 2px;
   color: var(--color-mint);
 }
 

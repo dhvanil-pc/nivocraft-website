@@ -57,7 +57,8 @@
 }
 
 .form [aria-invalid]:not([type='radio']) {
-  border-color: var(--color-danger);
+  border-width: 2px;
+  border-color: var(--color-text);
 }
 
 .options {
@@ -109,9 +110,9 @@
   align-items: center;
   gap: var(--space-2);
   margin-block-start: var(--space-2);
-  color: var(--color-danger);
+  color: var(--color-text);
   font-size: 0.9375rem;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
 }
 
 .error svg {
@@ -194,12 +195,12 @@
 }
 
 .failure {
-  border: 1px solid var(--color-danger);
+  border: 2px solid var(--color-text-muted);
   background: var(--color-surface);
 }
 
 .failure svg {
-  color: var(--color-danger);
+  color: var(--color-text);
 }
 
 .resultTitle {
@@ -209,7 +210,8 @@
 .noscript {
   padding: var(--space-4);
   border-radius: var(--radius-lg);
-  background: var(--color-warning-soft);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-subtle);
 }
 
 @media (min-width: 640px) {

@@ -26,7 +26,7 @@ export default function ContactPage() {
       </PageHero>
       <div className={styles.section}>
         <div className={styles.grid}>
-          <section aria-labelledby="form-title">
+          <section aria-labelledby="form-title" className={styles.formCard}>
             <h2 id="form-title" className={styles.title}>
               {form.title}
             </h2>

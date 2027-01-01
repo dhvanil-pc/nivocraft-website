@@ -25,36 +25,10 @@
   padding-inline: var(--container-padding-inline);
 }
 
-.head {
-  position: relative;
-}
-
 .content {
   min-inline-size: 0;
 }
 
-.splitHeading {
-  margin-block-end: 0;
-}
-
-.split {
-  display: grid;
-  gap: var(--space-6);
-}
-
 .aside {
   margin-block-start: var(--space-5);
-}
-
-@media (min-width: 1024px) {
-  .split {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-18);
-    align-items: start;
-  }
-
-  .split .head {
-    position: sticky;
-    inset-block-start: 7rem;
-  }
 }

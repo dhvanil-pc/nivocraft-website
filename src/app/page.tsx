@@ -12,6 +12,7 @@ import { ServiceLanes } from '@/components/sections/ServiceLanes';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { HomeHeroVisual } from '@/components/visuals/HeroVisuals';
 import { ROUTES } from '@/config/routes';
+import { DISCOVERY_CTA } from '@/content/cta';
 import { FOUNDER } from '@/content/founder';
 import { HOME } from '@/content/home';
 import { personJsonLd } from '@/lib/seo/json-ld';
@@ -25,7 +26,7 @@ export default function HomePage() {
     <PageFrame>
       <JsonLd data={personJsonLd({ name: FOUNDER.name, jobTitle: FOUNDER.role })} />
       <PageHero content={HOME.hero} visual={<HomeHeroVisual />} />
-      <Problems content={HOME.problems} />
+      <Problems content={HOME.problems} cta={DISCOVERY_CTA} />
       <ServiceLanes content={HOME.services} />
       <Journey content={HOME.journey} />
       <IndustryPanels content={HOME.industries} />

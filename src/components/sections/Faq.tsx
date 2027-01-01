@@ -21,7 +21,7 @@ export function Faq({ content }: FaqProps) {
       <JsonLd data={faqJsonLd(content.items)} />
       <div className={styles.container}>
         <div className={styles.grid}>
-          <Reveal className={styles.aside}>
+          <Reveal>
             <SectionHeading
               id="faq-title"
               eyebrow={content.eyebrow}

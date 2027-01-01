@@ -11,7 +11,7 @@ export interface SecurityProps {
   id?: string;
 }
 
-/** Commitments or limits on the dark background, beside a short statement of what they add up to. */
+/** Commitments or limits on the dark background: the statement, then a compact grid of them. */
 export function Security({ content, id = 'data-security' }: SecurityProps) {
   return (
     <section id={id} className={styles.section} aria-labelledby="security-title">
@@ -32,7 +32,7 @@ export function Security({ content, id = 'data-security' }: SecurityProps) {
             return (
               <Reveal as="li" key={item.title} delay={staggerDelay(index)} className={styles.item}>
                 <span className={styles.iconBox} aria-hidden="true">
-                  <Icon name={item.icon} size={28} strokeWidth={1.75} />
+                  <Icon name={item.icon} size={24} strokeWidth={1.75} />
                 </span>
                 <div>
                   <h3 className={styles.itemTitle}>{item.title}</h3>

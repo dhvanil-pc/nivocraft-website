@@ -1,0 +1,20 @@
+.note {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: var(--measure);
+  margin-block-start: var(--space-8);
+  padding-inline-start: var(--space-5);
+  border-inline-start: 3px solid var(--color-border-strong);
+  color: var(--color-text-body);
+}
+
+.note h3 {
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+}

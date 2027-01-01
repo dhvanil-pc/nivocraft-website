@@ -266,13 +266,12 @@
   }
 }
 
-/* Desktop: two zones, with a gutter at the far end so nothing crowds a floating widget. */
+/* Desktop: two zones, both ends flush with the container. */
 @media (min-width: 1024px) {
   .bottom {
     display: grid;
     grid-template-columns: 1fr auto;
     column-gap: var(--space-6);
-    padding-inline-end: var(--space-16);
   }
 
   .toTop {

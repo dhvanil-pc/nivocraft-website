@@ -4,10 +4,11 @@ One system for the whole site. The Med Spas page (`/industries/med-spas/`) is th
 
 ## Look
 
-- **Colors:** teal, mint and navy with slate text. No color per service or industry. Red appears only in the "before" card, orange only on small "needs you" tags inside example screens.
-- **Type:** Manrope for headings, with part of each heading in the accent color; Inter for text. Section headings open with a small uppercase eyebrow and a short line.
+- **Colors:** teal, mint and navy with slate text. No color per service or industry. No red anywhere: "before" and negative states use slate or neutral colors. Orange only on small "needs you" tags inside example screens.
+- **Type:** Manrope for headings, with part of each heading in the accent color; Inter for text. Section headings open with a small uppercase eyebrow and a short line, and always sit above their content: no title in a side column, on any page, Med Spas included.
+- **Readability:** body 17 to 18px with line-height 1.6, lines of 68 characters at most (`--measure`), captions at least 14px at 4.5:1 contrast or better.
 - **Rhythm:** a pale mint opening (navy on AI Automation), then white, tint and mint sections broken up by navy ones with a teal glow from the bottom edge. Every page ends on the navy discovery call section or on white before the footer.
-- **Shapes:** pill buttons, 16 to 24px corners on cards and pictures, soft shadows.
+- **Shapes:** pill buttons, 16 to 24px corners on cards and pictures. Cards have a 1px border and a visible shadow (`--shadow-sm`, stronger `--shadow-hover` on hover) on white and tinted bands alike. No glow on cards.
 - **Motion:** `Reveal` fades sections in once, `enter-*` classes play in the opening, and the tool hub lights up in order. All of it is off with reduced motion, and content is visible without scripts.
 - **Pictures:** drawn previews of real outputs (a conversation, a booking, a website, a report), photos, and the project's own screenshots. Invented people, dates and businesses are labeled as examples.
 
@@ -43,10 +44,12 @@ Components use semantic tokens (`--color-text`, `--color-accent`, `--color-borde
 
 ## Page building blocks
 
-- `PageHero` opens every page except Med Spas, which has its own `Hero`. `Section` sets spacing, tone (`white`, `tint`, `mint`, `navy`), heading and layout (`stack`, or `split` with a heading that stays in view).
+- `PageHero` opens every page except Med Spas, which has its own `Hero`. `Section` sets spacing, tone (`white`, `tint`, `mint`, `navy`), and heading, always stacked above the content. The old `layout` prop is ignored.
 - Shared with Med Spas: `BeforeAfter`, `Security` (dark list), `CaseStudies`, `WebsiteFeature`, `HowItWorks`, `About`, `Faq`, `FinalCta`. Changing one changes that page, so extend it with an optional prop instead.
-- For the other pages: `Problems`, `ServiceLanes`, `ServiceCatalog`, `Offerings`, `Journey` (timeline), `IndustryPanels`, `Checklist`, `ToolsGrid`, `CompareTable`, `TechStack`, `RelatedPages`, `TextSection`, `DefinitionList`. Parts used by one page live in `components/pages/`.
+- For the other pages: `Problems`, `ServiceLanes`, `ServiceCatalog`, `Offerings`, `Journey` and `HowItWorks` (open connected timelines), `IndustryPanels`, `Checklist`, `ToolsGrid`, `CompareTable`, `TechStack`, `RelatedPages`, `TextSection`, `DefinitionList`. Parts used by one page live in `components/pages/`.
 - Vary the layout between neighboring sections, and use cards only for things people choose between or compare.
+- Icons must say something specific. Prefer none over repeated thin icons in pale tiles.
+- Client names and screenshots appear only where the case study is presented, never in a hero except on the case study page.
 - Icons come from the registry in `ui/Icon`. Add a name there before using it in content.
 
 ## Buttons

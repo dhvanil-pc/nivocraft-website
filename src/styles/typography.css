@@ -1,7 +1,7 @@
 /* Base typography. Element defaults only; components style variants in CSS Modules. */
 body {
   font-family: var(--font-sans);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-body);
   line-height: var(--line-height-normal);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
