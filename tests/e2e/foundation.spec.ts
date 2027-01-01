@@ -187,7 +187,6 @@ test.describe('seo infrastructure', () => {
       '/services/website-development/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/services/ai-consulting/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/industries/med-spas/': ['Service', 'BreadcrumbList', 'FAQPage'],
-      '/industries/hvac/': ['Service', 'BreadcrumbList', 'FAQPage'],
       '/case-studies/shubh-global-trade/': ['CreativeWork', 'BreadcrumbList'],
       '/about/': ['Person', 'BreadcrumbList'],
     };
@@ -223,7 +222,6 @@ test.describe('seo infrastructure', () => {
       'website-development',
       'ai-consulting',
       'med-spas',
-      'hvac',
     ]) {
       const response = await request.get(`/og/${card}.png`);
       expect(response.headers()['content-type'], card).toBe('image/png');

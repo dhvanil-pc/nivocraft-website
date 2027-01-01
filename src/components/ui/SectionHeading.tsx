@@ -1,6 +1,8 @@
 import { type HeadlineSegment } from '@/types/sections';
 import { cx } from '@/lib/utils/cx';
 
+import { Headline } from './Headline';
+
 import styles from './SectionHeading.module.css';
 
 export interface SectionHeadingProps {
@@ -28,15 +30,7 @@ export function SectionHeading({
         <p className={cx(styles.eyebrow, tone === 'dark' && styles.eyebrowDark)}>{eyebrow}</p>
       )}
       <h2 id={id} className={styles.title}>
-        {headline.map((segment, index) =>
-          segment.accent ? (
-            <span key={index} className={styles.accent}>
-              {segment.text}
-            </span>
-          ) : (
-            <span key={index}>{segment.text}</span>
-          ),
-        )}
+        <Headline segments={headline} />
       </h2>
       {description && <p className={styles.description}>{description}</p>}
     </div>

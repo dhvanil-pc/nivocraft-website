@@ -25,10 +25,6 @@ export const OG_CARDS = {
     label: 'For med spas',
     title: 'Turn after-hours inquiries into booked consultations.',
   },
-  hvac: {
-    label: 'For HVAC companies',
-    title: 'Capture service requests while your techs are on the job.',
-  },
 } as const;
 
 export type OgCard = keyof typeof OG_CARDS;

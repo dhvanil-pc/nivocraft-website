@@ -1,7 +1,6 @@
 import { ROUTES } from '@/config/routes';
 import { type FooterContent } from '@/types/content';
 
-import { getPublishedIndustries } from './industries';
 import { PRIVACY_POLICY, TERMS_AND_CONDITIONS } from './legal';
 import { getPublishedServices } from './services';
 
@@ -21,16 +20,10 @@ export const FOOTER: FooterContent = {
       ],
     },
     {
-      title: 'Industries',
-      links: getPublishedIndustries().map(({ name, slug }) => ({
-        label: name,
-        href: ROUTES.industry(slug),
-      })),
-    },
-    {
       title: 'Company',
       booking: true,
       links: [
+        { label: 'Med Spas', href: ROUTES.industry('med-spas') },
         { label: 'About Us', href: ROUTES.about },
         { label: 'Case Studies', href: ROUTES.caseStudies },
         { label: 'Contact Us', href: ROUTES.contact },

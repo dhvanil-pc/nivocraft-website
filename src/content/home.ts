@@ -249,14 +249,6 @@ export const HOME: HomePageContent = {
         ],
         linkLabel: 'See med spa solutions',
       },
-      {
-        slug: 'hvac',
-        title: 'HVAC companies',
-        description:
-          'Missed calls while techs are on jobs, and a website with clear service areas.',
-        points: ['Missed-call text back', 'Estimate follow-up', 'Maintenance plan reminders'],
-        linkLabel: 'See HVAC solutions',
-      },
     ],
   },
   caseStudies: {

@@ -269,7 +269,7 @@ export interface SitePreviewContent {
   title: string;
   text: string;
   button: string;
-  art: 'hvac' | 'med-spa' | 'house' | 'garden' | 'plumbing' | 'ac-unit' | 'storefront';
+  art: 'med-spa' | 'house' | 'garden' | 'plumbing' | 'ac-unit' | 'storefront';
   form?: { title: string; fields: string[]; button: string };
   tiles?: string[];
 }
@@ -323,11 +323,6 @@ export interface JourneyContent extends SectionIntro {
   steps: { time: string; title: string; description: string; icon: string }[];
 }
 
-export interface FeatureListContent extends SectionIntro {
-  items: IconItem[];
-  link?: LinkItem;
-}
-
 /** Short statements with a check mark. */
 export interface ChecklistContent extends SectionIntro {
   items: string[];
@@ -379,11 +374,6 @@ export interface IndustriesOverviewContent extends SectionIntro {
     points: string[];
     linkLabel: string;
   }[];
-}
-
-export interface EmergenciesContent extends SectionIntro {
-  rules: { when: string; then: string }[];
-  note: string;
 }
 
 export interface TechStackContent {
@@ -465,15 +455,6 @@ export interface ConsultingPageContent extends ServicePageContent {
   howItWorks: HowItWorksContent;
   compare: CompareContent;
   fit: FitContent;
-}
-
-export interface HvacPageContent extends ServicePageContent {
-  beforeAfter: BeforeAfterContent;
-  journey: JourneyContent;
-  capabilities: FeatureListContent;
-  emergencies: EmergenciesContent;
-  websites: WebsiteFeatureContent;
-  howItWorks: HowItWorksContent;
 }
 
 export interface IndustriesPageContent extends PageContent {

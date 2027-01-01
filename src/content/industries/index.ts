@@ -13,13 +13,6 @@ const INDUSTRIES: Record<IndustrySlug, IndustryEntry> = {
     icon: 'Sparkles',
     status: 'published',
   },
-  hvac: {
-    slug: 'hvac',
-    name: 'HVAC',
-    summary: 'Capture service requests while your techs are on the job',
-    icon: 'AirVent',
-    status: 'published',
-  },
 };
 
 export function getPublishedIndustries(): readonly IndustryEntry[] {

@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Optimized images change only with a new file name, so cache them for 31 days.
+    minimumCacheTTL: 2678400,
   },
   experimental: {
     // Group CSS per route by cost instead of merging everything shared, which keeps each page's

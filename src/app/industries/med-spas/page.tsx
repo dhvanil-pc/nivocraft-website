@@ -41,14 +41,7 @@ export default function MedSpasPage() {
       />
       <Hero
         content={MED_SPAS.hero}
-        breadcrumbs={
-          <Breadcrumbs
-            items={[
-              { name: 'Industries', path: ROUTES.industries },
-              { name: 'Med Spas', path },
-            ]}
-          />
-        }
+        breadcrumbs={<Breadcrumbs items={[{ name: 'Med Spas', path }]} />}
       />
       <Challenges content={MED_SPAS.challenges} />
       <Solutions content={MED_SPAS.solutions} />

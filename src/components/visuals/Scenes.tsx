@@ -139,7 +139,6 @@ function Storefront() {
 }
 
 const SCENES: Record<DrawnArt, () => ReactNode> = {
-  hvac: () => <HouseScene time="night" />,
   house: () => <HouseScene time="day" />,
   garden: Garden,
   plumbing: Faucet,

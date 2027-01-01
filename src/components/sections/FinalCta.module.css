@@ -1,6 +1,5 @@
 .section {
-  padding-block: 112px 120px;
-  /* Centered on the bottom edge and 50% wide: the footer curve repeats these colors to join it. */
+  padding-block: clamp(4.5rem, 9vw, 8rem);
   background: var(--color-bg-inverse);
   color: var(--color-text-inverse);
 }
@@ -11,202 +10,81 @@
   padding-inline: var(--container-padding-inline);
 }
 
-.grid {
-  display: grid;
-  gap: var(--space-20);
-  align-items: center;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-4);
-  font-size: 0.8125rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--color-mint);
-}
-
-.eyebrow::before {
-  content: '';
-  flex: none;
-  inline-size: 36px;
-  block-size: 2px;
-  border-radius: var(--radius-xs);
-  background: currentColor;
+.copy {
+  max-inline-size: 52rem;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem);
   font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.06;
+  letter-spacing: var(--letter-spacing-display);
   color: var(--color-text-inverse);
   text-wrap: balance;
 }
 
-.accent {
-  color: var(--color-highlight);
-}
-
 .description {
-  max-inline-size: 36rem;
+  max-inline-size: 38rem;
   margin: var(--space-6) 0 0;
-  font-size: 1.1875rem;
-  line-height: 1.6;
+  font-size: var(--font-size-lead);
+  line-height: 1.55;
   color: var(--color-text-inverse-secondary);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
   margin-block-start: var(--space-10);
 }
 
-.reassurance {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: var(--space-6) 0 0;
-  font-size: 0.9375rem;
+.email {
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-text-inverse-secondary);
+}
+
+.email a {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mint);
+  text-underline-offset: 0.25em;
+}
+
+.email a:hover {
+  color: var(--color-mint);
+}
+
+.reassurance,
+.tools {
+  margin: var(--space-8) 0 0;
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid rgb(255 255 255 / 0.16);
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--color-text-inverse-secondary);
 }
 
-.reassurance svg {
-  flex: none;
-  color: var(--color-mint);
+.tools {
+  margin-block-start: 0;
+  padding-block-start: var(--space-3);
+  border: 0;
 }
 
-.visual {
-  display: grid;
-  justify-items: end;
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr) 29.5rem;
-    gap: var(--space-10);
-  }
-}
-
-@media (max-width: 1199px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr) 26rem;
-    gap: var(--space-6);
-  }
-}
-
-@media (max-width: 1023px) {
-  .section {
-    padding-block: 96px;
-  }
-
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
-  }
-
-  .visual {
-    justify-items: start;
-  }
+.tools span {
+  color: var(--color-text-inverse);
 }
 
 @media (max-width: 767px) {
-  .section {
-    padding-block: 64px 72px;
-  }
-
-  .grid {
-    gap: 44px;
-  }
-
-  .description {
-    font-size: 1.03125rem;
-  }
-
   .actions {
     flex-direction: column;
-    gap: 12px;
-    margin-block-start: 32px;
+    align-items: stretch;
   }
 
-  .actions > * {
+  .actions > a {
     inline-size: 100%;
   }
-
-  .reassurance {
-    align-items: flex-start;
-    font-size: 0.90625rem;
-  }
-
-  .reassurance svg {
-    margin-block-start: 2px;
-  }
-}
-
-@media (max-width: 767px) {
-  .title {
-    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.125rem);
-  }
-}
-
-/* No picture: one centered column. */
-.grid.centered {
-  grid-template-columns: minmax(0, 46rem);
-  justify-content: center;
-}
-
-.centered .copy {
-  text-align: center;
-}
-
-.centered .description {
-  margin-inline: auto;
-}
-
-.centered .eyebrow,
-.centered .actions,
-.centered .reassurance {
-  justify-content: center;
-}
-
-.centered .eyebrow::before {
-  content: none;
-}
-
-/* V3: never a side column. Copy centered on top, the tool diagram (when there is one) under it. */
-.grid,
-.grid.centered {
-  grid-template-columns: minmax(0, 46rem);
-  justify-content: center;
-  gap: var(--space-14);
-}
-
-.copy {
-  text-align: center;
-}
-
-.description {
-  margin-inline: auto;
-}
-
-.eyebrow,
-.actions,
-.reassurance {
-  justify-content: center;
-}
-
-.eyebrow::before {
-  content: none;
-}
-
-.visual {
-  justify-items: center;
 }

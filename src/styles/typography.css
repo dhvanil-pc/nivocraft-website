@@ -1,7 +1,7 @@
 /* Base typography. Element defaults only; components style variants in CSS Modules. */
 body {
   font-family: var(--font-sans);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-body);
   line-height: var(--line-height-normal);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
@@ -21,9 +21,15 @@ h4 {
 
 h1 {
   font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.06;
+  letter-spacing: var(--letter-spacing-display);
 }
 h2 {
   font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 h3 {
   font-size: var(--font-size-xl);

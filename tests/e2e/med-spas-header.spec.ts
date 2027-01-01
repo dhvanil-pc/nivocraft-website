@@ -35,15 +35,15 @@ test.describe('desktop menus', () => {
     await page.goto(MED_SPAS);
     await page.getByRole('button', { name: 'Services' }).focus();
     await page.keyboard.press('Tab');
-    const industries = page.getByRole('button', { name: 'Industries' });
-    await expect(industries).toBeFocused();
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav.getByRole('link', { name: 'Med Spas', exact: true })).toBeFocused();
+    await page.getByRole('button', { name: 'Services' }).focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#menu-industries')).toBeVisible();
-    for (let press = 0; press < 4; press += 1) await page.keyboard.press('Tab');
-    await expect(
-      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Case Studies' }),
-    ).toBeFocused();
-    await expect(page.locator('#menu-industries')).toBeHidden();
+    await expect(page.locator('#menu-services')).toBeVisible();
+    await page.locator('#menu-services').getByRole('link').last().focus();
+    await page.keyboard.press('Tab');
+    await expect(nav.getByRole('link', { name: 'Med Spas', exact: true })).toBeFocused();
+    await expect(page.locator('#menu-services')).toBeHidden();
   });
 
   test('a mouse opens a menu by pointing, and a click elsewhere closes it', async ({ page }) => {
@@ -69,15 +69,12 @@ test.describe('desktop menus', () => {
 
   test('the current area is marked', async ({ page }) => {
     await page.goto(MED_SPAS);
-    await expect(page.getByRole('button', { name: 'Industries' })).toHaveAttribute(
-      'data-active',
-      'true',
-    );
+    const link = page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('link', { name: 'Med Spas', exact: true });
+    await expect(link).toHaveAttribute('data-active', 'true');
+    await expect(link).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('button', { name: 'Services' })).not.toHaveAttribute('data-active');
-    await page.getByRole('button', { name: 'Industries' }).click();
-    await expect(
-      page.locator('#menu-industries').getByRole('link', { name: 'Med Spas' }),
-    ).toHaveAttribute('aria-current', 'page');
   });
 });
 
@@ -121,10 +118,8 @@ test.describe('mobile menu', () => {
     await page.goto(MED_SPAS);
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.locator('#site-menu');
-    await menu.locator('summary').filter({ hasText: 'Industries' }).click();
-    await expect(menu.getByRole('link', { name: 'HVAC' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Med Spas', exact: true })).toBeVisible();
     await menu.locator('summary').filter({ hasText: 'Services' }).click();
-    await expect(menu.getByRole('link', { name: 'HVAC' })).toBeHidden();
 
     await menu.getByRole('link', { name: 'Website Audit' }).click();
     await expect(page).toHaveURL(/\/services\/website-development\/#website-audit$/);
@@ -151,7 +146,6 @@ test('the original footer lists every service, including AI Consulting', async (
     ['AI Consulting', '/services/ai-consulting/'],
     ['All Services', '/services/'],
     ['Med Spas', '/industries/med-spas/'],
-    ['HVAC', '/industries/hvac/'],
     ['About Us', '/about/'],
     ['Case Studies', '/case-studies/'],
     ['Contact Us', '/contact/'],

@@ -1,7 +1,6 @@
 import { ROUTES } from '@/config/routes';
 import { type NavigationContent } from '@/types/content';
 
-import { getPublishedIndustries } from './industries';
 import { getPublishedServices } from './services';
 
 /** Header navigation, built from the service and industry catalogs so menus never drift. */
@@ -21,21 +20,8 @@ export const NAVIGATION: NavigationContent = {
       })),
       footer: { label: 'View all services', href: ROUTES.services },
     },
-    {
-      label: 'Industries',
-      basePath: ROUTES.industries,
-      columns: [
-        {
-          links: getPublishedIndustries().map((industry) => ({
-            label: industry.name,
-            href: ROUTES.industry(industry.slug),
-            icon: industry.icon,
-            description: industry.summary,
-          })),
-        },
-      ],
-      footer: { label: 'View all industries', href: ROUTES.industries },
-    },
+    // Med spas is the one featured industry, so it gets a direct link instead of a menu.
+    { label: 'Med Spas', href: ROUTES.industry('med-spas') },
     { label: 'Case Studies', href: ROUTES.caseStudies },
     { label: 'About Us', href: ROUTES.about },
   ],

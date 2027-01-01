@@ -32,7 +32,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang={SITE.language} className={`${inter.variable} ${poppins.variable}`}>
+    <html
+      lang={SITE.language}
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${poppins.variable}`}
+    >
       <body id="top">
         <a href="#main" className="skip-link">
           Skip to content

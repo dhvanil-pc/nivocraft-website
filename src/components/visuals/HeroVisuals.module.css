@@ -90,11 +90,6 @@
   color: var(--color-accent);
 }
 
-.hvac {
-  position: relative;
-  padding-block-end: var(--space-14);
-}
-
 .scene {
   overflow: hidden;
   aspect-ratio: 8 / 7;

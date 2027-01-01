@@ -375,12 +375,6 @@ export const AI_AUTOMATION: AiAutomationPageContent = {
         href: ROUTES.industry('med-spas'),
       },
       {
-        icon: 'AirVent',
-        title: 'HVAC companies',
-        description: 'Service requests, estimates and maintenance plans.',
-        href: ROUTES.industry('hvac'),
-      },
-      {
         icon: 'ClipboardList',
         title: 'Not sure what to automate first?',
         description: 'Start with AI consulting and a written review.',

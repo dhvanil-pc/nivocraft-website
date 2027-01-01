@@ -17,7 +17,7 @@ async function answer(page: Page, status: number, body: object, delay = 0) {
 
 async function fill(page: Page) {
   await page.getByLabel('Full name').fill('Test Person');
-  await page.getByLabel('Business name').fill('Example Heating');
+  await page.getByLabel('Business name').fill('Example Aesthetics');
   await page.getByLabel('Business email').fill('test@example.com');
   await page.getByLabel('More than one').check();
   await page.getByRole('textbox', { name: 'Message' }).fill('This is an automated test message.');
@@ -135,7 +135,7 @@ test.describe('contact endpoint', () => {
 
   const good = {
     name: 'Test Person',
-    business: 'Example Heating',
+    business: 'Example Aesthetics',
     email: 'test@example.com',
     website: '',
     service: 'both',
