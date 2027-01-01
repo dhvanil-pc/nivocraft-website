@@ -102,6 +102,33 @@ test('the services page compares the three services on the same four points', as
   }
 });
 
+test('each comparison label lines up with its values on wide screens', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Phones stack each service with its own labels.');
+  for (const width of [900, 1200, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/services/');
+    const top = (selector: string) =>
+      page.locator(selector).evaluate((element) => element.getBoundingClientRect().top);
+    for (const [index, term] of [
+      'Start here if',
+      'You receive',
+      'Your time',
+      'Afterwards',
+    ].entries()) {
+      const label = page.locator('#service-list [aria-hidden="true"] > span').nth(index);
+      await expect(label).toHaveText(term);
+      const labelTop = await label.evaluate((element) => element.getBoundingClientRect().top);
+      for (const id of ['ai-automation', 'website-development', 'ai-consulting']) {
+        const valueTop = await top(`#${id} dl > div:nth-child(${index + 1})`);
+        expect(Math.abs(valueTop - labelTop), `${term}, ${id}, ${width}px`).toBeLessThan(1);
+      }
+    }
+  }
+});
+
 test('AI Consulting shows a labelled sample and four engagements with their anchors', async ({
   page,
 }) => {

@@ -138,8 +138,10 @@ export const HOME: HomePageContent = {
         alt: 'Request a quote form asking what you need, size, location, name and phone',
         width: 1440,
         height: 900,
-        caption: 'The quote form, with help for choosing the right size.',
+        caption: 'The quote form asks for the product, size and location.',
         crop: { x: 56, y: 190, width: 744, height: 660 },
+        // "What do you need?" and the size field; location sits beside them and would not fit.
+        phoneCrop: { x: 66, y: 506, width: 354, height: 206 },
       },
       {
         heading: 'What the owner sees',

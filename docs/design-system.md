@@ -2,21 +2,21 @@
 
 One editorial system for the whole site (V3). Every page, Med Spas included, uses the same tokens, sections and rhythm.
 
-## Look
+## Look: the Working Ledger (V3, January 2027)
 
-- **Type:** Poppins (600/700) for headlines and titles, chosen for plain, easy reading (the owner found the serif hard to read). The accent part of a headline is deep teal. Inter for body text at 16 to 19px. Eyebrows are small uppercase labels in meta gray with a dot.
-- **Colors:** midnight navy and deep teal from the brand, on a warm paper background (`#FBFAF7`) with a stone tint (`#F3F2ED`). Electric mint only on navy. No color per service or industry, no gradients or glows.
-- **Layout:** headings always sit above their content. There are no title-left, content-right sections: `Section layout="split"` now means a hairline rule above a wide heading, then full-width content. Vary what follows: ruled ledgers (home problems), numbered timelines (case study steps), image-led rows, wide screenshots with captions, and cards only for things people choose between.
-- **Alignment:** everything starts on the container's left edge, the same line as the logo. Long text keeps a width of about 46rem inside the container; it is never centered on the page. Only the closing call to action is centered.
-- **Cards:** one style everywhere: white, hairline border, the shared `--card-shadow` (deeper `--card-shadow-hover` and a 4px lift on hover), radius-lg. Icons are small teal marks beside a title, never tinted tiles or ringed circles. No red.
-- **Problem and solution:** every problem has a short title and its explanation, then its answer in a tinted strip ("What we do" on service pages, "Solved by" linking to the solution part in a case study).
-- **Shapes:** 6px corners on buttons, 10 to 12px on pictures and cards, light borders, few shadows.
-- **Motion:** `Reveal` fades sections in once, `enter-*` classes play in the opening, arrows nudge on hover. All of it is off with reduced motion, and content is visible without scripts.
-- **Pictures:** real screenshots, drawn previews of real outputs, and photos. Invented people, dates and businesses are labeled as examples.
+A studio that shows its work in ruled documents and real screens. Chosen over two other directions (a day-in-the-life timeline and a founder's notebook) after research on 14 sites; see the work log.
+
+- **Type:** Poppins 600 for headlines (h1 `--font-size-4xl`, 36 to 72px, tracking -0.03em; h2 `--font-size-3xl`, 28 to 48px). Inter for reading text at `--font-size-body` (17 to 19px) and leads at `--font-size-lead`. Nothing informational under 15px. Headings are one colour: ink on paper, white on navy (`Headline` joins segments as plain text). No uppercase eyebrows; a quiet sentence-case label only where it names what something is ("Client project", "Example with sample data", "Sample, fictional business").
+- **Colors:** midnight navy and deep teal from the brand on warm paper (`#FBFAF7`). Teal is for actions and links only. Electric mint only on navy. At most one stone (`--color-bg-subtle`) section and one navy content band per page, plus the closing call to action and the footer. No gradients, glows or per-service colours.
+- **Layout:** headings always sit above their content; never a title in a side column beside the content. Lists of services, problems, steps and principles are ruled rows (`--color-rule` hairlines), not cards. Cards only for bounded objects: a screenshot, a document sheet, a demo panel, a form. Everything starts on the container's left edge; reading width about 46rem. Each page has one signature: Home the enquiry demo and client project band, Services one comparison, AI Automation the overnight log and grouped offerings, Website Development the customer/owner switch, AI Consulting the sample review document, the case study its problem table and annotated screens.
+- **Shapes:** 4px corners on buttons (52px tall), 8 to 12px on screenshots. Screenshots carry the only real shadow (`--shadow-screen`); cards are flat.
+- **Pictures:** real Shubh Global Trade screens (sample data) as proof, each used at most once outside the case study. On phones a screenshot is cropped to one legible region inside a fixed box (`Screen`, `Figure`), with "View full size" on the case study. The founder photo is used unmodified. Med spa photos appear on Med Spas only, once each. No drawn illustrations, fake dashboards or stock photos.
+- **Interaction:** tabs (arrow keys, `aria-selected`), step buttons (`aria-pressed`) and native `details` disclosures. No autoplay. Every panel is in the HTML, and `@media (scripting: none)` shows all of them without JavaScript. `Reveal` fades sections in once; all motion is off with reduced motion.
+- **Calls to action:** one filled button per region. The FAQ has no button of its own (the closing call to action follows), except on Med Spas, which keeps its approved prompt (`showCta`). The closing block offers the booking button and the email address.
 
 ## Case study template
 
-`src/app/case-studies/[slug]/page.tsx` follows the order Overview, Problem, Solution, Steps, Results, then a call to action (after the TechAvidus reference): breadcrumbs, label, title, summary and two buttons (book a call, see what we built); the main screenshot; the facts at a glance (client, industry, service, tools); numbered chapters, with the problems as cards and a call-to-action band after the solution. A screenshot's `illustrates` index places it under the part of "What we built" it shows; screenshots without it close the story as a gallery.
+`src/app/case-studies/[slug]/page.tsx` renders `CaseStudyArticle` (`src/components/pages/case-studies/`): breadcrumbs, "Client project", title, summary, booking button and "See what we built"; a website/admin switch; the facts at a glance; a short overview; the problem table (each problem linked to the part that solved it); what we built, in three groups with annotated screenshots; how it was done (closed disclosures on phones); services used as plain links; the closing call to action. Phone crops per screenshot live in `src/content/case-studies/layouts.ts`.
 
 ## Files
 

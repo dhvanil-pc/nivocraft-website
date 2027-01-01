@@ -108,12 +108,10 @@
   list-style: none;
 }
 
-/* Phones enlarge the customer and requirement columns, edge to edge, so the rows stay readable. */
+/* Phones enlarge the customer and requirement columns inside the frame, so the rows stay readable. */
 @media (max-width: 639px) {
   .screen {
     aspect-ratio: var(--w) / var(--h);
-    margin-inline: calc(-1 * var(--container-padding-inline));
-    border-radius: 0;
   }
 
   .screen img {

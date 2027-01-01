@@ -4,6 +4,8 @@ export interface ScreenshotCrop {
   y: number;
   width: number;
   height: number;
+  /** Large screens end the screenshot at this row, above content the capture cuts through. */
+  keep?: number;
 }
 
 /** How a case study is laid out. The facts and words stay in the study itself. */

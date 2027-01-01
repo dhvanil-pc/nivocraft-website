@@ -13,6 +13,8 @@ export interface ScreenCrop {
 export interface HomeScreenshot extends ImageAsset {
   caption: string;
   crop: ScreenCrop;
+  /** A tighter detail below 640px, where the main crop would be too small to read. */
+  phoneCrop?: ScreenCrop;
 }
 
 export interface HomeHeroContent {

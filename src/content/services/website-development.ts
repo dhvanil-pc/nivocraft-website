@@ -35,7 +35,7 @@ export const WEBSITE_DEVELOPMENT: WebsitePage = {
           height: 900,
         },
         visibleHeight: 850,
-        phoneCrop: { x: 830, y: 232, width: 500, height: 515 },
+        phoneCrop: { x: 838, y: 232, width: 484, height: 515 },
         caption: 'Product pages show capacity, typical uses and how to get in touch.',
       },
       {

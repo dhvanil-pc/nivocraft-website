@@ -65,14 +65,16 @@
 }
 
 /*
- * Phones run the frame edge to edge and enlarge one complete region of the screenshot
+ * Phones keep the framed screen inside the gutters and enlarge one complete region of the screenshot
  * (--x, --y, --w, --h in image pixels), so its text stays readable.
  */
 @media (max-width: 639px) {
+  .panel {
+    padding-block-start: var(--space-4);
+  }
+
   .screen {
     aspect-ratio: var(--w) / var(--h);
-    margin-inline: calc(-1 * var(--container-padding-inline));
-    border-radius: 0;
   }
 
   .screen img {

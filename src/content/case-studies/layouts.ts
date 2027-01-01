@@ -21,15 +21,19 @@ const LAYOUTS: Record<string, CaseStudyLayout> = {
       { label: 'Website', src: `${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp` },
       { label: 'Admin panel', src: `${SHUBH_IMAGES}/admin-dashboard-enquiries.webp` },
     ],
-    // Each region is complete on its own: no cut buttons, columns or lines of text.
+    // Each region is complete on its own: no cut buttons, columns or lines of text. The editor
+    // shows its live preview card and the search settings one result, so both stay readable.
     crops: {
       [`${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp`]: crop(60, 170, 560, 520),
-      [`${SHUBH_IMAGES}/website-commercial-ro-product-page.webp`]: crop(830, 170, 510, 590),
+      [`${SHUBH_IMAGES}/website-commercial-ro-product-page.webp`]: {
+        ...crop(830, 170, 510, 590),
+        keep: 850,
+      },
       [`${SHUBH_IMAGES}/website-quote-request-form.webp`]: crop(60, 230, 730, 670),
       [`${SHUBH_IMAGES}/admin-dashboard-enquiries.webp`]: crop(276, 242, 414, 364),
       [`${SHUBH_IMAGES}/admin-enquiry-inbox.webp`]: crop(270, 10, 500, 390),
-      [`${SHUBH_IMAGES}/admin-product-editor-live-preview.webp`]: crop(276, 58, 728, 457),
-      [`${SHUBH_IMAGES}/admin-seo-settings.webp`]: crop(505, 170, 800, 450),
+      [`${SHUBH_IMAGES}/admin-product-editor-live-preview.webp`]: crop(1043, 598, 354, 234),
+      [`${SHUBH_IMAGES}/admin-seo-settings.webp`]: crop(514, 392, 466, 55),
     },
   },
 };

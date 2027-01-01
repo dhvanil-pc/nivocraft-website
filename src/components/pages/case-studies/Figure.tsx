@@ -21,6 +21,7 @@ function cropStyle({ width, height }: FigureProps['shot'], crop: ScreenshotCrop)
     '--crop-width': `${(width / crop.width) * 100}%`,
     '--crop-x': `${(-crop.x / width) * 100}%`,
     '--crop-y': `${(-crop.y / height) * 100}%`,
+    ...(crop.keep && { '--keep-ratio': `${width} / ${crop.keep}` }),
   } as CSSProperties;
 }
 
@@ -32,7 +33,7 @@ export function Figure({ shot, preload, crop }: FigureProps) {
   return (
     <figure className={styles.figure}>
       <div
-        className={cx(styles.frame, crop && styles.cropped)}
+        className={cx(styles.frame, crop && styles.cropped, crop?.keep ? styles.trimmed : null)}
         style={crop && cropStyle(shot, crop)}
       >
         <Image

@@ -231,7 +231,6 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             getOfferings(service, offeringIds).map((offering) => (
               <li key={offering.id}>
                 <Link href={ROUTES.service(service, offering.id)}>{offering.name}</Link>
-                <p>{offering.summary}</p>
               </li>
             )),
           )}

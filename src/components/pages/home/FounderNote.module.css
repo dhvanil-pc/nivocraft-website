@@ -5,6 +5,11 @@
   border-block-start: 1px solid var(--color-rule-strong);
 }
 
+/* With the grid gap, 32px from heading to content, as in the other sections. */
+.title {
+  margin-block-end: var(--space-3);
+}
+
 .photo {
   inline-size: 7.5rem;
   block-size: auto;

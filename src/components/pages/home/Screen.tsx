@@ -23,13 +23,22 @@ const percent = (value: number) => `${(value * 100).toFixed(2)}%`;
 
 /** A real screenshot, cropped to a legible detail inside a box that reserves its height. */
 export function Screen({ shot, width, cropOnPhonesOnly, lcp, phoneSizes, className }: ScreenProps) {
-  const { crop } = shot;
+  const { crop, phoneCrop } = shot;
   const zoom = shot.width / crop.width;
   const phoneWidth = phoneSizes ?? `${Math.round(zoom * 100)}vw`;
 
+  const sizes = phoneCrop
+    ? `(max-width: 639px) ${Math.round((shot.width / phoneCrop.width) * 100)}vw, (max-width: 767px) ${phoneWidth}, ${width}`
+    : `(max-width: 767px) ${phoneWidth}, ${width}`;
+
   return (
     <div
-      className={cx(styles.frame, cropOnPhonesOnly && styles.phonesOnly, className)}
+      className={cx(
+        styles.frame,
+        cropOnPhonesOnly && styles.phonesOnly,
+        phoneCrop && styles.hasPhoneCrop,
+        className,
+      )}
       style={
         {
           '--crop-ratio': `${crop.width} / ${crop.height}`,
@@ -37,6 +46,12 @@ export function Screen({ shot, width, cropOnPhonesOnly, lcp, phoneSizes, classNa
           '--crop-size': percent(zoom),
           '--crop-x': percent(-crop.x / crop.width),
           '--crop-y': percent(-crop.y / crop.height),
+          ...(phoneCrop && {
+            '--phone-ratio': `${phoneCrop.width} / ${phoneCrop.height}`,
+            '--phone-size': percent(shot.width / phoneCrop.width),
+            '--phone-x': percent(-phoneCrop.x / phoneCrop.width),
+            '--phone-y': percent(-phoneCrop.y / phoneCrop.height),
+          }),
         } as CSSProperties
       }
     >
@@ -45,7 +60,7 @@ export function Screen({ shot, width, cropOnPhonesOnly, lcp, phoneSizes, classNa
         alt={shot.alt}
         width={shot.width}
         height={shot.height}
-        sizes={`(max-width: 767px) ${phoneWidth}, ${width}`}
+        sizes={sizes}
         preload={lcp}
         fetchPriority={lcp ? 'high' : 'auto'}
         className={styles.image}

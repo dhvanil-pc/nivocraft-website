@@ -27,3 +27,15 @@
     inline-size: 100%;
   }
 }
+
+@media (max-width: 639px) {
+  .hasPhoneCrop {
+    aspect-ratio: var(--phone-ratio);
+  }
+
+  .hasPhoneCrop .image {
+    inset-block-start: var(--phone-y);
+    inset-inline-start: var(--phone-x);
+    inline-size: var(--phone-size);
+  }
+}

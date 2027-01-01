@@ -313,7 +313,7 @@ export const AI_AUTOMATION: AutomationPage = {
       width: 1440,
       height: 900,
     },
-    phoneCrop: { x: 276, y: 163, width: 476, height: 549 },
+    phoneCrop: { x: 283, y: 163, width: 458, height: 549 },
     caption: 'An inquiry inbox we built for a client. Shown with sample data.',
     link: { label: 'Read the case study', href: ROUTES.caseStudy('shubh-global-trade') },
   },

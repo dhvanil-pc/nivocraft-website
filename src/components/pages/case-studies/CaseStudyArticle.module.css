@@ -122,8 +122,7 @@
 
 /* Ruled rows: the problem on the left, what solved it on the right. */
 .problems,
-.steps,
-.related {
+.steps {
   margin: 0;
   padding: 0;
   border-block-end: var(--border-width) solid var(--color-rule);
@@ -131,8 +130,7 @@
 }
 
 .problems li,
-.steps li,
-.related li {
+.steps li {
   display: grid;
   gap: var(--space-2) var(--space-10);
   padding-block: var(--space-6);
@@ -150,8 +148,7 @@
 }
 
 .problems p,
-.steps p,
-.related p {
+.steps p {
   max-inline-size: var(--measure);
   margin: 0;
   font-size: var(--font-size-body);
@@ -183,15 +180,20 @@
   padding-block: var(--space-2);
 }
 
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .related a {
-  justify-self: start;
+  display: inline-block;
   min-block-size: 44px;
   padding-block: var(--space-2);
   font-size: var(--font-size-body);
-}
-
-.related p {
-  align-self: center;
 }
 
 .fix a:focus-visible,
@@ -322,8 +324,7 @@
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  .steps li,
-  .related li {
+  .steps li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
@@ -344,7 +345,7 @@
 
 @media (max-width: 767px) {
   .section {
-    padding-block: var(--space-14);
+    padding-block: var(--space-10);
   }
 
   .groups {

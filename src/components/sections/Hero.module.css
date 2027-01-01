@@ -105,16 +105,16 @@
   }
 
   .copy {
-    grid-column: 1 / span 6;
+    grid-column: 1 / span 7;
   }
 
   /* Two columns: a smaller display size keeps the headline to four lines or fewer. */
   .title {
-    font-size: clamp(2.75rem, 4.2vw, 3.75rem);
+    font-size: clamp(2.75rem, 4.2vw, 3.5rem);
   }
 
   .visual {
-    grid-column: 7 / span 6;
+    grid-column: 8 / span 5;
     inline-size: 100%;
     max-inline-size: 30rem;
     justify-self: end;
@@ -148,7 +148,7 @@
 
   /* Tracks the narrow column so long words never overflow at 320px. */
   .title {
-    font-size: clamp(2rem, 9vw, 2.375rem);
+    font-size: clamp(1.625rem, 8.2vw, 2.375rem);
   }
 
   .lead {

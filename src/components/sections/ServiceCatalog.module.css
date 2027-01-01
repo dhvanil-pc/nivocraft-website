@@ -99,8 +99,58 @@
     font-weight: var(--font-weight-semibold);
   }
 
-  .labels span:first-child {
-    grid-row-start: 3;
+  /* Each label names its row, so it cannot drift when items are auto-placed. Rows 1 and 2 hold
+     the service name and description. */
+  .labels span:nth-child(1) {
+    grid-row: 3;
+  }
+
+  .labels span:nth-child(2) {
+    grid-row: 4;
+  }
+
+  .labels span:nth-child(3) {
+    grid-row: 5;
+  }
+
+  .labels span:nth-child(4) {
+    grid-row: 6;
+  }
+
+  .title {
+    grid-row: 1;
+  }
+
+  .text {
+    grid-row: 2;
+  }
+
+  .facts {
+    grid-row: 3 / span 4;
+  }
+
+  .facts > div:nth-child(1) {
+    grid-row: 1;
+  }
+
+  .facts > div:nth-child(2) {
+    grid-row: 2;
+  }
+
+  .facts > div:nth-child(3) {
+    grid-row: 3;
+  }
+
+  .facts > div:nth-child(4) {
+    grid-row: 4;
+  }
+
+  .offerings {
+    grid-row: 7;
+  }
+
+  .more {
+    grid-row: 8;
   }
 
   .title,
@@ -122,7 +172,6 @@
 
   .facts {
     display: grid;
-    grid-row: span 4;
     grid-template-rows: subgrid;
     margin: 0;
   }
