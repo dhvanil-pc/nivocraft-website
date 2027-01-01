@@ -15,7 +15,7 @@ export interface WebsiteFeatureProps {
 /** What a website for this industry needs, beside a labelled example. */
 export function WebsiteFeature({ content, id, tone }: WebsiteFeatureProps) {
   return (
-    <Section id={id} intro={content} tone={tone}>
+    <Section id={id} intro={content} tone={tone} className={styles.feature}>
       <div className={styles.grid}>
         <Reveal variant="fade">
           <figure className={styles.visual}>

@@ -15,6 +15,18 @@ interface CompareColumnProps {
   id: string;
 }
 
+function Rows({ rows, className }: { rows: string[]; className?: string }) {
+  return (
+    <ul className={className} role="list">
+      {rows.map((row) => (
+        <li key={row} className={styles.row}>
+          {row}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function CompareColumn({ column, tone, id }: CompareColumnProps) {
   return (
     <article className={cx(styles.column, styles[tone])} aria-labelledby={id}>
@@ -24,13 +36,14 @@ function CompareColumn({ column, tone, id }: CompareColumnProps) {
           {column.title}
         </h3>
       </div>
-      <ul className={styles.rows} role="list">
-        {column.rows.map((row) => (
-          <li key={row} className={styles.row}>
-            {row}
-          </li>
-        ))}
-      </ul>
+      <Rows rows={column.rows} className={styles.rows} />
+      {/* Phones start with the "before" rows closed. CSS shows one of the two lists. */}
+      {tone === 'before' && (
+        <details className={styles.closed}>
+          <summary>Show these four moments</summary>
+          <Rows rows={column.rows} />
+        </details>
+      )}
     </article>
   );
 }

@@ -111,7 +111,7 @@ export const AI_AUTOMATION: AutomationPage = {
             description:
               'Answers common questions on your site, such as services, hours, prices you’ve published and service areas, and moves serious visitors to a booking or a callback.',
             example:
-              'A visitor asks whether you serve their ZIP code. The chatbot confirms it, asks what they need and sends you the details.',
+              'A visitor asks whether you offer Saturday consultations. The chatbot answers from your published hours, asks what they need and sends you the details.',
             includes: [
               'Trained on your services, prices, hours and policies',
               'Says so when it doesn’t know, and offers a person',
@@ -239,7 +239,7 @@ export const AI_AUTOMATION: AutomationPage = {
             description:
               'Creates and updates contact records, tags where each lead came from and gives your team a short summary instead of a long thread.',
             example:
-              'A new lead messages you on Instagram. Their name, request and conversation appear in your CRM with the right status.',
+              'A client books a facial online. Their record is created in your CRM with the service, date and how they found you, and your team sees it the next morning.',
             includes: [
               'New contacts created without copy and paste',
               'Status changes when someone books or cancels',
@@ -250,15 +250,12 @@ export const AI_AUTOMATION: AutomationPage = {
               panel: {
                 type: 'crm',
                 title: 'Taylor R.',
-                meta: 'Contact record',
+                meta: 'Client record',
                 fields: [
-                  { label: 'Source', value: 'Instagram DM, 6:52 PM' },
-                  { label: 'Status', value: 'Quote requested' },
-                  {
-                    label: 'Summary',
-                    value: 'Two rooms, prefers mornings, needs it done this month.',
-                  },
-                  { label: 'Next step', value: 'Call Taylor back tomorrow, 9:00 AM' },
+                  { label: 'Source', value: 'Online booking, found you on Instagram' },
+                  { label: 'Status', value: 'Facial booked' },
+                  { label: 'Appointment', value: 'Thursday, 2:00 PM' },
+                  { label: 'Next step', value: 'Send the intake form' },
                 ],
                 outcome: { title: 'Record created', detail: 'No typing needed from your team' },
               },
@@ -312,10 +309,11 @@ export const AI_AUTOMATION: AutomationPage = {
       'For Shubh Global Trade, quote requests are emailed to the owner and listed in one inbox with a status and follow-up date.',
     image: {
       src: '/images/case-studies/shubh-global-trade/admin-enquiry-inbox.webp',
-      alt: 'Enquiries list with status tabs New, Contacted, Follow-up and Closed, search, and an Export CSV button',
+      alt: 'Inquiry list with status tabs New, Contacted, Follow-up and Closed, search, and an Export CSV button',
       width: 1440,
       height: 900,
     },
+    phoneCrop: { x: 276, y: 163, width: 476, height: 549 },
     caption: 'An inquiry inbox we built for a client. Shown with sample data.',
     link: { label: 'Read the case study', href: ROUTES.caseStudy('shubh-global-trade') },
   },

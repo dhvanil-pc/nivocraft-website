@@ -11,7 +11,7 @@ export interface FounderLetterProps {
   story: AboutLedgerContent['story'];
 }
 
-/** The founder's portrait beside a first-person note, the reason for NivoCraft and direct contact. */
+/** The founder's portrait beside a first-person note and direct contact, then why NivoCraft. */
 export function FounderLetter({ founder, letter, story }: FounderLetterProps) {
   return (
     <div className={styles.section}>
@@ -23,7 +23,7 @@ export function FounderLetter({ founder, letter, story }: FounderLetterProps) {
             width={founder.photo.width}
             height={founder.photo.height}
             priority
-            sizes="(min-width: 768px) 320px, 224px"
+            sizes="(min-width: 900px) 400px, 224px"
             className={styles.photo}
           />
           <figcaption className={styles.caption}>
@@ -44,12 +44,14 @@ export function FounderLetter({ founder, letter, story }: FounderLetterProps) {
               </a>
             )}
           </p>
-          <h2 className={styles.storyTitle}>{story.headline}</h2>
-          {story.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
         </div>
       </div>
+      <section className={styles.story} aria-labelledby="story-title">
+        <h2 id="story-title">{story.headline}</h2>
+        {story.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
     </div>
   );
 }

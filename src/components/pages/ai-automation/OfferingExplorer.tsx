@@ -1,6 +1,7 @@
 import { OfferingVisual } from '@/components/visuals/Previews';
 import { type AutomationPage } from '@/types/pages/services';
 import { type OfferingVisualContent } from '@/types/sections';
+import { cx } from '@/lib/utils/cx';
 
 import { GroupNav } from './GroupNav';
 import styles from './OfferingExplorer.module.css';
@@ -27,7 +28,7 @@ export function OfferingExplorer({ content }: { content: AutomationPage['offerin
               <article
                 key={item.id}
                 id={item.id}
-                className={styles.row}
+                className={cx(styles.row, item.visual && styles.hasPanel)}
                 aria-labelledby={`${item.id}-title`}
               >
                 <h4 id={`${item.id}-title`} className={styles.name}>
@@ -38,11 +39,14 @@ export function OfferingExplorer({ content }: { content: AutomationPage['offerin
                   <p className={styles.example}>
                     <strong>For example:</strong> {item.example}
                   </p>
-                  <ul className={styles.includes}>
-                    {item.includes.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
+                  {/* Open list on wide screens, a native disclosure on phones. CSS shows one. */}
+                  <div className={styles.listed}>
+                    <Includes items={item.includes} />
+                  </div>
+                  <details className={styles.disclosure}>
+                    <summary>What’s included</summary>
+                    <Includes items={item.includes} />
+                  </details>
                 </div>
                 {item.visual && (
                   <figure className={styles.panel}>
@@ -56,6 +60,16 @@ export function OfferingExplorer({ content }: { content: AutomationPage['offerin
         ))}
       </div>
     </section>
+  );
+}
+
+function Includes({ items }: { items: string[] }) {
+  return (
+    <ul className={styles.includes}>
+      {items.map((line) => (
+        <li key={line}>{line}</li>
+      ))}
+    </ul>
   );
 }
 

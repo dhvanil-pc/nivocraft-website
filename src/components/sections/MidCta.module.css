@@ -56,3 +56,13 @@
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .panel {
+    padding-block: var(--space-6);
+  }
+}

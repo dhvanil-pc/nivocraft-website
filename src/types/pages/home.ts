@@ -1,6 +1,6 @@
 import { type ServiceSlug } from '@/config/routes';
 import { type CtaContent, type ImageAsset, type LinkItem, type SeoMeta } from '@/types/content';
-import { type FaqContent, type FinalCtaContent, type Founder } from '@/types/sections';
+import { type FaqContent, type FinalCtaContent } from '@/types/sections';
 
 /** The part of a screenshot to show, in the image's own pixels. */
 export interface ScreenCrop {
@@ -25,25 +25,17 @@ export interface HomeHeroContent {
   screenshot: HomeScreenshot;
 }
 
-/** One small typographic picture per service. Each is an example, not a client's screen. */
-export type ServiceArtifact =
-  | { type: 'message'; time: string; text: string }
-  | { type: 'address'; url: string; action: string }
-  | { type: 'document'; title: string; lines: string[] };
-
 export interface HomeServicesContent {
   headline: string;
   description: string;
   startLabel: string;
   receiveLabel: string;
-  artifactLabel: string;
   items: {
     slug: ServiceSlug;
     name: string;
     startIf: string;
     receive: string[];
     linkLabel: string;
-    artifact: ServiceArtifact;
   }[];
 }
 
@@ -73,8 +65,9 @@ export interface HomeMedSpaContent {
 
 export interface HomeFounderContent {
   headline: string;
-  letter: string[];
-  founder: Founder;
+  note: string;
+  link: LinkItem;
+  photo: ImageAsset;
 }
 
 export interface HomeProcessContent {

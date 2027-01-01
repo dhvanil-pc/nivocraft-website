@@ -1,6 +1,10 @@
+.container {
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
 .sheet {
-  min-inline-size: 0;
-  margin-block-start: var(--space-10);
   padding: var(--space-6) var(--space-5);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
@@ -20,8 +24,13 @@
 }
 
 .business {
-  margin-block: var(--space-2) var(--space-6);
+  margin-block: var(--space-2) var(--space-5);
   color: var(--color-text-secondary);
+}
+
+.sections {
+  display: grid;
+  column-gap: var(--space-12);
 }
 
 .section {
@@ -31,26 +40,36 @@
 
 .heading {
   margin-block-end: var(--space-2);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
 }
 
 .section ul {
   margin: 0;
   padding: 0;
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
   color: var(--color-text-secondary);
   list-style: none;
+}
+
+.more {
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.more summary {
+  min-block-size: 3rem;
+  padding-block: var(--space-3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  cursor: pointer;
 }
 
 @media (min-width: 768px) {
   .sheet {
     padding: var(--space-10);
   }
-}
 
-@media (min-width: 1024px) {
-  .sheet {
-    margin-block-start: 0;
+  .sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

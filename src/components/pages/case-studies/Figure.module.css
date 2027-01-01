@@ -4,13 +4,9 @@
 }
 
 .frame {
+  overflow: hidden;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-screen);
-}
-
-.frame:focus-visible {
-  outline: 3px solid var(--color-focus-ring);
-  outline-offset: 3px;
 }
 
 .shot {
@@ -46,25 +42,15 @@
   outline-offset: 3px;
 }
 
-.hint {
-  display: none;
-}
-
-/* Phones: screens are shown at a readable 720px and scroll sideways inside the frame. */
 @media (max-width: 767px) {
-  .frame {
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
+  .cropped {
+    aspect-ratio: var(--crop-ratio);
   }
 
-  .shot {
-    inline-size: 720px;
+  .cropped .shot {
+    inline-size: var(--crop-width);
     max-inline-size: none;
     border-radius: 0;
-  }
-
-  .hint {
-    display: block;
-    flex-basis: 100%;
+    transform: translate(var(--crop-x), var(--crop-y));
   }
 }

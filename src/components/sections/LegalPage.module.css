@@ -13,6 +13,10 @@
   color: var(--color-text-secondary);
 }
 
+.page nav {
+  font-size: var(--font-size-sm);
+}
+
 .title {
   margin: 0;
   overflow-wrap: break-word;

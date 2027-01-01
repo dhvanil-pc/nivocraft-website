@@ -12,18 +12,20 @@ export interface ScreenProps {
   width: string;
   /** Show the crop on phones only; the whole screen from 768px up. */
   cropOnPhonesOnly?: boolean;
-  /** For the image that is on screen when the page opens. */
-  eager?: boolean;
+  /** For the largest image on screen when the page opens: preloaded at high priority. */
+  lcp?: boolean;
+  /** `sizes` below 768px. Defaults to the width the crop needs. */
+  phoneSizes?: string;
   className?: string;
 }
 
 const percent = (value: number) => `${(value * 100).toFixed(2)}%`;
 
 /** A real screenshot, cropped to a legible detail inside a box that reserves its height. */
-export function Screen({ shot, width, cropOnPhonesOnly, eager, className }: ScreenProps) {
+export function Screen({ shot, width, cropOnPhonesOnly, lcp, phoneSizes, className }: ScreenProps) {
   const { crop } = shot;
   const zoom = shot.width / crop.width;
-  const phoneWidth = `${Math.round(zoom * 100)}vw`;
+  const phoneWidth = phoneSizes ?? `${Math.round(zoom * 100)}vw`;
 
   return (
     <div
@@ -44,8 +46,8 @@ export function Screen({ shot, width, cropOnPhonesOnly, eager, className }: Scre
         width={shot.width}
         height={shot.height}
         sizes={`(max-width: 767px) ${phoneWidth}, ${width}`}
-        loading={eager ? 'eager' : 'lazy'}
-        fetchPriority={eager ? 'high' : 'auto'}
+        preload={lcp}
+        fetchPriority={lcp ? 'high' : 'auto'}
         className={styles.image}
       />
     </div>

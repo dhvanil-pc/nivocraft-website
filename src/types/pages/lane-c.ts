@@ -34,7 +34,9 @@ export interface SampleReviewContent {
   label: string;
   title: string;
   business: string;
-  sections: { heading: string; items: string[] }[];
+  /** `more` sections sit behind "See the full sample". */
+  sections: { heading: string; items: string[]; more?: boolean }[];
+  moreLabel: string;
 }
 
 export interface Engagement {

@@ -1,14 +1,13 @@
 import Image from 'next/image';
 
+import { TextLink } from '@/components/ui/TextLink';
 import { type HomeFounderContent } from '@/types/pages/home';
 
 import base from './Home.module.css';
 import styles from './FounderNote.module.css';
 
-/** The founder's portrait and a short first-person note. */
+/** A small portrait and two sentences; the full story is on About. */
 export function FounderNote({ content }: { content: HomeFounderContent }) {
-  const { founder } = content;
-
   return (
     <section className={base.section} aria-labelledby="founder-note-title">
       <div className={base.container}>
@@ -17,24 +16,16 @@ export function FounderNote({ content }: { content: HomeFounderContent }) {
             {content.headline}
           </h2>
           <Image
-            src={founder.photo.src}
-            alt={founder.photo.alt}
-            width={founder.photo.width}
-            height={founder.photo.height}
-            sizes="(min-width: 768px) 320px, 160px"
+            src={content.photo.src}
+            alt={content.photo.alt}
+            width={content.photo.width}
+            height={content.photo.height}
+            sizes="120px"
             className={styles.photo}
           />
-          <div className={styles.letter}>
-            {content.letter.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <p className={styles.signature}>
-              <strong>{founder.name}</strong>
-              <span>
-                {founder.role}, {founder.company}
-              </span>
-              <a href={`mailto:${founder.email}`}>{founder.email}</a>
-            </p>
+          <div>
+            <p className={styles.text}>{content.note}</p>
+            <TextLink href={content.link.href}>{content.link.label}</TextLink>
           </div>
         </div>
       </div>

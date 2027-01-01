@@ -53,7 +53,7 @@ export default function MedSpasPage() {
       <MidCta content={MED_SPAS.midCta} />
       <HowItWorks content={MED_SPAS.howItWorks} />
       <About content={MED_SPAS.about} />
-      <Faq content={MED_SPAS.faq} />
+      <Faq content={MED_SPAS.faq} limit={6} showCta />
       <FinalCta content={MED_SPAS.finalCta} />
     </PageFrame>
   );

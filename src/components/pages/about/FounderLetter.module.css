@@ -56,13 +56,27 @@
   overflow-wrap: anywhere;
 }
 
-.letter .storyTitle {
-  margin-block: var(--space-12) var(--space-5);
+.story {
+  max-inline-size: var(--container-xl);
+  margin: var(--section-padding-block) auto 0;
+  padding-inline: var(--container-padding-inline);
 }
 
-@media (min-width: 768px) {
+.story h2 {
+  margin-block-end: var(--space-6);
+}
+
+.story p {
+  max-inline-size: 44rem;
+}
+
+.story p + p {
+  margin-block-start: var(--space-5);
+}
+
+@media (min-width: 900px) {
   .container {
-    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-columns: 25rem minmax(0, 1fr);
     gap: var(--space-14);
   }
 

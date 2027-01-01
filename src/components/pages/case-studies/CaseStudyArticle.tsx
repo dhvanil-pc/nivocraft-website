@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { type ReactNode } from 'react';
 
@@ -6,9 +7,9 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { LumenPreview } from '@/components/visuals/LumenPreview';
 import { ROUTES } from '@/config/routes';
-import { getCaseStudyLayout } from '@/content/case-studies/layouts';
+import { getCaseStudyLayout, getCaseStudyServices } from '@/content/case-studies/layouts';
 import { DISCOVERY_CTA } from '@/content/cta';
-import { getOfferings, getService } from '@/content/services';
+import { getOfferings } from '@/content/services';
 import { type CaseStudy } from '@/types/content';
 
 import styles from './CaseStudyArticle.module.css';
@@ -31,14 +32,20 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 
 /** The main picture: the website and admin panel views, one screenshot or an illustration. */
 function Lead({ study }: { study: CaseStudy }) {
-  const views = (getCaseStudyLayout(study).views ?? []).flatMap((view, index) => {
+  const { views: pictures = [], crops } = getCaseStudyLayout(study);
+  const views = pictures.flatMap((view, index) => {
     // The featured picture has no caption of its own, so its description stands in for one.
     const featured = 'image' in study.featured ? study.featured.image : undefined;
     const shot =
       study.screenshots.find(({ src }) => src === view.src) ??
       (featured?.src === view.src ? { ...featured, caption: 'The home page.' } : undefined);
     return shot
-      ? [{ label: view.label, content: <Figure shot={shot} preload={index === 0} /> }]
+      ? [
+          {
+            label: view.label,
+            content: <Figure shot={shot} crop={crops?.[shot.src]} preload={index === 0} />,
+          },
+        ]
       : [];
   });
 
@@ -50,13 +57,12 @@ function Lead({ study }: { study: CaseStudy }) {
 /** Reusable case study template, laid out as an article. Parts without content are left out. */
 export function CaseStudyArticle({ study }: { study: CaseStudy }) {
   const [name, subtitle] = study.title.split(': ');
-  const { groups } = getCaseStudyLayout(study);
-  const [business, ...requirements] = study.overview;
+  const { groups, crops } = getCaseStudyLayout(study);
   const gallery = study.screenshots.filter((shot) => shot.illustrates === undefined);
   const facts = [
     { term: 'Client', value: name ?? study.title },
     { term: 'Industry', value: study.industry },
-    { term: 'Service', value: getService(study.category).name },
+    { term: 'Services', value: getCaseStudyServices(study) },
     { term: 'Tools', value: study.tools.join(', ') },
   ];
 
@@ -96,9 +102,11 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
         </div>
       </header>
 
-      <Part id="overview" title="The business">
+      <Part id="overview" title="Overview">
         <div className={styles.prose}>
-          <p>{business}</p>
+          {study.overview.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </Part>
 
@@ -125,16 +133,6 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
         </ul>
       </Part>
 
-      {requirements.length > 0 && (
-        <Part id="requirements" title="What customers and the owner needed">
-          <div className={styles.prose}>
-            {requirements.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </Part>
-      )}
-
       <Part id="solution" title="What we built">
         <div className={styles.groups}>
           {groups.map((group) => {
@@ -148,12 +146,12 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
                   const shots = study.screenshots.filter((shot) => shot.illustrates === index);
                   return (
                     <div key={part.title} id={`solution-${index}`} className={styles.part}>
-                      <div className={styles.prose}>
+                      <div className={styles.partText}>
                         <PartHeading className={styles.partTitle}>{part.title}</PartHeading>
                         <p>{part.description}</p>
                       </div>
                       {shots.map((shot) => (
-                        <Figure key={shot.src} shot={shot} />
+                        <Figure key={shot.src} shot={shot} crop={crops?.[shot.src]} />
                       ))}
                     </div>
                   );
@@ -184,7 +182,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
         <Part id="screenshots" title="More screens">
           <div className={styles.group}>
             {gallery.map((shot) => (
-              <Figure key={shot.src} shot={shot} />
+              <Figure key={shot.src} shot={shot} crop={crops?.[shot.src]} />
             ))}
           </div>
         </Part>
@@ -199,6 +197,18 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             </li>
           ))}
         </ol>
+        {/* Phones get the same steps closed, to keep the page short. CSS shows one list. */}
+        <div className={styles.stepsCompact}>
+          {study.implementation.map((step) => (
+            <details key={step.title}>
+              <summary>
+                {step.title}
+                <Plus aria-hidden="true" width={20} height={20} />
+              </summary>
+              <p>{step.description}</p>
+            </details>
+          ))}
+        </div>
       </Part>
 
       {study.outcomes.length > 0 && (

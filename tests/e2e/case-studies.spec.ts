@@ -21,9 +21,8 @@ test.describe('case study', () => {
     await page.goto(STUDY);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('article h2')).toHaveText([
-      'The business',
+      'Overview',
       'What had to be solved',
-      'What customers and the owner needed',
       'What we built',
       'How it was done',
       'Services used',
@@ -38,7 +37,7 @@ test.describe('case study', () => {
   test('each solved problem links to the part that answers it', async ({ page }) => {
     await page.goto(STUDY);
     const links = page.locator('#challenges a');
-    await expect(links).toHaveCount(4);
+    await expect(links).toHaveCount(5);
     for (const link of await links.all()) {
       const target = (await link.getAttribute('href'))!;
       await expect(page.locator(`${target} h4`)).toHaveText((await link.textContent())!);
@@ -67,6 +66,24 @@ test.describe('case study', () => {
     await expect(links).toHaveCount(await page.locator('article figure').count());
     const href = (await links.first().getAttribute('href'))!;
     expect((await request.get(href)).headers()['content-type']).toContain('image/');
+  });
+
+  test('names the same services as the listing', async ({ page }) => {
+    const services = () =>
+      page.locator('dt', { hasText: 'Services' }).locator('xpath=following-sibling::dd[1]');
+    await page.goto(LIST);
+    const listed = await services().textContent();
+    await page.goto(STUDY);
+    await expect(services()).toHaveText(listed!);
+  });
+
+  test('phones get the steps closed', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Large screens list the steps open.');
+    await page.goto(STUDY);
+    const first = page.locator('#implementation details').first();
+    await expect(first).not.toHaveAttribute('open');
+    await first.locator('summary').click();
+    await expect(first.locator('p')).toBeVisible();
   });
 
   test('both views are readable without JavaScript', async ({ browser, baseURL }) => {

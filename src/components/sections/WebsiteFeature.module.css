@@ -49,3 +49,18 @@
     gap: var(--space-14);
   }
 }
+
+@media (max-width: 767px) {
+  section.feature {
+    padding-block: var(--space-14);
+  }
+
+  /* The miniature's text is too small to read on a phone, so the items carry the section. */
+  .visual {
+    display: none;
+  }
+
+  .items li {
+    padding-block: var(--space-4);
+  }
+}

@@ -36,8 +36,8 @@ export const HOME: HomePageContent = {
       width: 1440,
       height: 900,
       caption: 'Admin panel we built for a client. Sample data.',
-      // Phones show the pending inquiry list at a readable size.
-      crop: { x: 284, y: 250, width: 436, height: 350 },
+      // Phones show whole pending inquiry rows (name, product, place), left of the buttons.
+      crop: { x: 275, y: 243, width: 420, height: 362 },
     },
   },
   services: {
@@ -45,7 +45,6 @@ export const HOME: HomePageContent = {
     description: 'Each service stands on its own. Hire one, or any mix of them.',
     startLabel: 'Start here if',
     receiveLabel: 'You receive',
-    artifactLabel: 'Example',
     items: [
       {
         slug: 'ai-automation',
@@ -57,11 +56,6 @@ export const HOME: HomePageContent = {
           'A handoff to your staff for anything that needs judgment',
         ],
         linkLabel: 'AI automation services',
-        artifact: {
-          type: 'message',
-          time: '9:47 PM',
-          text: 'Do you have any openings this Saturday?',
-        },
       },
       {
         slug: 'website-development',
@@ -73,7 +67,6 @@ export const HOME: HomePageContent = {
           'Care after launch, if you want it',
         ],
         linkLabel: 'Website development services',
-        artifact: { type: 'address', url: 'yourbusiness.example', action: 'Request a quote' },
       },
       {
         slug: 'ai-consulting',
@@ -85,11 +78,6 @@ export const HOME: HomePageContent = {
           'What to try first and what to skip',
         ],
         linkLabel: 'AI consulting services',
-        artifact: {
-          type: 'document',
-          title: 'Opportunity review',
-          lines: ['Try first: after-hours replies', 'Skip for now: AI phone agent'],
-        },
       },
     ],
   },
@@ -187,14 +175,11 @@ export const HOME: HomePageContent = {
     link: { label: 'See med spa solutions', href: ROUTES.industry('med-spas') },
   },
   founder: {
-    headline: 'We start with the problem',
+    headline: 'Who you work with',
     // First-person note, pending the founder's approval.
-    letter: [
-      'I’m Dhvanil Patel. I started NivoCraft in 2026 to build websites and AI automation, and to give practical AI advice, for U.S. service businesses.',
-      'You work with me from the first call to handover. I ask how your business runs before I suggest any software. Then I explain each decision in plain English and put the scope and costs in writing.',
-      'If something isn’t worth the money, I’ll tell you before you pay for it. Clinical and sensitive questions stay with your team, not with software.',
-    ],
-    founder: FOUNDER,
+    note: 'I’m Dhvanil Patel, and I run NivoCraft. You work with me from the first call to handover, and I put scope and costs in writing before any work starts.',
+    link: { label: 'More about NivoCraft', href: ROUTES.about },
+    photo: FOUNDER.photo,
   },
   process: {
     headline: 'From first call to handover',

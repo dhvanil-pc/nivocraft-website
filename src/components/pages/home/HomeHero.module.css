@@ -1,19 +1,16 @@
 .section {
-  padding-block: calc(var(--nav-height-mobile) + var(--space-10)) var(--section-padding-tight);
+  --home-space: clamp(var(--space-7), 4vw, var(--space-12));
+
+  padding-block: calc(var(--nav-height-mobile) + var(--space-10)) var(--home-space);
 }
 
 .title {
-  max-inline-size: 17ch;
-}
-
-.intro {
-  display: grid;
-  gap: var(--space-6);
-  margin-block-start: var(--space-6);
+  max-inline-size: 64rem;
 }
 
 .lead {
   max-inline-size: 36rem;
+  margin-block-start: var(--space-6);
   font-size: var(--font-size-lead);
   line-height: 1.55;
   color: var(--color-text-secondary);
@@ -24,6 +21,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-6);
+  margin-block-start: var(--space-8);
 }
 
 .facts {
@@ -65,18 +63,5 @@
 
   .email {
     margin-inline-start: auto;
-  }
-}
-
-/* The lead and actions sit under the headline, offset to the right for a ledger-like indent. */
-@media (min-width: 1024px) {
-  .intro {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-    gap: var(--space-12);
-  }
-
-  .actions {
-    justify-content: flex-end;
   }
 }

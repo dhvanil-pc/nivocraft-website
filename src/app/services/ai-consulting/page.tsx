@@ -44,7 +44,6 @@ export default function AiConsultingPage() {
           { name: 'Services', path: ROUTES.services },
           { name: 'AI Consulting', path },
         ]}
-        aside={<SampleReview content={PAGE.sample} />}
       >
         <div className={styles.actions}>
           <Button href={primaryCta.href} arrow>
@@ -53,6 +52,7 @@ export default function AiConsultingPage() {
           <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
         </div>
       </PageIntro>
+      <SampleReview content={PAGE.sample} />
       <EngagementList content={PAGE.engagements} />
       <FitColumns content={PAGE.fit} />
       <BuildNote content={PAGE.build} />

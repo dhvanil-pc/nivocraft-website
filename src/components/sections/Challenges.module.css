@@ -174,3 +174,17 @@
     border-radius: var(--radius-xs);
   }
 }
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: var(--space-14);
+  }
+
+  .image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .item {
+    padding-block: var(--space-4);
+  }
+}

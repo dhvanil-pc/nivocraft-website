@@ -29,6 +29,7 @@ export const AI_CONSULTING: ConsultingContent = {
     label: 'Sample, fictional business',
     title: 'AI opportunity review',
     business: 'Example Aesthetics, a two-person front desk',
+    moreLabel: 'See the full sample',
     sections: [
       {
         heading: 'Current problem',
@@ -48,6 +49,7 @@ export const AI_CONSULTING: ConsultingContent = {
       },
       {
         heading: 'Existing tools',
+        more: true,
         items: [
           'Website contact form',
           'Business text number',
@@ -57,6 +59,7 @@ export const AI_CONSULTING: ConsultingContent = {
       },
       {
         heading: 'Integration notes',
+        more: true,
         items: [
           'Form and calendar look connectable; confirm account access.',
           'Check the text provider’s automation and consent rules.',
@@ -69,6 +72,7 @@ export const AI_CONSULTING: ConsultingContent = {
       },
       {
         heading: 'Risks and limits',
+        more: true,
         items: [
           'Out-of-date hours or prices lead to wrong replies.',
           'Text messages need consent and an opt-out.',

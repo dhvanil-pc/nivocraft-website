@@ -1,4 +1,6 @@
-.section {
+section.section {
+  /* A colored band needs more room inside its own edges. */
+  padding-block: clamp(var(--space-12), 6vw, var(--space-18));
   background: var(--color-bg-inverse);
   color: var(--color-text-inverse);
 }

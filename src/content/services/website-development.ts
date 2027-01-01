@@ -34,6 +34,8 @@ export const WEBSITE_DEVELOPMENT: WebsitePage = {
           width: 1440,
           height: 900,
         },
+        visibleHeight: 850,
+        phoneCrop: { x: 830, y: 232, width: 500, height: 515 },
         caption: 'Product pages show capacity, typical uses and how to get in touch.',
       },
       {
@@ -45,6 +47,8 @@ export const WEBSITE_DEVELOPMENT: WebsitePage = {
           width: 1440,
           height: 900,
         },
+        visibleHeight: 900,
+        phoneCrop: { x: 1022, y: 139, width: 395, height: 695 },
         caption:
           'Editing a product with a live preview of the card. Admin panel shown with sample data.',
       },

@@ -54,26 +54,32 @@
 
 .screen {
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1440 / var(--shown);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-screen);
 }
 
 .screen img {
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: top;
+  block-size: auto;
 }
 
-/* Phones crop to the right half (product details, live preview) so the text stays readable. */
+/*
+ * Phones run the frame edge to edge and enlarge one complete region of the screenshot
+ * (--x, --y, --w, --h in image pixels), so its text stays readable.
+ */
 @media (max-width: 639px) {
   .screen {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--w) / var(--h);
+    margin-inline: calc(-1 * var(--container-padding-inline));
+    border-radius: 0;
   }
 
   .screen img {
-    object-position: right top;
+    inline-size: calc(1440 / var(--w) * 100%);
+    max-inline-size: none;
+    margin-block-start: calc(var(--y) / var(--w) * -100%);
+    margin-inline-start: calc(var(--x) / var(--w) * -100%);
   }
 }
 

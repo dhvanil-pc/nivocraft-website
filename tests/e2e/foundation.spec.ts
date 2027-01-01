@@ -207,7 +207,10 @@ test.describe('seo infrastructure', () => {
       const faq = items.find((item) => item['@type'] === 'FAQPage') as
         { mainEntity: { name: string }[] } | undefined;
       if (faq) {
-        await expect(page.locator('#faq details')).toHaveCount(faq.mainEntity.length);
+        // The "More questions" wrapper is not itself a question.
+        await expect(page.locator('#faq details:not([data-more])')).toHaveCount(
+          faq.mainEntity.length,
+        );
         for (const { name } of faq.mainEntity) {
           await expect(page.locator('#faq summary').filter({ hasText: name })).toHaveCount(1);
         }

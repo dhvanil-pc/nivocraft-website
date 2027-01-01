@@ -1,3 +1,11 @@
+/** A rectangle in the screenshot's own pixels. */
+export interface ScreenshotCrop {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 /** How a case study is laid out. The facts and words stay in the study itself. */
 export interface CaseStudyLayout {
   /** What was built, as one line in the facts on the listing. */
@@ -8,4 +16,6 @@ export interface CaseStudyLayout {
   groups: { title?: string; parts: number[] }[];
   /** A second view of the finished work beside the main picture, taken from `screenshots`. */
   views?: { label: string; src: string }[];
+  /** The region of each screenshot shown on phones, by image path. */
+  crops?: Record<string, ScreenshotCrop>;
 }

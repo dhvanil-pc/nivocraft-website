@@ -38,6 +38,16 @@ test('the automation examples are labelled as sample data', async ({ page }) => 
   await expect(page.getByText('Example with sample data').first()).toBeVisible();
 });
 
+test('the group bar starts on the first group', async ({ page }) => {
+  await page.goto(AUTOMATION);
+  const groups = page.getByRole('navigation', { name: 'What we automate' });
+  await groups.scrollIntoViewIfNeeded();
+  await expect(groups.getByRole('link', { name: 'Answer' })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+});
+
 test('the site and admin tabs switch by click and arrow keys', async ({ page }) => {
   await page.goto(WEBSITES);
   const customers = page.getByRole('tab', { name: 'What customers see' });

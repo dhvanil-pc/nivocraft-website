@@ -47,3 +47,13 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 }
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: var(--space-14);
+  }
+
+  .item {
+    padding-block: var(--space-4);
+  }
+}

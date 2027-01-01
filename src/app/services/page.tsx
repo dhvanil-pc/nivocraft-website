@@ -1,6 +1,5 @@
 import { PageFrame } from '@/components/layout/PageFrame';
 import { PageIntro } from '@/components/pages/services/PageIntro';
-import { ServiceAnchors } from '@/components/pages/services/ServiceAnchors';
 import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { ServiceCatalog } from '@/components/sections/ServiceCatalog';
@@ -10,13 +9,11 @@ import { createMetadata } from '@/lib/seo/metadata';
 
 export const metadata = createMetadata({ ...PAGE.seo, path: ROUTES.services });
 
-/** All Services: an index of the three services. */
+/** All Services: the three services compared side by side. */
 export default function ServicesPage() {
   return (
     <PageFrame>
-      <PageIntro content={PAGE.hero} breadcrumbs={[{ name: 'Services', path: ROUTES.services }]}>
-        <ServiceAnchors label={PAGE.catalog.label} rows={PAGE.catalog.rows} />
-      </PageIntro>
+      <PageIntro content={PAGE.hero} breadcrumbs={[{ name: 'Services', path: ROUTES.services }]} />
       <ServiceCatalog content={PAGE.catalog} />
       <Faq content={PAGE.faq} />
       <FinalCta content={PAGE.finalCta} />

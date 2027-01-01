@@ -6,23 +6,27 @@ import styles from './OfferingExplorer.module.css';
 
 /** Sticky jump bar for the offering groups. Marks the group being read. */
 export function GroupNav({ label, groups }: { label: string; groups: [string, string][] }) {
-  const [active, setActive] = useState<string>();
   const ids = groups.map(([id]) => id).join(' ');
+  const [active, setActive] = useState(groups[0]?.[0]);
 
   useEffect(() => {
-    // A group is current while it crosses the band just below the header.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find(({ isIntersecting }) => isIntersecting);
-        if (entry) setActive(entry.target.id);
-      },
-      { rootMargin: '-30% 0px -65% 0px' },
-    );
-    for (const id of ids.split(' ')) {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    }
-    return () => observer.disconnect();
+    // Current is the last group whose top has passed a line below the header and this bar.
+    const update = () => {
+      const line = Math.max(160, window.innerHeight * 0.3);
+      const list = ids.split(' ');
+      const passed = list.filter((id) => {
+        const element = document.getElementById(id);
+        return element && element.getBoundingClientRect().top <= line;
+      });
+      setActive(passed.at(-1) ?? list[0]);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [ids]);
 
   return (

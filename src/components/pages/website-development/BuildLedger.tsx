@@ -43,7 +43,11 @@ export function BuildLedger({ content }: { content: WebsitePage['offerings'] }) 
                         </ul>
                       </>
                     ) : (
-                      <p className={styles.compact}>Includes: {item.includes.join('; ')}.</p>
+                      <ul className={styles.includes}>
+                        {item.includes.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </article>

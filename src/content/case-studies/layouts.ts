@@ -1,7 +1,12 @@
+import { getOfferings } from '@/content/services';
 import { type CaseStudy } from '@/types/content';
-import { type CaseStudyLayout } from '@/types/pages/lane-d';
+import { type CaseStudyLayout, type ScreenshotCrop } from '@/types/pages/lane-d';
 
 const SHUBH_IMAGES = '/images/case-studies/shubh-global-trade';
+
+function crop(x: number, y: number, width: number, height: number): ScreenshotCrop {
+  return { x, y, width, height };
+}
 
 const LAYOUTS: Record<string, CaseStudyLayout> = {
   'shubh-global-trade': {
@@ -16,6 +21,16 @@ const LAYOUTS: Record<string, CaseStudyLayout> = {
       { label: 'Website', src: `${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp` },
       { label: 'Admin panel', src: `${SHUBH_IMAGES}/admin-dashboard-enquiries.webp` },
     ],
+    // Each region is complete on its own: no cut buttons, columns or lines of text.
+    crops: {
+      [`${SHUBH_IMAGES}/website-home-ro-plants-gandhinagar.webp`]: crop(60, 170, 560, 520),
+      [`${SHUBH_IMAGES}/website-commercial-ro-product-page.webp`]: crop(830, 170, 510, 590),
+      [`${SHUBH_IMAGES}/website-quote-request-form.webp`]: crop(60, 230, 730, 670),
+      [`${SHUBH_IMAGES}/admin-dashboard-enquiries.webp`]: crop(276, 242, 414, 364),
+      [`${SHUBH_IMAGES}/admin-enquiry-inbox.webp`]: crop(270, 10, 500, 390),
+      [`${SHUBH_IMAGES}/admin-product-editor-live-preview.webp`]: crop(276, 58, 728, 457),
+      [`${SHUBH_IMAGES}/admin-seo-settings.webp`]: crop(505, 170, 800, 450),
+    },
   },
 };
 
@@ -28,4 +43,12 @@ export function getCaseStudyLayout(study: CaseStudy): CaseStudyLayout {
       groups: [{ parts: study.solution.map((_, index) => index) }],
     }
   );
+}
+
+/** The services a project used, by name. The listing and the study page both read this. */
+export function getCaseStudyServices(study: CaseStudy): string {
+  return study.relatedServices
+    .flatMap(({ service, offeringIds }) => getOfferings(service, offeringIds))
+    .map((offering) => offering.name)
+    .join(', ');
 }

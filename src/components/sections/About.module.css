@@ -139,3 +139,40 @@
     column-gap: var(--space-16);
   }
 }
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: var(--space-14);
+  }
+
+  .grid {
+    gap: var(--space-8);
+  }
+
+  /* A small portrait with the name beside it. */
+  .founder {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: end;
+    max-inline-size: none;
+  }
+
+  .caption {
+    margin-block-start: 0;
+  }
+
+  .contacts {
+    grid-column: 1 / -1;
+  }
+
+  .differencesTitle {
+    margin-block-start: var(--space-8);
+  }
+}
+
+@media (max-width: 374px) {
+  .founder {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+}

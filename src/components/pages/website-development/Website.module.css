@@ -105,20 +105,15 @@
   max-inline-size: 44rem;
 }
 
-.example,
-.compact {
+.example {
   margin-block-start: var(--space-3);
   color: var(--color-text-secondary);
-}
-
-.compact {
-  font-size: var(--font-size-base);
 }
 
 .includes {
   margin: var(--space-3) 0 0;
   padding-inline-start: var(--space-5);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-body);
   line-height: 1.5;
   color: var(--color-text-secondary);
 }

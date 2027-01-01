@@ -13,14 +13,12 @@ export function HomeHero({ content }: { content: HomeHeroContent }) {
         <h1 id="home-title" className={styles.title}>
           {content.headline}
         </h1>
-        <div className={styles.intro}>
-          <p className={styles.lead}>{content.description}</p>
-          <div className={styles.actions}>
-            <Button href={content.primaryCta.href} arrow>
-              {content.primaryCta.label}
-            </Button>
-            <TextLink href={content.secondaryLink.href}>{content.secondaryLink.label}</TextLink>
-          </div>
+        <p className={styles.lead}>{content.description}</p>
+        <div className={styles.actions}>
+          <Button href={content.primaryCta.href} arrow>
+            {content.primaryCta.label}
+          </Button>
+          <TextLink href={content.secondaryLink.href}>{content.secondaryLink.label}</TextLink>
         </div>
         <ul className={styles.facts}>
           {content.facts.map((fact) => (
@@ -35,7 +33,9 @@ export function HomeHero({ content }: { content: HomeHeroContent }) {
             shot={content.screenshot}
             width="(min-width: 1200px) 1120px, 92vw"
             cropOnPhonesOnly
-            eager
+            lcp
+            // The source is 1440px wide; this keeps phones from asking for more than they can use.
+            phoneSizes="530px"
           />
           <figcaption className={styles.caption}>{content.screenshot.caption}</figcaption>
         </figure>

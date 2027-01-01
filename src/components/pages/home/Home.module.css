@@ -1,6 +1,7 @@
 /* Layout shared by the home page sections. */
+/* Two neighbors add up to about 56px on phones and 96px on desktop. */
 .section {
-  padding-block: var(--section-padding-tight);
+  padding-block: clamp(var(--space-7), 4vw, var(--space-12));
 }
 
 .container {
@@ -19,10 +20,4 @@
   font-size: var(--font-size-lead);
   line-height: 1.55;
   color: var(--color-text-secondary);
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding-block: var(--section-padding-block);
-  }
 }

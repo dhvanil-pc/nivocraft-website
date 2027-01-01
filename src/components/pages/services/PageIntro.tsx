@@ -12,15 +12,13 @@ export interface PageIntroProps {
   breadcrumbs: BreadcrumbItem[];
   /** Actions or links under the lead. */
   children?: ReactNode;
-  /** A bounded object beside the copy on large screens and after it on small ones. */
-  aside?: ReactNode;
 }
 
 /** Left-aligned page opening on paper: trail, h1 and lead. */
-export function PageIntro({ content, breadcrumbs, children, aside }: PageIntroProps) {
+export function PageIntro({ content, breadcrumbs, children }: PageIntroProps) {
   return (
     <section className={styles.intro} aria-labelledby="page-title">
-      <div className={aside ? `${styles.container} ${styles.split}` : styles.container}>
+      <div className={styles.container}>
         <div className={styles.copy}>
           <Breadcrumbs items={breadcrumbs} />
           <h1 id="page-title" className={styles.title}>
@@ -29,7 +27,6 @@ export function PageIntro({ content, breadcrumbs, children, aside }: PageIntroPr
           <p className={styles.lead}>{content.description}</p>
           {children}
         </div>
-        {aside}
       </div>
     </section>
   );

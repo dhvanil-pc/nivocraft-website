@@ -40,6 +40,15 @@ test.describe('med spa page sections', () => {
     ).toHaveAttribute('href', 'mailto:dhvanil@nivocraft.com');
   });
 
+  test('shows six questions and keeps the rest under More questions', async ({ page }) => {
+    await page.goto(PAGE);
+    const shown = page.locator('#faq details:not([data-more]) > summary:visible');
+    await expect(shown).toHaveCount(6);
+    await page.getByText('More questions', { exact: true }).click();
+    await expect(shown).toHaveCount(await page.locator('#faq details:not([data-more])').count());
+    await expect(page.locator('#faq')).toContainText('Let’s Talk About Your Clinic');
+  });
+
   test('FAQ answers open and close without JavaScript', async ({ page }) => {
     await page.goto(PAGE);
     const first = page.locator('#faq details').first();

@@ -108,16 +108,19 @@
   list-style: none;
 }
 
-/* Phones crop to the customer and requirement columns so the text stays readable. */
+/* Phones enlarge the customer and requirement columns, edge to edge, so the rows stay readable. */
 @media (max-width: 639px) {
   .screen {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--w) / var(--h);
+    margin-inline: calc(-1 * var(--container-padding-inline));
+    border-radius: 0;
   }
 
   .screen img {
-    block-size: 100%;
-    object-fit: cover;
-    object-position: 36% 0;
+    inline-size: calc(1440 / var(--w) * 100%);
+    max-inline-size: none;
+    margin-block-start: calc(var(--y) / var(--w) * -100%);
+    margin-inline-start: calc(var(--x) / var(--w) * -100%);
   }
 }
 

@@ -2,8 +2,7 @@ import Image from 'next/image';
 
 import { TextLink } from '@/components/ui/TextLink';
 import { ROUTES } from '@/config/routes';
-import { getCaseStudyLayout } from '@/content/case-studies/layouts';
-import { getOfferings, getService } from '@/content/services';
+import { getCaseStudyLayout, getCaseStudyServices } from '@/content/case-studies/layouts';
 import { type CaseStudy } from '@/types/content';
 
 import styles from './ProjectList.module.css';
@@ -13,16 +12,10 @@ function Project({ study, first }: { study: CaseStudy; first: boolean }) {
   const layout = getCaseStudyLayout(study);
   const [client, subtitle] = study.title.split(': ');
   const highlights = layout.highlights.flatMap((index) => study.solution[index] ?? []);
-  const services = study.relatedServices.flatMap(({ service, offeringIds }) =>
-    getOfferings(service, offeringIds).map((offering) => offering.name),
-  );
   const facts = [
     { term: 'Client', value: client ?? study.title },
     { term: 'Industry', value: study.industry },
-    {
-      term: 'Services',
-      value: services.length > 0 ? services.join(', ') : getService(study.category).name,
-    },
+    { term: 'Services', value: getCaseStudyServices(study) },
     { term: 'Built', value: layout.built },
   ];
   const image = 'image' in study.featured ? study.featured.image : undefined;

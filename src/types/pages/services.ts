@@ -50,11 +50,21 @@ export interface HumanLineContent {
   note: string;
 }
 
+/** A rectangle of a screenshot, in the image's own pixels. */
+export interface Region {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface ProofContent {
   label: string;
   headline: string;
   description: string;
   image: ImageAsset;
+  /** The part phones show, large enough to read. */
+  phoneCrop: Region;
   caption: string;
   link: LinkItem;
 }
@@ -78,6 +88,9 @@ export interface SiteView {
   id: string;
   tab: string;
   image: ImageAsset;
+  /** Height shown on wider screens, so the frame ends between blocks of the screenshot. */
+  visibleHeight: number;
+  phoneCrop: Region;
   caption: string;
 }
 

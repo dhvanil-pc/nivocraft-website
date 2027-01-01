@@ -80,24 +80,22 @@ test.describe('mobile menu', () => {
   });
 });
 
-test('the services index links to a row for each service', async ({ page }) => {
+test('the services page compares the three services on the same four points', async ({ page }) => {
   await page.goto('/services/');
-  const index = page.getByRole('navigation', { name: 'Our services' });
   for (const [name, id] of [
     ['AI Automation', 'ai-automation'],
     ['Website Development', 'website-development'],
     ['AI Consulting', 'ai-consulting'],
   ] as const) {
-    await expect(index.getByRole('link', { name })).toHaveAttribute('href', `#${id}`);
-    const row = page.locator(`#${id}`);
-    await expect(row.getByRole('heading', { level: 2, name })).toBeVisible();
-    await expect(row.locator('dt')).toHaveText([
+    const column = page.locator(`#${id}`);
+    await expect(column.getByRole('heading', { level: 2, name })).toBeVisible();
+    await expect(column.locator('dt')).toHaveText([
       'Start here if',
       'You receive',
       'Your time',
       'Afterwards',
     ]);
-    await expect(row.getByRole('link', { name: `${name} in detail` })).toHaveAttribute(
+    await expect(column.getByRole('link', { name: `${name} in detail` })).toHaveAttribute(
       'href',
       `/services/${id}/`,
     );
@@ -115,4 +113,8 @@ test('AI Consulting shows a labelled sample and four engagements with their anch
     await expect(page.locator(`#${id}`).getByRole('heading', { level: 3 })).toBeVisible();
   }
   await expect(page.locator('#opportunity-review')).toContainText('Best first step');
+  const sample = page.getByRole('article', { name: 'AI opportunity review' });
+  await expect(sample.getByRole('heading', { name: 'Risks and limits' })).toBeHidden();
+  await sample.getByText('See the full sample').click();
+  await expect(sample.getByRole('heading', { name: 'Risks and limits' })).toBeVisible();
 });
