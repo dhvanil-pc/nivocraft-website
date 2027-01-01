@@ -466,8 +466,47 @@
   }
 }
 
+/* Phones: admin screens are shown at a readable 720px and scroll sideways inside the frame. */
+.frame {
+  border-radius: var(--radius-md);
+}
+
+.frame:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .frame {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .frame .shot {
+    inline-size: 720px;
+    max-inline-size: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .relatedArrow {
     transition: none;
   }
+}
+
+/* Grid tracks must not grow to the 720px phone screenshot; the frame scrolls instead. */
+.parts,
+.part,
+.figureSet {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.figure,
+.frame {
+  min-inline-size: 0;
 }

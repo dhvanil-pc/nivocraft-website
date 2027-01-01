@@ -81,15 +81,23 @@ function Chapter({
 function Figure({ shot, priority }: { shot: Screenshot; priority?: boolean }) {
   return (
     <figure className={styles.figure}>
-      <Image
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        priority={priority}
-        sizes="(min-width: 1200px) 1100px, 100vw"
-        className={styles.shot}
-      />
+      {/* On phones the frame scrolls sideways, so interface text stays readable without cropping. */}
+      <div
+        className={styles.frame}
+        tabIndex={0}
+        role="group"
+        aria-label={`Screenshot: ${shot.caption}`}
+      >
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          priority={priority}
+          sizes="(min-width: 1200px) 1100px, 760px"
+          className={styles.shot}
+        />
+      </div>
       <figcaption className={styles.caption}>{shot.caption}</figcaption>
     </figure>
   );

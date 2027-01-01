@@ -126,3 +126,10 @@
     font-size: 1.125rem;
   }
 }
+
+/* V3: outlined marks instead of filled icon tiles. */
+.iconBox {
+  border-color: var(--color-border-dark);
+  border-radius: 50%;
+  background: transparent;
+}

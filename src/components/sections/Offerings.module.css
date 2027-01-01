@@ -178,3 +178,25 @@
     font-weight: var(--font-weight-semibold);
   }
 }
+
+/* V3: serif offering titles; the example reads as a quoted note, not a tinted box. */
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.example {
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-inline-start: 2px solid var(--color-accent);
+  border-radius: 0;
+  background: transparent;
+}
+
+@media (max-width: 1199px) {
+  .index a {
+    border-radius: var(--radius-sm);
+  }
+}
