@@ -37,16 +37,20 @@
 .title {
   margin: 0;
   font-size: var(--font-size-3xl);
-  font-family: var(--font-serif);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.04;
-  letter-spacing: -0.012em;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   text-wrap: balance;
 }
 
 .accent {
-  font-style: italic;
+  color: var(--color-accent);
+}
+
+.dark .accent {
+  color: var(--color-highlight);
 }
 
 .dark .title {
@@ -73,7 +77,7 @@
 
   /* Phones: 28px keeps long headings to two or three lines. */
   .title {
-    font-size: clamp(2rem, 1.5rem + 2.2vw, 2.5rem);
+    font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2rem);
   }
 
   .description {

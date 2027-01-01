@@ -10,11 +10,13 @@ import { FinalCta } from '@/components/sections/FinalCta';
 import { SolutionPreview } from '@/components/sections/SolutionPreview';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { Button } from '@/components/ui/Button';
 import { Headline } from '@/components/ui/Headline';
 import { Icon } from '@/components/ui/Icon';
 import { ROUTES } from '@/config/routes';
 import { getCaseStudy, getPublishedCaseStudies } from '@/content/case-studies';
 import { CASE_STUDIES_PAGE } from '@/content/case-studies/overview';
+import { DISCOVERY_CTA, DISCOVERY_NOTE } from '@/content/cta';
 import { getOfferings, getService } from '@/content/services';
 import { caseStudyJsonLd } from '@/lib/seo/json-ld';
 import { createMetadata } from '@/lib/seo/metadata';
@@ -151,6 +153,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               )}
             </h1>
             <p className={styles.lead}>{study.summary}</p>
+            <div className={styles.heroActions}>
+              <Button href={DISCOVERY_CTA.href} arrow>
+                {DISCOVERY_CTA.label}
+              </Button>
+              <Button href="#solution" variant="outline">
+                See what we built
+              </Button>
+            </div>
           </div>
           <div className={styles.heroVisual}>
             <CaseStudyVisual study={study} priority />
@@ -188,11 +198,21 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           headline={[{ text: 'What had ' }, { text: 'to be solved', accent: true }]}
           tone="paper"
         >
-          <ol className={`${styles.column} ${styles.problems}`}>
-            {study.challenges.map((challenge) => (
-              <li key={challenge}>{challenge}</li>
-            ))}
-          </ol>
+          <div className={styles.wide}>
+            <ol className={styles.problems}>
+              {study.challenges.map((challenge, index) => (
+                <li key={challenge} className={styles.problemCard}>
+                  <span className={styles.problemLabel}>
+                    <span className={styles.problemNum} aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    Problem {index + 1}
+                  </span>
+                  <p>{challenge}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Chapter>
 
         <Chapter
@@ -227,6 +247,22 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             })}
           </div>
         </Chapter>
+
+        <aside className={styles.band} aria-labelledby="case-cta-title">
+          <div className={styles.bandInner}>
+            <div>
+              <h2 id="case-cta-title" className={styles.bandTitle}>
+                {study.category === 'website-development'
+                  ? 'Want a website and admin panel like this?'
+                  : 'Want an automation like this for your business?'}
+              </h2>
+              <p className={styles.bandText}>{DISCOVERY_NOTE}</p>
+            </div>
+            <Button href={DISCOVERY_CTA.href} tone="dark" arrow>
+              {DISCOVERY_CTA.label}
+            </Button>
+          </div>
+        </aside>
 
         {study.previews.length > 0 && (
           <Chapter

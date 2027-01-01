@@ -1,4 +1,4 @@
-import { Instrument_Serif, Inter } from 'next/font/google';
+import { Inter, Poppins } from 'next/font/google';
 import { type Metadata, type Viewport } from 'next';
 import { type ReactNode } from 'react';
 
@@ -16,12 +16,11 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const instrumentSerif = Instrument_Serif({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+  weight: ['500', '600', '700'],
   display: 'swap',
-  variable: '--font-instrument',
+  variable: '--font-poppins',
 });
 
 export const metadata: Metadata = rootMetadata;
@@ -33,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang={SITE.language} className={`${inter.variable} ${instrumentSerif.variable}`}>
+    <html lang={SITE.language} className={`${inter.variable} ${poppins.variable}`}>
       <body id="top">
         <a href="#main" className="skip-link">
           Skip to content

@@ -7,7 +7,7 @@ import { type ProblemsContent } from '@/types/sections';
 
 import styles from './Problems.module.css';
 
-/** Situations an owner recognizes and what we do about each, on the pale mint of the Med Spas page. */
+/** Problems an owner recognizes, each as a card: the problem first, then what we do about it. */
 export function Problems({ content }: { content: ProblemsContent }) {
   return (
     <Section id="problems" intro={content} layout="split" className={styles.section}>
@@ -21,11 +21,11 @@ export function Problems({ content }: { content: ProblemsContent }) {
               <h3 className={styles.problem}>{item.problem}</h3>
               <p className={styles.detail}>{item.detail}</p>
               <p className={styles.fix}>
-                <Check aria-hidden="true" width={18} height={18} strokeWidth={2.5} />
-                <span>
-                  <span className="visually-hidden">What we do: </span>
-                  {item.fix}
+                <span className={styles.fixLabel}>
+                  <Check aria-hidden="true" width={16} height={16} strokeWidth={2.75} />
+                  What we do
                 </span>
+                <span>{item.fix}</span>
               </p>
             </div>
           </Reveal>

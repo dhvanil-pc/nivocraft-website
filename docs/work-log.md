@@ -153,3 +153,9 @@ Replaced the single container with four step cards (numbered pills, icons, arrow
 - Med Spas page freeze lifted by the owner for this redesign; its words and "Book a Free Strategy Call" button are unchanged. CLAUDE.md, architecture, SEO strategy, design system and brand rule updated.
 - Checks: `npm run test`, `npm run build`, `npm run test:e2e` (161 passed, 35 mobile duplicates skipped); no horizontal overflow and one h1 on 14 pages at 9 widths (320 to 1920px). Lighthouse mobile on home, case study and Med Spas: 97 to 100 performance for both V2 and V3, 100 accessibility, best practices and SEO.
 - Not done: TechAvidus could not be studied (host blocked for the shell and web fetch, Firecrawl out of credits).
+
+## 2027-01-01: V3 readability pass
+
+- Owner found the serif headlines hard to read and the centered text out of line with the logo. Headlines now use Poppins (600/700) with the accent in teal (mint on navy); Inter stays for body text. All text starts on the container's left edge.
+- Problems shown as cards with a layered shadow and hover lift, on a tinted band; no red. Home cards pair each problem with a labeled "What we do" answer. The case study gained hero buttons, problem cards and a call-to-action band after the solution, following the TechAvidus case study order (Overview, Needs, Solution, Impact, CTA).
+- Checks: npm run test passed; e2e 161 passed, 35 skipped; no overflow at 9 widths; Lighthouse mobile on home, case study, Med Spas and About: accessibility 100, performance 97 to 100.

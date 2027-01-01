@@ -181,11 +181,11 @@
 
 /* V3: serif offering titles; the example reads as a quoted note, not a tinted box. */
 .title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .example {

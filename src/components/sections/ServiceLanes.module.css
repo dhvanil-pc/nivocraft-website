@@ -97,16 +97,16 @@
   content: counter(lane, decimal-leading-zero);
   display: block;
   margin-block-end: var(--space-3);
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.5rem;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--color-accent);
 }
 
 .title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.875rem);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }

@@ -1,13 +1,19 @@
-/* Case study as an article: one reading column (about 68 characters), figures set wider. */
-.column {
+/* Everything starts on the same left edge as the logo and menu (the site container).
+   Text keeps a readable width inside it; pictures and cards use the full container. */
+.column,
+.wide {
   inline-size: 100%;
-  max-inline-size: calc(42rem + 2 * var(--container-padding-inline));
+  max-inline-size: var(--container-xl);
   margin-inline: auto;
   padding-inline: var(--container-padding-inline);
 }
 
+.column > * {
+  max-inline-size: 46rem;
+}
+
 .accent {
-  font-style: italic;
+  color: var(--color-accent);
 }
 
 /* Hero: trail, label, title and summary, then the main screenshot and the facts at a glance. */
@@ -38,11 +44,11 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.04;
-  letter-spacing: -0.012em;
+  font-family: var(--font-heading);
+  font-size: clamp(2.125rem, 1.3rem + 2.6vw, 3.25rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .lead {
@@ -53,7 +59,7 @@
 }
 
 .heroVisual {
-  max-inline-size: calc(70rem + 2 * var(--container-padding-inline));
+  max-inline-size: var(--container-xl);
   margin: var(--space-12) auto 0;
   padding-inline: var(--container-padding-inline);
 }
@@ -70,7 +76,7 @@
 .facts {
   display: grid;
   gap: var(--space-5) var(--space-8);
-  max-inline-size: calc(70rem + 2 * var(--container-padding-inline));
+  max-inline-size: var(--container-xl);
   margin: var(--space-10) auto 0;
   padding-inline: var(--container-padding-inline);
 }
@@ -130,6 +136,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.navy .accent {
+  color: var(--color-highlight);
+}
+
 .navy .chapterLabel {
   color: var(--color-text-inverse-muted);
 }
@@ -140,11 +150,11 @@
 
 .chapterTitle {
   margin: 0 0 var(--space-10);
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.06;
-  letter-spacing: -0.012em;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .prose {
@@ -168,33 +178,101 @@
 
 .problems {
   display: grid;
-  margin-block: 0;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
   list-style: none;
-  counter-reset: problem;
 }
 
-.problems li {
-  position: relative;
-  padding: var(--space-5) 0 var(--space-5) var(--space-12);
-  border-block-start: var(--border-width) solid var(--color-border);
+.problemCard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: var(--border-width) solid rgb(11 31 42 / 0.08);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow:
+    0 1px 2px rgb(11 31 42 / 0.06),
+    0 12px 32px -8px rgb(11 31 42 / 0.14);
+  transition:
+    translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+
+.problemCard:hover {
+  translate: 0 -6px;
+  border-color: rgb(0 111 99 / 0.35);
+  box-shadow:
+    0 2px 4px rgb(11 31 42 / 0.06),
+    0 24px 48px -12px rgb(11 31 42 / 0.24);
+}
+
+.problemCard p {
+  grid-column: 1 / -1;
+  margin: 0;
   font-size: 1.0625rem;
-  line-height: 1.6;
-  counter-increment: problem;
+  line-height: 1.65;
+  color: var(--color-text);
 }
 
-.problems li:last-child {
-  border-block-end: var(--border-width) solid var(--color-border);
+/* Number badge in navy, not red: the brand has no alarm color. */
+.problemLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--color-challenge-icon);
 }
 
-.problems li::before {
-  content: counter(problem, decimal-leading-zero);
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: var(--space-5);
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  line-height: 1.1;
-  color: var(--color-accent);
+.problemNum {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-challenge-icon-bg);
+  color: var(--color-challenge-icon);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.problemCard:hover .problemNum {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.problemCard:hover .problemLabel {
+  color: var(--color-accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problemCard {
+    transition: none;
+  }
+
+  .problemCard:hover {
+    translate: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .problems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .problems {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* What we built: each part is text in the column, then its screenshots set wider. */
@@ -221,9 +299,9 @@
 
 .partNumber {
   flex: none;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.1em;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-bold);
   color: var(--color-accent);
 }
 
@@ -237,7 +315,7 @@
 .figure,
 .figureSet {
   inline-size: 100%;
-  max-inline-size: calc(70rem + 2 * var(--container-padding-inline));
+  max-inline-size: var(--container-xl);
   margin: 0 auto;
   padding-inline: var(--container-padding-inline);
 }
@@ -261,7 +339,7 @@
 }
 
 .caption {
-  max-inline-size: 42rem;
+  max-inline-size: 46rem;
   margin: var(--space-4) 0 0;
   padding-inline-start: var(--space-4);
   border-inline-start: 2px solid var(--color-accent);
@@ -278,7 +356,7 @@
 .previews {
   display: grid;
   gap: var(--space-8);
-  max-inline-size: calc(70rem + 2 * var(--container-padding-inline));
+  max-inline-size: var(--container-xl);
   margin: 0 auto;
   padding: 0 var(--container-padding-inline);
   list-style: none;
@@ -370,7 +448,7 @@
 
 .outcomes dd {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: var(--font-size-3xl);
 }
 
@@ -422,7 +500,12 @@
   transform: translateX(4px);
 }
 
-.chapter:has(.problems),
+.chapter:has(.problems) {
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgb(0 111 99 / 0.09), transparent 70%),
+    var(--color-surface-tint);
+}
+
 .chapter:has(.related) {
   background: var(--color-bg-subtle);
 }
@@ -459,10 +542,6 @@
 
   .parts {
     gap: var(--space-14);
-  }
-
-  .problems li {
-    padding-inline-start: var(--space-10);
   }
 }
 
@@ -509,4 +588,48 @@
 .figure,
 .frame {
   min-inline-size: 0;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+}
+
+/* Call to action between the solution and the steps. */
+.band {
+  padding-block: var(--space-12);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.bandInner {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}
+
+.bandTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-text-inverse);
+}
+
+.bandText {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-inverse-secondary);
+}
+
+@media (min-width: 900px) {
+  .bandInner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 }

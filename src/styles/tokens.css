@@ -46,9 +46,9 @@
   /* Typography: Manrope for headings, Inter for body (loaded via next/font in layout.tsx) */
   --font-sans:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-display: var(--font-sans);
-  /* Editorial display face for page and section headlines (h1, h2). */
-  --font-serif: var(--font-instrument), 'Iowan Old Style', Georgia, serif;
+  --font-display: var(--font-heading);
+  /* Poppins for page and section headlines and titles: plain, round and easy to read. */
+  --font-heading: var(--font-poppins), var(--font-sans);
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
 
   --font-size-xs: 0.75rem;
@@ -57,14 +57,14 @@
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
   --font-size-2xl: 1.5rem;
-  --font-size-3xl: clamp(2.375rem, 1.55rem + 2.4vw, 3.5rem);
-  --font-size-4xl: clamp(2.75rem, 1.6rem + 4vw, 4.75rem);
+  --font-size-3xl: clamp(1.875rem, 1.35rem + 1.6vw, 2.625rem);
+  --font-size-4xl: clamp(2.25rem, 1.4rem + 2.8vw, 3.5rem);
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --font-weight-heavy: 800;
+  --font-weight-heavy: 700;
 
   --line-height-tight: 1.1;
   --line-height-snug: 1.3;

@@ -37,17 +37,17 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.625rem);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--color-text-inverse);
   text-wrap: balance;
 }
 
 .highlight {
-  font-style: italic;
+  color: var(--color-highlight);
 }
 
 .text {

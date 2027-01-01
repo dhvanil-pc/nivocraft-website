@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Act as the project manager in the main conversation. NivoCraft builds AI automation for U.S. businesses, initially med spas. Use docs/project-overview.md, docs/architecture.md, docs/design-system.md and docs/seo-strategy.md as needed. Preserve verified claims. The whole site uses one editorial design system: PageFrame, src/components and src/styles/tokens.css. The Med Spas page follows it like every other page (the freeze was lifted for the V3 redesign); keep its words and its "Book a Free Strategy Call" button (PRIMARY_CTA). Every other page uses "Book a Discovery Call" (DISCOVERY_CTA). No section puts its title in a side column beside the content. See docs/design-system.md.
+Act as the project manager in the main conversation. NivoCraft builds AI automation for U.S. businesses, initially med spas. Use docs/project-overview.md, docs/architecture.md, docs/design-system.md and docs/seo-strategy.md as needed. Preserve verified claims. The whole site uses one design system: PageFrame, src/components and src/styles/tokens.css. The Med Spas page follows it like every other page (the freeze was lifted for the V3 redesign); keep its words and its "Book a Free Strategy Call" button (PRIMARY_CTA). Every other page uses "Book a Discovery Call" (DISCOVERY_CTA). No section puts its title in a side column beside the content. See docs/design-system.md.
 
 ## Delivery workflow
 
